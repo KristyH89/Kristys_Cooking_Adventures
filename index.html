@@ -86,30 +86,46 @@
   </section>
 
   <!-- ===== LATEST RECIPES =====
-       The three most recently added recipes, taken automatically from the
-       end of recipes.json (see vite.config.js). -->
-  <section class="max-w-6xl mx-auto px-6 mt-24" data-theme="food">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+       A filmstrip with the eight most recently added recipes, taken
+       automatically from the end of recipes.json (see vite.config.js).
+       Scroll or swipe sideways; on wide screens the arrow buttons help
+       (src/filmstrip.js). -->
+  <section class="mt-24" data-theme="food" aria-labelledby="latest-title">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
         <p class="pixel-label text-food-strong mb-2">Fresh from the kitchen</p>
-        <h2 class="text-3xl font-bold text-ink">Latest recipes</h2>
+        <h2 id="latest-title" class="text-3xl font-bold text-ink">Latest recipes</h2>
       </div>
-      <a href="{{route 'food.html'}}" class="font-semibold text-food-strong hover:underline">
-        All recipes <span aria-hidden="true">→</span>
-      </a>
+      <div class="flex items-center gap-4">
+        <div class="filmstrip__buttons">
+          <button type="button" class="filmstrip__button" data-filmstrip-prev aria-label="Previous recipes">←</button>
+          <button type="button" class="filmstrip__button" data-filmstrip-next aria-label="More recipes">→</button>
+        </div>
+        <a href="{{route 'food.html'}}" class="font-semibold text-food-strong hover:underline">
+          All recipes <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <ul class="filmstrip" data-filmstrip>
       {{#each latestRecipes}}
-      <a href="{{route (concat 'recipe/' slug '.html')}}" class="recipe-card group">
-        <div class="overflow-hidden">
-          <img src="/images/recipe-photos/{{image}}" alt="{{imageAlt}}"
-               class="w-full h-56 object-cover transition duration-300 group-hover:scale-105" loading="lazy" />
-        </div>
-        <h3 class="p-4 text-lg font-semibold">{{title}}</h3>
-      </a>
+      <li class="filmstrip__item">
+        <a href="{{route (concat 'recipe/' slug '.html')}}" class="filmstrip__card">
+          <img src="/images/recipe-photos/{{image}}" alt="{{imageAlt}}" class="filmstrip__image" loading="lazy" />
+          <span class="filmstrip__caption">
+            {{#if categoryTitle}}<span class="filmstrip__category">{{categoryTitle}}</span>{{/if}}
+            <span class="filmstrip__title">{{title}}</span>
+          </span>
+        </a>
+      </li>
       {{/each}}
-    </div>
+      <li class="filmstrip__item filmstrip__item--more">
+        <a href="{{route 'food.html'}}" class="filmstrip__more">
+          <span class="pixel-label">{{recipeCount}} recipes</span>
+          <span class="filmstrip__title">See all recipes →</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <!-- ===== ICE CREAM STEPS ===== -->
