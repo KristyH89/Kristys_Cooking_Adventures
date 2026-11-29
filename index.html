@@ -48,38 +48,37 @@
     </div>
   </section>
 
-  <!-- ===== TWO DOORS: COOKING + DIGITAL =====
-       Two equal entry points. Each card sets its own data-theme, so its
-       colours come from the food or digital theme (src/style.css). -->
-  <section class="max-w-6xl mx-auto px-6 -mt-10 md:-mt-14 relative">
-    <div class="doors">
+  <!-- ===== SPLIT: COOKING + DIGITAL =====
+       One wide band, split in two worlds. On wide screens the side you
+       hover grows and the other side makes room; on phones the two sides
+       are stacked. Each side sets its own data-theme (src/style.css). -->
+  <section class="max-w-6xl mx-auto px-6 -mt-10 md:-mt-14 relative" aria-label="Choose an adventure">
+    <div class="split">
 
-      <a href="{{route 'food.html'}}" class="door" data-theme="food">
-        <div class="door__media">
-          <!-- Filled and rotated by the hero slider in src/main.js -->
-          <img id="hero-image" alt="One of my homemade dishes" class="door__image" />
-        </div>
-        <div class="door__body">
-          <p class="pixel-label door__label">01 · Cooking Adventures</p>
-          <h2 class="door__title">Homemade dishes, baking and cooking adventures</h2>
-          <p class="door__text">
+      <a href="{{route 'food.html'}}" class="split__side split__side--food" data-theme="food">
+        <!-- Filled and rotated by the hero slider in src/main.js -->
+        <img id="hero-image" alt="One of my homemade dishes" class="split__image" />
+        <div class="split__content">
+          <p class="pixel-label split__label">01 · Cooking Adventures</p>
+          <h2 class="split__title">Homemade dishes, baking and cooking adventures</h2>
+          <p class="split__text">
             A mix of easy meals, sweet treats, oven dishes and family favourites.
             {{recipeCount}} recipes in {{categoryCount}} categories.
           </p>
-          <span class="door__cta">Explore recipes <span aria-hidden="true">→</span></span>
+          <span class="split__cta">Explore recipes <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
-      <a href="{{route 'digital.html'}}" class="door door--offset" data-theme="digital">
-        <div class="door__media door__media--pattern" aria-hidden="true"></div>
-        <div class="door__body">
-          <p class="pixel-label door__label">02 · Digital Adventures</p>
-          <h2 class="door__title">Websites, web design and creative digital ideas</h2>
-          <p class="door__text">
+      <a href="{{route 'digital.html'}}" class="split__side split__side--digital" data-theme="digital">
+        <span class="split__or" aria-hidden="true">or</span>
+        <div class="split__content">
+          <p class="pixel-label split__label">02 · Digital Adventures</p>
+          <h2 class="split__title">Websites, web design and creative digital ideas</h2>
+          <p class="split__text">
             Usability, WordPress and Elementor, SEO and GEO, and small interactive
             experiments. This part of the site is being built.
           </p>
-          <span class="door__cta">Take a look <span aria-hidden="true">→</span></span>
+          <span class="split__cta">Take a look <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
