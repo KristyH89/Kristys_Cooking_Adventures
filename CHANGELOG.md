@@ -16,7 +16,7 @@ Try-out: the latest recipes as a filmstrip.
 Try-out: the two cards on the home page become one split band.
 
 ### Changed
-- Home: Cooking (green, with the photo slider) and Digital (pink, with pixels) now form one band with an "or" badge on the dividing line. On wide screens the side you hover or focus grows and the other side makes room; on phones the halves are stacked.
+- Home: Cooking (green, with the photo slider) and Digital (pink, with pixels) now form one full-width band with an "or" badge on the dividing line. On wide screens the side you hover or focus grows and the other side makes room; on phones the halves are stacked.
 - The old `.door` card styles are replaced by `.split` styles in `src/style.css`. All links, the recipe/category counts and the photo slider are unchanged.
 
 ## Unreleased (branch `redesign/new-logo`)
