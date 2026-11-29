@@ -2,6 +2,15 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Unreleased (branch `redesign/home-filmstrip`)
+
+Try-out: the latest recipes as a filmstrip.
+
+### Changed
+- Home: "Latest recipes" is now one sideways row (scroll or swipe) with the 8 newest recipes instead of a grid of 3. Each card shows the photo, the category and the title; the last card links to all recipes.
+- Arrow buttons next to the heading on screens with a mouse (`src/filmstrip.js`); they grey out at the start and end.
+- `latestRecipes` in `vite.config.js` now holds 8 recipes, each with its category name.
+
 ## Unreleased (branch `redesign/home-split`)
 
 Try-out: the two cards on the home page become one split band.

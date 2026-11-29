@@ -71,7 +71,11 @@ export default defineConfig({
         digitalNavItems: DIGITAL_NAV_ITEMS,
         digitalExamples,
         // Used on the home page
-        latestRecipes: recipes.slice(-3).reverse(),
+        // Newest first, with the category names for the label on each card
+        latestRecipes: recipes.slice(-8).reverse().map((recipe) => ({
+          ...recipe,
+          categoryTitle: categories.find((c) => c.slug === recipe.category?.[0])?.title,
+        })),
         recipeCount: recipes.length,
         categoryCount: categories.length,
         // Used on the About page
