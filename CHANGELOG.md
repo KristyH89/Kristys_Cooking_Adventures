@@ -17,7 +17,8 @@ Try-out: the two cards on the home page become one split band.
 
 ### Changed
 - Home: Cooking (green, with the photo slider) and Digital (pink, with pixels) now form one full-width band with an "or" badge on the dividing line. On wide screens the side you hover or focus grows and the other side makes room; on phones the halves are stacked.
-- The old `.door` card styles are replaced by `.split` styles in `src/style.css`. All links, the recipe/category counts and the photo slider are unchanged.
+- About: the kitchen and creative cards become the same full-width band (`.split--static`): both halves stay equally wide, the text never fades, the Cooking half has a photo with a green wash and the halves are joined by an "&" badge. The text itself is unchanged.
+- The old `.door` and `.about-card` styles are replaced by `.split` styles in `src/style.css`. All links, the recipe/category counts and the photo slider are unchanged.
 
 ## Unreleased (branch `redesign/new-logo`)
 

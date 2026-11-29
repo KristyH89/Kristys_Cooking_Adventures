@@ -44,11 +44,16 @@
     </div>
   </section>
 
-  <!-- Kitchen + creative: two cards, Cooking in green, Digital in pink -->
-  <section class="max-w-5xl mx-auto px-6 -mt-12 mb-20">
-    <div class="about-cards">
-      <article class="about-card" data-theme="food">
-        <p class="pixel-label about-card__label">Life in the kitchen</p>
+  <!-- Kitchen + creative: the same full-width band as on the home page,
+       Cooking in green (with a photo) and Digital in pink (with pixels).
+       Here the text is the content, so both halves stay equally wide and
+       nothing fades out (.split--static in src/style.css). -->
+  <section class="mb-20" aria-label="In the kitchen and online">
+    <div class="split split--static">
+      <article class="split__side split__side--food" data-theme="food">
+        <img src="/images/recipe-photos/kanelbullar.jpeg" alt="" class="split__image fade-in" loading="lazy" />
+        <div class="split__content">
+          <p class="pixel-label split__label">Life in the kitchen</p>
         <p class="mb-4">
           One thing you'll definitely notice on this website: I love cooking! Since moving to
           Sweden, my collection of kitchen gadgets has grown quite a bit, from a food processor to
@@ -59,11 +64,14 @@
           something delicious. I'm not exactly a sports enthusiast, but I do like going for walks
           and trying to stay active, which helps balance out all that baking.
         </p>
-        <a href="{{route 'food.html'}}" class="about-card__link">See my recipes →</a>
+          <a href="{{route 'food.html'}}" class="split__cta">See my recipes →</a>
+        </div>
       </article>
 
-      <article class="about-card door--offset" data-theme="digital">
-        <p class="pixel-label about-card__label">Creative in my own way</p>
+      <article class="split__side split__side--digital" data-theme="digital">
+        <span class="split__or" aria-hidden="true">&amp;</span>
+        <div class="split__content">
+          <p class="pixel-label split__label">Creative in my own way</p>
         <p class="mb-4">
           I've never been the artistic type when it comes to painting or drawing, but creativity
           comes in many forms. I've always been interested in computers and in finding clever ways
@@ -75,7 +83,8 @@
           grown since. These days, I'm especially interested in web design, usability, content
           management systems and all the little details that make a website work well and look good.
         </p>
-        <a href="{{route 'digital.html'}}" class="about-card__link">Visit Digital Adventures →</a>
+          <a href="{{route 'digital.html'}}" class="split__cta">Visit Digital Adventures →</a>
+        </div>
       </article>
     </div>
   </section>
