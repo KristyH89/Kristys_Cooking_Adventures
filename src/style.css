@@ -243,7 +243,7 @@
    ========================================================================== */
 .home-intro {
   background: var(--color-general-soft);
-  padding: 4rem 0 6rem;
+  padding: 4rem 0;
   /* Subtle pixel grid in the corner, echoing the logo */
   background-image:
     radial-gradient(color-mix(in srgb, var(--color-general) 35%, transparent) 1.5px, transparent 1.5px);
@@ -254,20 +254,21 @@
 
 @media (min-width: 768px) {
   .home-intro {
-    padding: 5rem 0 7rem;
+    padding: 5rem 0;
   }
 }
 
 /* The split: Cooking and Digital as two halves of one band.
    Wide screens: the hovered (or focused) side grows from 1 to 1.7 parts and
    the other side shrinks, with its description fading out so the text never
-   gets squeezed. Phones: the halves are stacked. */
+   gets squeezed. Phones: the halves are stacked.
+   The band runs the full width of the screen; the text lines up with the
+   rest of the page content via --split-edge. */
 .split {
+  --split-edge: max(2.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1.5rem;
-  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
 }
 
 .split__side {
@@ -282,13 +283,22 @@
 @media (min-width: 768px) {
   .split {
     flex-direction: row;
-    height: 32rem;
+    height: 34rem;
+  }
+
+  .split .split__side--food {
+    justify-content: flex-start;
+    padding-left: var(--split-edge);
+  }
+
+  .split .split__side--digital {
+    padding-right: var(--split-edge);
   }
 
   .split__side {
     flex: 1 1 0;
     min-height: 0;
-    padding: 2.5rem;
+    padding: 3rem 3rem 3.5rem;
     transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
