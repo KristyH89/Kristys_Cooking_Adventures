@@ -4,7 +4,7 @@
 // site moves to a new domain: sitemap.xml, robots.txt and the social
 // media preview tags (Open Graph / Twitter) all read SITE_URL from here.
 
-export const SITE_URL = 'https://kristys-cooking-adventures.vercel.app';
+export const SITE_URL = 'https://kristys-creative-adventures.vercel.app';
 
 // Main navigation, used by the navbar and the footer (partials/).
 // "key" is matched against the active="..." value a page passes to the

@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## New address – live 30 November 2026 (pull requests #18, #19, #20)
+- The site moves to https://kristys-creative-adventures.vercel.app. `SITE_URL` in `site.config.js` now points there, so sitemap.xml, robots.txt, canonical/Open Graph tags and the recipe structured data use the new address.
+- `vercel.json` sends every visit to the old address (kristys-cooking-adventures.vercel.app) to the same page on the new one, with a permanent (308) redirect. Old links, bookmarks and search results keep working.
+- Search Console verification tag for the new address added next to the old one.
+
 ## Digital overview cards, second round (redesign/overview-cards)
 - Cards are bigger, with pixel-stepped corners instead of plain rectangles, and a hard pink shadow that grows on hover.
 - The portrait now sits in a nearly square, slightly tilted browser window, so it is much less zoomed in. At rest the drawing covers most of it, with the scan line near the right edge. On hover the line sweeps across to show the photo.
