@@ -46,6 +46,8 @@ const pages = {
   'digital/examples': resolve(__dirname, 'digital/examples.html'),
   'digital/what-i-do': resolve(__dirname, 'digital/what-i-do.html'),
   contact: resolve(__dirname, 'contact.html'),
+  // Vercel shows 404.html automatically for addresses that do not exist.
+  404: resolve(__dirname, '404.html'),
 }
 
 for (const recipe of recipes) {
