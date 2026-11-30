@@ -1107,6 +1107,25 @@ html:has(body[data-theme="digital"]) {
   padding: 4rem 0 3.5rem;
 }
 
+/* Digital overview: Kristy's own workspace (two screens and a laptop) in
+   pink duotone behind the intro, under a soft pink wash so the text stays
+   readable. Image: public/images/site/digital-workspace-pink.jpg */
+.page-intro--workspace {
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgb(249 233 237 / 0.93), rgb(249 233 237 / 0.72) 70%, rgb(249 233 237 / 0.5)),
+    url("/images/site/digital-workspace-pink.jpg") center 60% / cover no-repeat,
+    var(--color-digital-soft);
+  padding: 5rem 0 4.5rem;
+}
+
+@media (max-width: 767px) {
+  .page-intro--workspace {
+    background-image:
+      linear-gradient(rgb(249 233 237 / 0.85), rgb(249 233 237 / 0.85)),
+      url("/images/site/digital-workspace-pink.jpg");
+  }
+}
+
 /* Card for one example (digital/examples.html) */
 .example-card {
   display: flex;

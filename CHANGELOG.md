@@ -7,6 +7,9 @@ All notable changes to this website are listed here, newest first.
 ### Fixed
 - Digital overview: the two links to Examples and What I do had no styling, so their texts ran into each other. They are now two cards side by side (stacked on phones), in the pixel style with a hard pink shadow. The Examples card shows a small browser window with the drawing-to-photo portrait (the scan line moves on hover); the What I do card shows the topics as pixel labels.
 
+### Changed
+- Digital overview intro: a photo of Kristy's own workspace (two screens and a laptop) in pink duotone behind the text, under a soft pink wash (`public/images/site/digital-workspace-pink.jpg`). The poster on the wall is cropped out, because it is someone else's artwork.
+
 ## Unreleased (branch `redesign/home-background`)
 
 ### Changed
