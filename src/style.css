@@ -311,6 +311,17 @@ html:has(body[data-theme="digital"]) {
   }
 }
 
+/* Breathing room between the welcome photo and the Cooking/Digital band. */
+.home-doors {
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .home-doors {
+    margin-top: 4.5rem;
+  }
+}
+
 /* The split: Cooking and Digital as two halves of one band.
    Wide screens: the hovered (or focused) side grows from 1 to 1.7 parts and
    the other side shrinks, with its description fading out so the text never
