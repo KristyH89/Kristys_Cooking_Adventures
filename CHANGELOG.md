@@ -8,6 +8,7 @@ All notable changes to this website are listed here, newest first.
 - Home: the welcome section now has a picture of a windmill in a tulip field behind it (made by Kristy with AI), under a light orange layer so the text stays readable (`public/images/site/home-windmill-tulips.jpg`, about 210 kB). Replaces the light orange dotted background.
 - Home: the welcome text now says Kristy is Dutch and lives in Sweden, with recipes from Dutch classics to Swedish favourites.
 - Home: more space between the welcome section and the Cooking/Digital band.
+- Home: the small label above the welcome title says "Hoi · Hej · Hi!" (Dutch, Swedish, English) instead of a second "welcome".
 
 ## Unreleased (branch `redesign/recipe-extras`)
 
