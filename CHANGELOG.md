@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## New address (branch `redesign/new-domain`)
+- The site moves to https://kristys-creative-adventures.vercel.app. `SITE_URL` in `site.config.js` now points there, so sitemap.xml, robots.txt, canonical/Open Graph tags and the recipe structured data use the new address.
+- `vercel.json` sends every visit to the old address (kristys-cooking-adventures.vercel.app) to the same page on the new one, with a permanent (308) redirect. Old links, bookmarks and search results keep working.
+- Only merge after the new domain has been added to the Vercel project, otherwise the redirect points to an address that does not exist yet.
+
 ## Unreleased (branch `redesign/creative-adventures`)
 
 The first phase of the redesign: fixes and clean-up. The site looks the same, except for the home page changes listed below. All recipe and category URLs are unchanged.
