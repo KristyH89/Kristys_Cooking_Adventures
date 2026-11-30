@@ -482,12 +482,15 @@ html:has(body[data-theme="digital"]) {
   }
 }
 
-/* Digital: soft pink with the pixel pattern */
+/* Digital: a soft pink pixel landscape (made by Kristy with AI), with the
+   pixel blocks on the right and a calm area behind the text.
+   Image: public/images/site/digital-pixel-banner.jpg */
 .split__side--digital {
   color: var(--color-ink);
   background-color: var(--color-digital-soft);
-  background-image: url("/images/site/pixel-pattern.svg");
-  background-size: 240px 200px;
+  background-image: url("/images/site/digital-pixel-banner.jpg");
+  background-size: cover;
+  background-position: right center;
 }
 
 /* A soft pink wash behind the text so the pixels never cut through it */
@@ -496,7 +499,7 @@ html:has(body[data-theme="digital"]) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, var(--color-digital-soft) 0%, rgb(249 233 237 / 0.92) 55%, rgb(249 233 237 / 0) 90%);
+  background: linear-gradient(to right, rgb(249 233 237 / 0.85) 0%, rgb(249 233 237 / 0.55) 55%, rgb(249 233 237 / 0) 85%);
 }
 
 /* "or" badge on the line between the two worlds */

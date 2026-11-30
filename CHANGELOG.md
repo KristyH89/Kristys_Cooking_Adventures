@@ -9,6 +9,7 @@ All notable changes to this website are listed here, newest first.
 
 ### Changed
 - Digital overview intro: a photo of Kristy's own workspace (two screens and a laptop) in pink duotone behind the text, under a soft pink wash (`public/images/site/digital-workspace-pink.jpg`). The poster on the wall is cropped out, because it is someone else's artwork.
+- Home: the Digital side of the Cooking/Digital band now has a soft pink pixel landscape (made by Kristy with AI) instead of the plain pixel pattern (`public/images/site/digital-pixel-banner.jpg`).
 
 ## Unreleased (branch `redesign/home-background`)
 
