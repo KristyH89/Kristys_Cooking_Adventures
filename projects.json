@@ -1,5 +1,5 @@
 {
-  "_comment": "Website projects shown on digital/examples.html. Client names and URLs are deliberately left out: describe the type of business instead. Only entries with \"public\": true are shown. palette = the main colours of the site (shown as swatches), fonts = its typefaces.",
+  "_comment": "Website projects shown on digital/examples.html. Client names and URLs are deliberately left out: describe the type of business instead. Only entries with \"public\": true are shown. palette = the main colours of the site (shown as swatches), fonts = its typefaces. demo: \"reveal\" shows the live drawing-to-photo demo; video: a clip in public/images/digital. Without either, a small CSS sketch of the site is drawn (.mock--<slug> in src/style.css).",
   "projects": [
     {
       "slug": "funeral-home",
@@ -15,28 +15,48 @@
         "A short three-step guide for the question everyone has first: where do I start?"
       ],
       "highlight": "The connections with external services, so families can find obituaries, memorial pages and planning tools in one calm place.",
-      "palette": ["#5f8396", "#f3ede4", "#1f6fb2", "#ffffff"],
+      "palette": [
+        "#5f8396",
+        "#f3ede4",
+        "#1f6fb2",
+        "#ffffff"
+      ],
       "fonts": "Lora · Inter",
-      "tags": ["WordPress", "Elementor", "Integrations", "UX"],
+      "tags": [
+        "WordPress",
+        "Elementor",
+        "Integrations",
+        "UX"
+      ],
       "public": true
     },
     {
       "slug": "industrial-flooring",
       "sector": "Industrial flooring company",
       "region": "West Sweden",
-      "title": "Every visual made from scratch",
+      "title": "Every visual chosen and made by me",
       "summary": "A website for a company that lays epoxy, ESD and seamless floors for industry, warehouses and workshops.",
       "look": "Bold and robust: a deep blue, glossy epoxy floor across the full width with an orange safety line running through it. A chunky, technical display font, orange and navy as the main colours, and a slider with all types of floor.",
       "did": [
         "Designed and built the site in WordPress with Elementor",
-        "Created all the visuals myself, because apart from a portrait there were no photos of their own",
+        "Created and chose all the visuals myself, a mix of AI-made images and carefully picked stock photos, because apart from a portrait there were no photos of their own",
         "Ten service pages, one for each type of floor, plus a short list of benefits with icons",
         "Phone number and contact button always within reach"
       ],
-      "highlight": "Without their own photos, I made every image myself, so the whole site still feels like one strong brand.",
-      "palette": ["#f7931e", "#2b3a8f", "#1f2937", "#ffffff"],
+      "highlight": "Without their own photos, I created and selected every image, so the whole site still feels like one strong brand.",
+      "palette": [
+        "#f7931e",
+        "#2b3a8f",
+        "#1f2937",
+        "#ffffff"
+      ],
       "fonts": "Anybody · Roboto",
-      "tags": ["WordPress", "Elementor", "AI images", "Visual design"],
+      "tags": [
+        "WordPress",
+        "Elementor",
+        "AI images",
+        "Visual design"
+      ],
       "public": true
     },
     {
@@ -48,15 +68,26 @@
       "look": "Dark and precise: black backgrounds, sharp cyan accents and large, bold headings that mix light and heavy weights. Close-up photos of shiny metal parts, and key figures (sizes, ISO certificates) in a neat strip.",
       "did": [
         "Built the complete site with the help of Claude (AI)",
-        "Made it in both Swedish and English",
-        "Turned the team's portrait photos into technical drawings with AI, with a scanning line that reveals the real photo (try it above with my own portrait)",
+        "Made it in both Swedish and English, with WPML",
+        "Turned the team's portrait photos into technical drawings with AI, with a scanning line that reveals the real photo (try it here with my own portrait)",
         "A list of industries where each image fades in, goes from grey to colour and zooms in slightly"
       ],
       "highlight": "The drawn portraits that change into a real photo, as if they are being scanned: a detail that suits a technical company.",
-      "palette": ["#0a0a0a", "#1ab0e8", "#e5e7eb", "#ffffff"],
+      "palette": [
+        "#0a0a0a",
+        "#1ab0e8",
+        "#e5e7eb",
+        "#ffffff"
+      ],
       "fonts": "Roboto",
-      "tags": ["WordPress", "AI", "Bilingual", "Effects"],
-      "public": true
+      "tags": [
+        "WordPress",
+        "AI",
+        "WPML",
+        "Effects"
+      ],
+      "public": true,
+      "demo": "reveal"
     },
     {
       "slug": "measurement-lab",
@@ -66,33 +97,59 @@
       "summary": "A website for a company that does 3D measurement, laser scanning and measurement consulting for manufacturing industry.",
       "look": "Dark navy with a bright laser green. Thin corner brackets frame labels like the viewfinder of a measuring device. Big numbers (years of experience, completed jobs, temperature of the measuring room), and a clear step-by-step process from part to measurement report.",
       "did": [
-        "Designed and built the site in WordPress with Elementor, in Swedish and English",
+        "Designed and built the site in WordPress with Elementor",
         "A green line under the header that grows to the right while you scroll down",
         "A timeline on the About page that fills in while you scroll (my own version is on What I do)",
-        "Pages for every service and all the measuring equipment, with exact specifications"
+        "Pages for every service and all the measuring equipment, with exact specifications",
+        "Helped translate the site into English with WPML"
       ],
       "highlight": "The laser-style details: the scroll line, the corner brackets and the timeline all feel like measuring.",
-      "palette": ["#0d1117", "#4cc23a", "#ffffff", "#9aa4b2"],
+      "palette": [
+        "#0d1117",
+        "#4cc23a",
+        "#ffffff",
+        "#9aa4b2"
+      ],
       "fonts": "Verdana",
-      "tags": ["WordPress", "Elementor", "Scroll effects", "Bilingual"],
-      "public": true
+      "tags": [
+        "WordPress",
+        "Elementor",
+        "Scroll effects",
+        "WPML"
+      ],
+      "public": true,
+      "video": "scroll-timeline.mp4",
+      "videoAlt": "A vertical timeline with years; the line grows and the dots fill in while scrolling"
     },
     {
       "slug": "sheet-metal",
       "sector": "Sheet metal manufacturer",
       "region": "Småland",
-      "title": "Industry in motion",
-      "summary": "A website for a manufacturer of advanced sheet metal products: laser cutting, bending, robot welding and powder coating.",
-      "look": "Clean white with deep teal and soft mint. A large video of the workshop at the top, news with video, and the five services as round line icons. A modern, friendly sans-serif.",
+      "title": "A cut edge, in gold and graphite",
+      "summary": "A complete update of the website for a sheet metal manufacturer that started as a smithy in the 1940s and today does laser cutting, bending, robot welding and powder coating.",
+      "look": "Dark graphite with warm gold accents and a strong, modern sans-serif. The logo has a cut edge, and I brought that shape back across the whole site: photos with a cut-off corner and a thin gold line, and a slanted line that splits the contact block into text and a button on one side and a photo on the other. A workshop video at the top with key years and certificates in a row.",
       "did": [
-        "TODO (Kristy): what did you do on this site?",
-        "Swedish and English version"
+        "Updated the whole website in WordPress with Elementor, from start page to service pages",
+        "Took the cut edge from the logo and used it as a design detail throughout the site",
+        "A gold scroll bar on black",
+        "An About page where the company history is told with a black-and-white archive photo in a cut-edge gold frame",
+        "Helped translate the site into English with WPML"
       ],
-      "highlight": "",
-      "palette": ["#00695c", "#9ed8c8", "#3a3a3a", "#ffffff"],
-      "fonts": "Inter · Poppins",
-      "tags": ["WordPress", "Elementor", "Video", "Bilingual"],
-      "public": false
+      "highlight": "The cut edge from the logo coming back everywhere, in the photos, the gold lines and the slanted contact block. And the history on the About page, which I'm proud of.",
+      "palette": [
+        "#1f262e",
+        "#c9a24a",
+        "#dfe9e4",
+        "#ffffff"
+      ],
+      "fonts": "Barlow · Inter",
+      "tags": [
+        "WordPress",
+        "Elementor",
+        "WPML",
+        "Visual design"
+      ],
+      "public": true
     },
     {
       "slug": "agency-improvements",
@@ -101,7 +158,9 @@
       "title": "Improvements to the agency's own website",
       "summary": "TODO (Kristy): list of improvements follows.",
       "look": "",
-      "did": [],
+      "did": [
+        "Helped translate the site into English with WPML"
+      ],
       "highlight": "",
       "palette": [],
       "fonts": "",

@@ -2018,116 +2018,372 @@ kbd {
 }
 
 /* ------------------------------------------------------------------
-   Website projects (digital/examples.html, data in projects.json)
-   Each card: head on top, then "look and feel" (colour swatches,
-   fonts, description) next to "what I did" on wider screens.
+   Website projects as "chapters" (digital/examples.html, projects.json)
+   Each chapter uses the colours of that website: --c1..--c4 are set
+   inline from its palette. Visual and story alternate left/right.
    ------------------------------------------------------------------ */
-.projects {
+.cases {
   display: grid;
-  gap: 2rem;
+  gap: 6rem;
+  margin-top: 4rem;
 }
 
-.project {
+.case {
+  position: relative;
   display: grid;
-  gap: 1.5rem;
-  padding: 1.75rem;
-  border-radius: 1.25rem;
-  background: #ffffff;
-  border-left: 5px solid var(--theme-accent);
-  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.3);
+  gap: 2.5rem;
+  align-items: start;
 }
 
 @media (min-width: 900px) {
-  .project {
-    grid-template-columns: 1fr 1.25fr;
-    grid-template-areas:
-      "head head"
-      "style did";
-    gap: 1.75rem 2.5rem;
-    padding: 2.25rem 2.5rem;
+  .case {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4.5rem;
   }
-  .project__head { grid-area: head; max-width: 46rem; }
-  .project__style { grid-area: style; }
-  .project__did { grid-area: did; }
+  .case:nth-child(even) .case__visual { order: 2; }
 }
 
-.project__head {
+/* Soft band in the website's own main colour behind the visual */
+.case__visual {
+  position: relative;
+  padding: 1.75rem 1.75rem 0;
+}
+
+.case__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 4rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--c2) 16%, transparent);
+  z-index: -1;
+}
+
+/* --- Visual: browser sketch, demo or video --------------------------- */
+.mock,
+.case__demo {
+  position: relative;
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s;
+}
+
+.case:nth-child(even) .mock,
+.case:nth-child(even) .case__demo {
+  transform: rotate(1.5deg);
+}
+
+.case:hover .mock,
+.case:hover .case__demo {
+  transform: rotate(0);
+}
+
+.mock {
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  box-shadow: 10px 10px 0 var(--color-digital);
+  background: var(--c1);
+}
+
+.mock__bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--color-ink);
+}
+
+.mock__bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--color-digital-soft);
+}
+
+.mock__page {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  aspect-ratio: 16 / 10;
+  padding: 9% 8%;
+  overflow: hidden;
 }
 
-.project__title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1.25;
+.mock__page > span {
+  display: block;
+  position: relative;
+  z-index: 1;
+  border-radius: 2px;
 }
 
-.project__style {
-  align-self: start;
-  padding: 1.25rem;
-  border-radius: 1rem;
-  background: var(--theme-soft);
+.mock__kicker { width: 22%; height: 0.4rem; background: var(--c2); }
+.mock__title { width: 62%; height: 1.15rem; background: var(--c4); }
+.mock__title--short { width: 40%; }
+.mock__text { width: 55%; height: 0.4rem; margin-top: 0.4rem; background: color-mix(in srgb, var(--c4) 55%, transparent); }
+.mock__text--short { width: 42%; margin-top: 0; }
+.mock__btn { width: 6.5rem; height: 1.6rem; margin-top: 0.6rem; background: var(--c2); }
+.mock__motif,
+.mock__row { position: absolute !important; }
+.mock__row { display: none !important; }
+
+/* Funeral home: light and soft, rounded, quiet cards in a row */
+.mock--funeral-home { background: linear-gradient(120deg, #ffffff 30%, var(--c2) 140%); }
+.mock--funeral-home .mock__kicker { background: var(--c3); }
+.mock--funeral-home .mock__title { background: var(--c1); height: 0.95rem; border-radius: 9999px; }
+.mock--funeral-home .mock__text { background: color-mix(in srgb, var(--c1) 45%, transparent); }
+.mock--funeral-home .mock__btn { background: var(--c1); border-radius: 9999px; }
+.mock--funeral-home .mock__motif {
+  right: 8%; top: 12%; width: 30%; height: 52%;
+  border-radius: 50% 50% 1rem 1rem;
+  background: radial-gradient(circle at 50% 35%, #ffffff, color-mix(in srgb, var(--c1) 35%, #ffffff));
+  opacity: 0.8;
+}
+.mock--funeral-home .mock__row {
+  display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 4%;
+  left: 6%; right: 6%; bottom: -6%; height: 22%;
+}
+.mock--funeral-home .mock__row i {
+  border-radius: 0.5rem; background: #ffffff;
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.25);
+  border-top: 4px solid var(--c3);
 }
 
-.project__palette {
+/* Industrial flooring: deep glossy blue, orange safety stripe, chunky type */
+.mock--industrial-flooring {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--c2) 70%, #ffffff) 0%, var(--c2) 45%, #111a4d 100%);
+}
+.mock--industrial-flooring .mock__kicker { display: none; }
+.mock--industrial-flooring .mock__title { background: #ffffff; height: 1.4rem; width: 50%; }
+.mock--industrial-flooring .mock__title--short { width: 38%; }
+.mock--industrial-flooring .mock__text { background: rgb(255 255 255 / 0.6); }
+.mock--industrial-flooring .mock__btn { background: var(--c1); border-radius: 0; }
+.mock--industrial-flooring .mock__motif {
+  left: -10%; right: -10%; top: 80%; height: 0.55rem;
+  background: var(--c1);
+  transform: rotate(-14deg);
+  opacity: 0.8;
+}
+
+/* Sheet metal: graphite, gold lines, photo with a cut corner and a slanted CTA */
+.mock--sheet-metal { background: var(--c1); }
+.mock--sheet-metal .mock__kicker { background: var(--c2); }
+.mock--sheet-metal .mock__title { background: #ffffff; width: 48%; }
+.mock--sheet-metal .mock__title--short { width: 34%; }
+.mock--sheet-metal .mock__text { background: rgb(255 255 255 / 0.45); width: 40%; }
+.mock--sheet-metal .mock__text--short { width: 30%; }
+.mock--sheet-metal .mock__btn { background: transparent; border: 2px solid var(--c2); border-radius: 0; }
+.mock--sheet-metal .mock__motif {
+  right: 7%; top: 12%; width: 36%; height: 58%;
+  background: linear-gradient(135deg, #6b7783, #3a444e);
+  clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%);
+  box-shadow: none;
+}
+.mock--sheet-metal .mock__motif::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--c2);
+  clip-path: inherit;
+}
+.mock--sheet-metal .mock__row {
+  display: block !important;
+  left: 0; right: 0; bottom: 0; height: 18%;
+  background: linear-gradient(105deg, var(--c3) 0 55%, var(--c2) 55% 56%, #59646f 56%);
+}
+.mock--sheet-metal .mock__row i { display: none; }
+
+/* Demo / video sit in the same tilted frame */
+.case__demo .reveal {
+  max-width: none;
+}
+
+.case__demo .reveal__frame,
+.case__video {
+  border: 2px solid var(--color-ink);
+  box-shadow: 10px 10px 0 var(--color-digital);
+}
+
+.case__demo .reveal {
+  width: min(100%, 20rem);
+}
+
+.case__video {
+  overflow: hidden;
+  background: var(--c1);
+}
+
+.case__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Laser-style corner brackets around the measurement video */
+#project-measurement-lab .case__demo::before,
+#project-measurement-lab .case__demo::after {
+  content: "";
+  position: absolute;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 3px solid var(--c2);
+  z-index: 2;
+  pointer-events: none;
+}
+#project-measurement-lab .case__demo::before { top: -0.7rem; left: -0.7rem; border-right: 0; border-bottom: 0; }
+#project-measurement-lab .case__demo::after { bottom: 2.1rem; right: -0.7rem; border-left: 0; border-top: 0; }
+
+.case__try {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-digital-strong);
+}
+
+.case__try::before {
+  content: "▸ ";
+}
+
+.case__try-touch { display: none; }
+@media (hover: none) {
+  .case__try-mouse { display: none; }
+  .case__try-touch { display: inline; }
+}
+
+/* --- "Design notes": a note pinned to the visual --------------------- */
+.case__notes {
+  position: relative;
+  width: min(100%, 22rem);
+  margin: -1.25rem 0 0 auto;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: #ffffff;
+  border: 2px dashed var(--color-digital);
+  transform: rotate(1deg);
+  z-index: 3;
+}
+
+.case:nth-child(even) .case__notes {
+  margin: -1.25rem auto 0 0;
+  transform: rotate(-1deg);
+}
+
+.case__palette {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.project__palette li {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.6rem;
-  background: var(--swatch);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
-}
-
-.project__fonts {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--theme-strong);
-  margin-bottom: 0.5rem;
-}
-
-.project__look {
-  line-height: 1.65;
-}
-
-.project__subtitle {
-  font-weight: 700;
+  gap: 0.4rem;
   margin-bottom: 0.6rem;
 }
 
-.project__did > ul:first-of-type {
+.case__palette li {
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.case__fonts {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-digital-strong);
+  margin-bottom: 0.4rem;
+}
+
+.case__look {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* --- Story ------------------------------------------------------------ */
+.case__story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1rem;
+}
+
+.case__number {
+  font-family: var(--font-pixel);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--color-digital);
+  text-shadow: 4px 4px 0 var(--color-digital-soft);
+  margin-bottom: 0.25rem;
+}
+
+.case__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.case__summary {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.case__subtitle {
+  margin-top: 0.9rem;
+  font-weight: 700;
+}
+
+.case__did {
   display: grid;
   gap: 0.5rem;
 }
 
-.project__did > ul:first-of-type li {
+.case__did li {
   position: relative;
   padding-left: 1.4rem;
   line-height: 1.55;
 }
 
-/* small pink pixel instead of a round bullet */
-.project__did > ul:first-of-type li::before {
+/* pixel bullet in the website's accent colour */
+.case__did li::before {
   content: "";
   position: absolute;
-  left: 0.2rem;
+  left: 0.15rem;
   top: 0.55em;
   width: 0.5rem;
   height: 0.5rem;
-  background: var(--theme-accent);
+  background: var(--c2);
+  box-shadow: 2px 2px 0 var(--color-digital);
 }
 
-.project__highlight {
+.case__highlight {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem 1.1rem 3.25rem;
+  background: var(--color-digital-soft);
+  line-height: 1.6;
+}
+
+.case__highlight::before {
+  content: "“";
+  position: absolute;
+  left: 0.9rem;
+  top: 0.3rem;
+  font-family: var(--font-pixel);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-digital);
+}
+
+.case__highlight .pixel-label {
+  color: var(--color-digital-strong);
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 899px) {
+  /* On phones: story first, then the visual */
+  .case__story { order: -1; padding-top: 0; }
+  .case__visual { padding: 1.25rem 1.25rem 0; }
+  .case__number { font-size: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock, .case__demo { transition: none; }
+}
+
+/* Under a demo the note sits below the caption instead of overlapping it */
+.case__demo + .case__notes,
+.case:nth-child(even) .case__demo + .case__notes {
   margin-top: 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
-  border: 2px dashed var(--theme-accent);
-  line-height: 1.55;
 }

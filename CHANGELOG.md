@@ -5,6 +5,9 @@ All notable changes to this website are listed here, newest first.
 ## Website projects on Digital examples (redesign/projects)
 - New `projects.json` with one entry per website: type of business, region, look and feel (colour swatches + fonts), what I did and a favourite detail. Client names and links are deliberately left out.
 - New "Websites I built" section on `digital/examples.html`, generated from that file. Only entries with `"public": true` are shown.
+- Every project is a numbered "chapter" in the colours of that website, alternating left and right: a tilted visual (a small CSS sketch of the site, or a live demo/video) with a pinned design note (colours, fonts, look), next to the story (what I did, favourite detail).
+- The drawing-to-photo demo now sits with the precision engineering project and the scroll timeline video with the measurement lab, instead of separately at the top.
+- Sheet metal manufacturer added (gold and graphite, cut-edge details). WPML translation work mentioned where it applies.
 
 ## Unreleased (branch `redesign/digital-overview`)
 
