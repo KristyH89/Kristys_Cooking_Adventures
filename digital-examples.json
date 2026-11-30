@@ -11,6 +11,7 @@
       "CSS",
       "JavaScript"
     ],
-    "public": true
+    "public": false,
+    "_note": "Now shown inside the measurement-lab project in projects.json."
   }
 ]

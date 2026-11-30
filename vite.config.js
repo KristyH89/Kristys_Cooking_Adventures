@@ -20,6 +20,10 @@ const categories = readJson('categories.json')
 // Examples for Digital Adventures. Only entries with "public": true are
 // shown, so work can be prepared before permission to publish it is given.
 const digitalExamples = readJson('digital-examples.json').filter((example) => example.public === true)
+// Website projects (client names left out on purpose), same "public" rule.
+const projects = readJson('projects.json')
+  .projects.filter((project) => project.public === true)
+  .map((project, i) => ({ ...project, number: String(i + 1).padStart(2, '0') }))
 
 // Travel data for the About page. The maps themselves are drawn by
 // scripts/generate-maps.js; here it is grouped for the lists under the maps.
@@ -73,6 +77,7 @@ export default defineConfig({
         navItems: NAV_ITEMS,
         digitalNavItems: DIGITAL_NAV_ITEMS,
         digitalExamples,
+        projects,
         // Used on digital/what-i-do.html
         timeline,
         // Used on the home page
