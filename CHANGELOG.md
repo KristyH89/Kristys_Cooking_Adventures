@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Digital and About in search results (redesign/indexing)
+- Removed `noindex` from `digital.html`, `digital/examples.html`, `digital/what-i-do.html` and `about.html`, so Google may show them.
+- Added those four pages to `staticPages` in `scripts/generate-recipes.js`, so they are listed in sitemap.xml.
+
 ## New address – live 30 November 2026 (pull requests #18, #19, #20)
 - The site moves to https://kristys-creative-adventures.vercel.app. `SITE_URL` in `site.config.js` now points there, so sitemap.xml, robots.txt, canonical/Open Graph tags and the recipe structured data use the new address.
 - `vercel.json` sends every visit to the old address (kristys-cooking-adventures.vercel.app) to the same page on the new one, with a permanent (308) redirect. Old links, bookmarks and search results keep working.
