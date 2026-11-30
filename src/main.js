@@ -7,6 +7,7 @@ import { setupDrawingReveal } from './drawing-reveal.js';
 import { setupFilmstrip } from './filmstrip.js';
 import { setupTimeline } from './timeline.js';
 import { setupRecipeTools } from './recipe-tools.js';
+import { inject } from '@vercel/analytics';
 
 setupNavigation();
 setupMapLabels();
@@ -14,6 +15,11 @@ setupDrawingReveal();
 setupFilmstrip();
 setupTimeline();
 setupRecipeTools();
+
+// Visitor statistics (Vercel Web Analytics): no cookies, no personal data,
+// so no cookie banner is needed. Only counts on the live site; locally and
+// in previews it does nothing. Turn it on under Analytics in Vercel.
+inject();
 
 // Photos shown one after another in the hero slider on the home page.
 

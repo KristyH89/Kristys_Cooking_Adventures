@@ -2,6 +2,9 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Visitor statistics (redesign/analytics)
+- Vercel Web Analytics added (`@vercel/analytics`, `inject()` in `src/main.js`). It counts visitors and page views without cookies or personal data, so no cookie banner is needed. Turn it on in the Vercel project under Analytics; the numbers show up there.
+
 ## Digital and About in search results (redesign/indexing)
 - Removed `noindex` from `digital.html`, `digital/examples.html`, `digital/what-i-do.html` and `about.html`, so Google may show them.
 - Added those four pages to `staticPages` in `scripts/generate-recipes.js`, so they are listed in sitemap.xml.
