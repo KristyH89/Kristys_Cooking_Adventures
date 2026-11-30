@@ -482,15 +482,15 @@ html:has(body[data-theme="digital"]) {
   }
 }
 
-/* Digital: a soft pink pixel landscape (made by Kristy with AI), with the
-   pixel blocks on the right and a calm area behind the text.
-   Image: public/images/site/digital-pixel-banner.jpg */
+/* Digital: a close-up of a pink coding desk with Kristy's own water bottle
+   (made by Kristy with AI), with a soft pink wash behind the text.
+   Image: public/images/site/home-digital-desk.jpg */
 .split__side--digital {
   color: var(--color-ink);
   background-color: var(--color-digital-soft);
-  background-image: url("/images/site/digital-pixel-banner.jpg");
+  background-image: url("/images/site/home-digital-desk.jpg");
   background-size: cover;
-  background-position: right center;
+  background-position: center 30%;
 }
 
 /* A soft pink wash behind the text so the pixels never cut through it */
@@ -499,7 +499,14 @@ html:has(body[data-theme="digital"]) {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to right, rgb(249 233 237 / 0.85) 0%, rgb(249 233 237 / 0.55) 55%, rgb(249 233 237 / 0) 85%);
+  background: linear-gradient(to top, rgb(249 233 237 / 0.96) 0%, rgb(249 233 237 / 0.85) 45%, rgb(249 233 237 / 0) 80%);
+}
+
+/* Phones: the text covers most of the half, so the wash reaches higher. */
+@media (max-width: 767px) {
+  .split__side--digital::before {
+    background: linear-gradient(to top, rgb(249 233 237 / 0.96) 0%, rgb(249 233 237 / 0.88) 70%, rgb(249 233 237 / 0.2) 100%);
+  }
 }
 
 /* "or" badge on the line between the two worlds */
