@@ -1,4 +1,4 @@
-﻿// scripts/generate-recipes.js
+// scripts/generate-recipes.js
 //
 // Reads recipes.json and categories.json, fills in the recipe.hbs and
 // category.hbs templates, and writes the result as separate .html files
@@ -67,8 +67,66 @@ const generatedRecipeFiles = [];
 
 console.log('Generating recipe pages...');
 
+// Structured data (schema.org/Recipe) for search engines and AI tools.
+// Google uses it for recipe results with a photo; it only contains what is
+// really in recipes.json, so nothing is guessed. Optional fields in
+// recipes.json that are picked up when present:
+//   "servings": 4            -> recipeYield, and the portion buttons
+//   "prepTime": "PT20M"      -> ISO 8601 durations (PT1H30M = 1.5 hours)
+//   "cookTime": "PT45M"
+//   "totalTime": "PT1H5M"
+function buildRecipeJsonLd(recipe) {
+  const sections = recipe.sections || [];
+  const ingredients = [
+    ...(recipe.ingredients || []),
+    ...sections.flatMap((section) => section.ingredients || []),
+  ];
+
+  const toSteps = (steps = []) => steps.map((text) => ({ '@type': 'HowToStep', text }));
+  const instructions = recipe.steps
+    ? toSteps(recipe.steps)
+    : sections
+        .filter((section) => section.steps?.length)
+        .map((section) => ({
+          '@type': 'HowToSection',
+          name: section.title,
+          itemListElement: toSteps(section.steps),
+        }));
+
+  const categoryNames = (recipe.category || [])
+    .map((slug) => categories.find((category) => category.slug === slug)?.title)
+    .filter(Boolean);
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: recipe.title,
+    image: [`${SITE_URL}/images/recipe-photos/${recipe.image}`],
+    description: recipe.output || recipe.intro,
+    author: { '@type': 'Person', name: 'Kristy', url: `${SITE_URL}/about.html` },
+    url: `${SITE_URL}/recipe/${recipe.slug}.html`,
+    recipeCategory: categoryNames.length ? categoryNames.join(', ') : undefined,
+    recipeYield: recipe.servings ? `${recipe.servings} servings` : undefined,
+    prepTime: recipe.prepTime,
+    cookTime: recipe.cookTime,
+    totalTime: recipe.totalTime,
+    recipeIngredient: ingredients,
+    recipeInstructions: instructions,
+  };
+
+  // JSON.stringify drops the undefined fields. "<" is escaped so a recipe
+  // text can never close the <script> tag early.
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
 for (const recipe of recipes) {
-  const html = recipeTemplate({ base, siteUrl: SITE_URL, navItems: NAV_ITEMS, ...recipe });
+  const html = recipeTemplate({
+    base,
+    siteUrl: SITE_URL,
+    navItems: NAV_ITEMS,
+    ...recipe,
+    jsonLd: buildRecipeJsonLd(recipe),
+  });
   const outputPath = resolve(recipeOutputDir, `${recipe.slug}.html`);
   writeFileSync(outputPath, html, 'utf-8');
   generatedRecipeFiles.push(`recipe/${recipe.slug}.html`);
