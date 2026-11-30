@@ -169,7 +169,15 @@ console.log('Generating public/sitemap.xml...');
 const siteUrl = SITE_URL;
 const today = new Date().toISOString().split('T')[0];
 
-const staticPages = ['index.html', 'food.html', 'contact.html'];
+const staticPages = [
+  'index.html',
+  'food.html',
+  'digital.html',
+  'digital/examples.html',
+  'digital/what-i-do.html',
+  'about.html',
+  'contact.html',
+];
 
 const sitemapUrls = [
   ...staticPages.map((page) => `${siteUrl}/${page}`),
