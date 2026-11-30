@@ -84,6 +84,62 @@
 
   </div>
 
+  <!-- ===== MY PATH =====
+       Timeline from timeline.json. The line fills in while you scroll and
+       each dot lights up when you reach it (src/timeline.js). -->
+  <section class="max-w-4xl mx-auto px-6 mt-24" aria-labelledby="path-title">
+    <div class="text-center mb-12">
+      <p class="pixel-label text-digital-strong mb-2">My path</p>
+      <h2 id="path-title" class="text-3xl font-bold">From social work to web development</h2>
+      <p class="timeline-legend">
+        <span class="timeline-legend__item timeline-legend__item--digital">Digital</span>
+        <span class="timeline-legend__item timeline-legend__item--life">Study, work and life</span>
+      </p>
+    </div>
+
+    <ol class="timeline" data-timeline>
+      {{#each timeline}}
+      <li class="timeline__item timeline__item--{{kind}}">
+        <span class="timeline__dot" aria-hidden="true"></span>
+        <div class="timeline__card">
+          <p class="timeline__when">{{when}}</p>
+          <h3 class="timeline__title">{{title}}</h3>
+          <p class="timeline__text">{{text}}</p>
+        </div>
+      </li>
+      {{/each}}
+    </ol>
+  </section>
+
+  <!-- ===== CENTRIC: FROM USER TO KEY USER ===== -->
+  <section class="max-w-3xl mx-auto px-6 mt-24 mb-24" aria-labelledby="keyuser-title">
+    <article class="keyuser">
+      <p class="pixel-label text-digital-strong mb-2">Experience</p>
+      <h2 id="keyuser-title" class="text-3xl font-bold mb-6">From user to key user</h2>
+      <p>
+        For years I worked daily with Centric, the case management system we used for social
+        support (Wmo). In 2020 I became a key user. I mapped out our current processes and what we
+        needed, so the application manager knew exactly what to build. When something was ready in
+        the test environment, I tested whether it worked as expected, reported back and retested
+        where needed. Once it went live, I wrote work instructions and showed my colleagues how
+        everything worked.
+      </p>
+      <p>
+        In 2024 I took the Centric training and was the only one from our group to go on to the
+        additional days, for which I received a certificate. That gave me admin rights in the test environment.
+        While testing a new task for supported housing, I found an error, traced the cause, fixed it
+        myself and let the administrator know, so I could carry on testing.
+      </p>
+      <ul class="keyuser__skills" aria-label="What this taught me">
+        <li>Process mapping</li>
+        <li>Testing</li>
+        <li>Troubleshooting</li>
+        <li>Work instructions</li>
+        <li>Training colleagues</li>
+      </ul>
+    </article>
+  </section>
+
 </main>
 
 {{> footer }}

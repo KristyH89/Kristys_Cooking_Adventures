@@ -2,6 +2,14 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Unreleased (branch `redesign/timeline`)
+
+Kristy's own path on the What I do page.
+
+### Added
+- "My path" timeline on `digital/what-i-do.html`, from her first CU2 page to web development today. Data in `timeline.json` (pink = digital, orange = study, work and life). The line fills in while scrolling and each moment lights up when reached (`src/timeline.js`); without JavaScript or with reduced motion everything is shown at once.
+- "From user to key user": her experience as Centric key user, with the skills it taught her.
+
 ## Unreleased (branch `redesign/home-filmstrip`)
 
 Try-out: the latest recipes as a filmstrip.

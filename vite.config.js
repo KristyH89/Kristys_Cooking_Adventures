@@ -24,6 +24,7 @@ const digitalExamples = readJson('digital-examples.json').filter((example) => ex
 // Travel data for the About page. The maps themselves are drawn by
 // scripts/generate-maps.js; here it is grouped for the lists under the maps.
 const travel = readJson('places.json')
+const timeline = readJson('timeline.json').items
 const placesByCountry = []
 for (const place of travel.places) {
   let group = placesByCountry.find((entry) => entry.country === place.country)
@@ -70,6 +71,8 @@ export default defineConfig({
         navItems: NAV_ITEMS,
         digitalNavItems: DIGITAL_NAV_ITEMS,
         digitalExamples,
+        // Used on digital/what-i-do.html
+        timeline,
         // Used on the home page
         // Newest first, with the category names for the label on each card
         latestRecipes: recipes.slice(-8).reverse().map((recipe) => ({

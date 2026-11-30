@@ -677,6 +677,228 @@
 }
 
 /* ==========================================================================
+   Timeline (digital/what-i-do.html, data in timeline.json)
+   A grey track with a coloured line that fills in while scrolling
+   (--timeline-progress, set by src/timeline.js). Dots light up once the
+   line reaches them. Pink = digital, orange = study, work and life.
+   Phones: line on the left. Wide screens: line in the middle, cards
+   alternate left and right.
+   ========================================================================== */
+.timeline-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.timeline-legend__item::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+}
+
+.timeline-legend__item--digital::before {
+  background: var(--color-digital);
+}
+
+.timeline-legend__item--life::before {
+  background: var(--color-general);
+}
+
+.timeline {
+  --timeline-progress: 0;
+  --line-x: 0.75rem;
+  position: relative;
+  list-style: none;
+  padding: 0;
+}
+
+/* Track and fill */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--line-x);
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+}
+
+.timeline::before {
+  bottom: 0;
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.timeline::after {
+  height: calc(var(--timeline-progress) * 100%);
+  background: linear-gradient(to bottom, var(--color-digital), var(--color-general) 50%, var(--color-digital));
+  box-shadow: 0 0 8px 0 color-mix(in srgb, var(--color-digital) 60%, transparent);
+}
+
+/* Without JavaScript the whole line and all items are shown */
+.timeline:not(.timeline--js)::after {
+  height: 100%;
+}
+
+.timeline__item {
+  --dot: var(--color-general);
+  position: relative;
+  padding-left: calc(var(--line-x) + 1.75rem);
+  padding-bottom: 2rem;
+}
+
+.timeline__item--digital {
+  --dot: var(--color-digital);
+}
+
+.timeline__dot {
+  position: absolute;
+  z-index: 1;
+  left: var(--line-x);
+  top: 1.35rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: -0.625rem;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 3px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+  transition: background 0.4s, border-color 0.4s, transform 0.4s;
+}
+
+.timeline:not(.timeline--js) .timeline__dot,
+.timeline__item.is-reached .timeline__dot {
+  background: var(--dot);
+  border-color: var(--dot);
+  transform: scale(1.15);
+}
+
+.timeline__card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.3);
+  border-left: 4px solid var(--dot);
+  opacity: 0.55;
+  transform: translateY(8px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.timeline:not(.timeline--js) .timeline__card,
+.timeline__item.is-reached .timeline__card {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__when {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--color-digital-strong);
+  margin-bottom: 0.2rem;
+}
+
+.timeline__item--life .timeline__when {
+  color: #a3531c;
+}
+
+.timeline__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.timeline__text {
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    --line-x: 50%;
+  }
+
+  .timeline__item {
+    width: 50%;
+    padding-left: 0;
+    padding-right: 2.5rem;
+  }
+
+  .timeline__item:nth-child(even) {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: 2.5rem;
+  }
+
+  /* The dot sits on the middle line for both sides */
+  .timeline__item .timeline__dot {
+    left: 100%;
+  }
+
+  .timeline__item:nth-child(even) .timeline__dot {
+    left: 0;
+  }
+
+  .timeline__item:nth-child(odd) .timeline__card {
+    border-left: 0;
+    border-right: 4px solid var(--dot);
+    text-align: right;
+  }
+
+  /* Cards overlap a little so the timeline doesn't get too long */
+  .timeline__item + .timeline__item {
+    margin-top: -3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__dot,
+  .timeline__card {
+    transition: none;
+  }
+}
+
+/* Centric key-user story */
+.keyuser {
+  background: var(--color-digital-soft);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  line-height: 1.7;
+}
+
+.keyuser p + p {
+  margin-top: 1rem;
+}
+
+.keyuser__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.keyuser__skills li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-digital-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .keyuser {
+    padding: 2.75rem;
+  }
+}
+
+/* ==========================================================================
    Sub-navigation (partials/digital-subnav.hbs)
    ========================================================================== */
 .subnav {
