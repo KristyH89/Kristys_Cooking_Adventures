@@ -281,19 +281,20 @@ html:has(body[data-theme="digital"]) {
    Home page (index.html)
    ========================================================================== */
 .home-intro {
-  background: var(--color-general-soft);
-  padding: 4rem 0;
-  /* Subtle pixel grid in the corner, echoing the logo */
-  background-image:
-    radial-gradient(color-mix(in srgb, var(--color-general) 35%, transparent) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
-  background-position: right -6px top -6px;
-  background-repeat: repeat;
+  /* Photo of a windmill in a tulip field, under an orange layer so the
+     text stays easy to read. Change the photo by replacing
+     public/images/site/home-windmill-tulips.jpg (wide, about 2000px). */
+  background:
+    linear-gradient(to bottom, rgb(255 240 227 / 0.9), rgb(255 240 227 / 0.78) 60%, rgb(232 135 66 / 0.55)),
+    linear-gradient(rgb(232 135 66 / 0.35), rgb(232 135 66 / 0.35)),
+    url("/images/site/home-windmill-tulips.jpg") center 45% / cover no-repeat,
+    var(--color-general-soft);
+  padding: 4.5rem 0;
 }
 
 @media (min-width: 768px) {
   .home-intro {
-    padding: 5rem 0;
+    padding: 6rem 0;
   }
 }
 
