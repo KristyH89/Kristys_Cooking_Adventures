@@ -6,12 +6,14 @@ import { setupMapLabels } from './map-labels.js';
 import { setupDrawingReveal } from './drawing-reveal.js';
 import { setupFilmstrip } from './filmstrip.js';
 import { setupTimeline } from './timeline.js';
+import { setupRecipeTools } from './recipe-tools.js';
 
 setupNavigation();
 setupMapLabels();
 setupDrawingReveal();
 setupFilmstrip();
 setupTimeline();
+setupRecipeTools();
 
 // Photos shown one after another in the hero slider on the home page.
 

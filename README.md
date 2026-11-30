@@ -164,7 +164,16 @@ The coastlines come from [Natural Earth](https://www.naturalearthdata.com/) (pub
 
 A recipe can either have `ingredients` + `steps`, or a `sections` list (for example dough, filling, topping), each with its own `ingredients` and `steps`. Optional fields: `optional`, `storage`, `tip`, `output`. Look at an existing recipe in `recipes.json` for an example of each.
 
-Add new recipes at the end of `recipes.json`: the home page shows the last three entries as "Latest recipes".
+Add new recipes at the end of `recipes.json`: the home page shows the newest entries in the "Fresh from the kitchen" strip.
+
+Extra optional fields, all used only when filled in (nothing is guessed):
+- `servings`, for example `"servings": 4`: shown next to the amount buttons ("8 servings" at 2×) and given to Google as the yield.
+- `prepTime`, `cookTime`, `totalTime`: durations for Google in ISO 8601 format, for example `"PT20M"` (20 minutes) or `"PT1H30M"` (1.5 hours).
+
+Every recipe page gets, without extra work:
+- **Recipe data for Google and AI tools** (schema.org Recipe, JSON-LD in the page head), built from the title, photo, ingredients, steps, categories and `output` in `scripts/generate-recipes.js`. Check a page with Google's Rich Results Test after publishing.
+- **Amount buttons** (½×, 1×, 2×, 3×) that recalculate the number at the start of each ingredient (`src/recipe-tools.js`). Write quantities at the start, like `"250 g flour"`, `"1–2 apples"` or `"1/2 tsp salt"`, so they can be scaled. Ingredients without a number ("Pinch of salt") stay the same.
+- **Cooking mode**: ingredients and steps become tick boxes, the text gets bigger and the screen stays on (where the browser supports it).
 
 Never change the `slug` of an existing recipe: that changes its address and breaks existing links.
 

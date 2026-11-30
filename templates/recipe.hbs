@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -26,6 +26,14 @@
 
   <script type="module" src="/src/main.js"></script>
   <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />
+
+  {{> fonts}}
+
+  {{!-- Recipe details for Google and AI tools, built in
+        scripts/generate-recipes.js (buildRecipeJsonLd). --}}
+  <script type="application/ld+json">
+{{{jsonLd}}}
+  </script>
 </head>
 
 <body data-theme="food" class="min-h-screen flex flex-col bg-[#e9f7f1]">
@@ -44,7 +52,25 @@
     </p>
     {{/if}}
 
-    <div class="bg-white shadow-lg rounded-xl p-8 border border-gray-200">
+    <div class="bg-white shadow-lg rounded-xl p-8 border border-gray-200" data-recipe>
+
+      {{!-- Portion buttons and cooking mode (src/recipe-tools.js).
+            Hidden until the script runs, so nothing broken shows without it. --}}
+      <div class="recipe-tools" data-recipe-tools {{#if servings}}data-servings="{{servings}}"{{/if}} hidden>
+        <div class="recipe-tools__amount" role="group" aria-label="Amount">
+          <span class="pixel-label recipe-tools__label">Amount</span>
+          <button type="button" class="recipe-tools__chip" data-scale="0.5">½×</button>
+          <button type="button" class="recipe-tools__chip" data-scale="1" aria-pressed="true">1×</button>
+          <button type="button" class="recipe-tools__chip" data-scale="2">2×</button>
+          <button type="button" class="recipe-tools__chip" data-scale="3">3×</button>
+          <span class="recipe-tools__servings" data-servings-label aria-live="polite"></span>
+        </div>
+        <button type="button" class="recipe-tools__cook" data-cook-toggle aria-pressed="false">
+          <span class="recipe-tools__cook-icon" aria-hidden="true"></span>
+          <span data-cook-text>Cooking mode</span>
+        </button>
+        <p class="recipe-tools__note" data-tools-note aria-live="polite" hidden></p>
+      </div>
 
       {{!-- SIMPLE RECIPE: has top-level ingredients/steps --}}
       {{#if ingredients}}
@@ -52,7 +78,7 @@
         <h2 class="text-lg font-bold text-green-700 mb-3">Ingredients</h2>
         <ul class="list-disc list-inside mb-6 space-y-1 text-gray-800">
           {{#each ingredients}}
-          <li>{{this}}</li>
+          <li data-ingredient>{{this}}</li>
           {{/each}}
         </ul>
 
@@ -60,7 +86,7 @@
         <h3 class="text-md font-bold text-green-700 mb-2">{{optional.label}}</h3>
         <ul class="list-disc list-inside mb-6 space-y-1 text-gray-800">
           {{#each optional.items}}
-          <li>{{this}}</li>
+          <li data-ingredient>{{this}}</li>
           {{/each}}
         </ul>
         {{/if}}
@@ -68,7 +94,7 @@
         <h2 class="text-lg font-bold text-green-700 mb-3">Process</h2>
         <ol class="list-decimal list-inside mb-6 space-y-2 text-gray-800">
           {{#each steps}}
-          <li>{{this}}</li>
+          <li data-step>{{this}}</li>
           {{/each}}
         </ol>
 
@@ -88,7 +114,7 @@
           <h3 class="text-sm font-semibold text-gray-500 mb-2">Ingredients</h3>
           <ul class="list-disc list-inside mb-4 space-y-1 text-gray-800">
             {{#each ingredients}}
-            <li>{{this}}</li>
+            <li data-ingredient>{{this}}</li>
             {{/each}}
           </ul>
           {{/if}}
@@ -97,7 +123,7 @@
           <h3 class="text-sm font-semibold text-gray-500 mb-2">Process</h3>
           <ol class="list-decimal list-inside space-y-2 text-gray-800">
             {{#each steps}}
-            <li>{{this}}</li>
+            <li data-step>{{this}}</li>
             {{/each}}
           </ol>
           {{/if}}

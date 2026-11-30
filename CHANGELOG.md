@@ -2,6 +2,17 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Unreleased (branch `redesign/recipe-extras`)
+
+Extras for the recipes, and a page for lost visitors.
+
+### Added
+- `404.html`: a "page not found" page in the pixel style, with a big pixel 404, loose green and pink pixels, and three ways back (Home, Cooking, Digital). Vercel shows it automatically for addresses that do not exist; it has `noindex`.
+- Recipe data for Google and AI tools: every recipe page has schema.org Recipe JSON-LD with name, photo, description, author, category, ingredients and steps (sections become HowToSection). Built in `scripts/generate-recipes.js`; only real data from `recipes.json` is used.
+- Amount buttons (½×, 1×, 2×, 3×) on every recipe, which recalculate the quantities at the start of the ingredients, including ranges and fractions (`src/recipe-tools.js`).
+- Cooking mode on every recipe: tick off ingredients and steps, bigger text, and the screen stays on via the Screen Wake Lock API where the browser supports it.
+- Optional recipe fields `servings`, `prepTime`, `cookTime` and `totalTime` (documented in the README).
+
 ## Unreleased (branch `redesign/timeline`)
 
 Kristy's own path on the What I do page.
