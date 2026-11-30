@@ -3,7 +3,7 @@
 All notable changes to this website are listed here, newest first.
 
 ## New tagline (redesign/new-tagline)
-- Kristy's updated logo with the tagline "Recipes I love, things I make" (was "From Kitchen Creations to Digital Adventures"). White background made transparent and the edges trimmed; header image size updated.
+- Kristy's updated logo with the tagline "Mixing flavours, ideas & technology" (was "From Kitchen Creations to Digital Adventures"). White background made transparent and the edges trimmed; header image size updated.
 
 ## Visitor statistics (redesign/analytics)
 - Vercel Web Analytics added (`@vercel/analytics`, `inject()` in `src/main.js`). It counts visitors and page views without cookies or personal data, so no cookie banner is needed. Turn it on in the Vercel project under Analytics; the numbers show up there.
