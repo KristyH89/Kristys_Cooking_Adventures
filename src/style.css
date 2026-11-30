@@ -1147,6 +1147,48 @@ html:has(body[data-theme="digital"]) {
   line-height: 1.3;
 }
 
+.topic__text {
+  line-height: 1.7;
+}
+
+.topic__text p + p,
+.topic__text p + ul {
+  margin-top: 0.75rem;
+}
+
+.topic__text ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Small pink pixel instead of a bullet */
+.topic__text li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.topic__text li + li {
+  margin-top: 0.5rem;
+}
+
+.topic__text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  background: var(--color-digital);
+}
+
+.topic__link {
+  font-weight: 600;
+  color: var(--color-digital-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* ==========================================================================
    About page (about.html)
    ========================================================================== */
