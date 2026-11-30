@@ -1,0 +1,10 @@
+{{!-- Pixel accent font (small labels only), a nod to the pixel-style logo.
+      Include in <head> with {{> fonts}} on pages that use .pixel-label.
+      Pixelify Sans has a "5" that looks like an "S", so the digits come from
+      Tiny5 (only 0-9 are downloaded, see text=). --font-pixel in
+      src/style.css lists Tiny5 first, so numbers use it and letters fall
+      back to Pixelify Sans. --}}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Tiny5&text=0123456789&display=swap" rel="stylesheet" />

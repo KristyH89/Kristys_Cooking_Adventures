@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples – Digital Adventures – Kristy's Creative Adventures</title>
+
+  <meta name="description" content="Examples of web design effects, interactive details and website projects." />
+
+  <!-- Under construction: kept out of search results and out of the sitemap
+       until it has real content. Remove this tag (and add the page to
+       staticPages in scripts/generate-recipes.js) when it is finished. -->
+  <meta name="robots" content="noindex" />
+
+  <script type="module" src="/src/main.js"></script>
+  <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />
+  {{> fonts}}
+</head>
+
+<body data-theme="digital" class="bg-cream text-ink font-sans flex flex-col min-h-screen">
+
+{{> navbar active="digital"}}
+{{> digital-subnav active="examples"}}
+
+<main class="flex-grow">
+
+  <section class="page-intro">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="pixel-label text-digital-strong mb-4">Examples</p>
+      <h1 class="text-4xl font-bold mb-6">Effects, details and projects</h1>
+      <p class="text-lg leading-relaxed">
+        The details are what make a website memorable. Here are effects I built for real projects,
+        recreated with my own photos and content so you can try them yourself.
+      </p>
+    </div>
+  </section>
+
+  <!-- The cards below are generated from digital-examples.json.
+       See "Adding a digital example" in README.md. -->
+  {{#if digitalExamples.length}}
+  <section class="max-w-6xl mx-auto px-6 mt-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {{#each digitalExamples}}
+      <article class="example-card">
+        <div class="example-card__media">
+          {{#if (isVideo media)}}
+          <video src="/images/digital/{{media}}" autoplay muted loop playsinline aria-label="{{mediaAlt}}"></video>
+          {{else}}
+          <img src="/images/digital/{{media}}" alt="{{mediaAlt}}" loading="lazy" />
+          {{/if}}
+        </div>
+        <div class="p-6 flex flex-col gap-3">
+          <p class="pixel-label text-digital-strong">{{type}}</p>
+          <h2 class="text-xl font-bold">{{title}}</h2>
+          <p class="leading-relaxed">{{description}}</p>
+          {{#if tags.length}}
+          <ul class="flex flex-wrap gap-2 mt-1">
+            {{#each tags}}<li class="tag">{{this}}</li>{{/each}}
+          </ul>
+          {{/if}}
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  <!-- Website projects, generated from projects.json. Client names and
+       links are left out on purpose. Every project is a "chapter" in the
+       colours of that website (--c1..--c4 from its palette): a visual on
+       one side (live demo, video or a small CSS sketch of the site) and the
+       story on the other, alternating left and right. -->
+  {{#if projects.length}}
+  <section class="max-w-6xl mx-auto px-6 mt-16" aria-labelledby="projects-title">
+    <div class="max-w-3xl">
+      <p class="pixel-label text-digital-strong mb-3">Projects</p>
+      <h2 id="projects-title" class="text-2xl md:text-3xl font-bold mb-3">Websites I built</h2>
+      <p class="leading-relaxed">
+        During my internship at POZ Ai I built websites for businesses I had never worked with
+        before: a funeral home, a flooring company, precision engineering, a measurement lab and a
+        sheet metal manufacturer. Building a website means learning how a company works, and that
+        turned out to be one of the best parts.
+      </p>
+    </div>
+
+    <div class="cases">
+      {{#each projects}}
+      <article class="case" id="project-{{slug}}"
+               style="--c1: {{palette.[0]}}; --c2: {{palette.[1]}}; --c3: {{palette.[2]}}; --c4: {{palette.[3]}};">
+        <div class="case__visual">
+          {{#if (eq demo "reveal")}}
+          <figure class="case__demo">
+            <div class="reveal" tabindex="0">
+              <div class="reveal__frame">
+                <img class="reveal__photo" src="/images/digital/kristy-photo.webp"
+                     alt="Portrait photo of Kristy" width="900" height="969" loading="lazy" />
+                <div class="reveal__drawing">
+                  <img src="/images/digital/kristy-blueprint.webp" alt="" width="900" height="969" loading="lazy" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="case__try">
+              <span class="case__try-mouse">Live demo: move your mouse over my portrait to scan it</span>
+              <span class="case__try-touch">Live demo: scroll to scan my portrait</span>
+            </figcaption>
+          </figure>
+          {{else if video}}
+          <figure class="case__demo">
+            <div class="case__video">
+              <video src="/images/digital/{{video}}" autoplay muted loop playsinline aria-label="{{videoAlt}}"></video>
+            </div>
+            <figcaption class="case__try">The timeline from the About page, filling in while scrolling</figcaption>
+          </figure>
+          {{else}}
+          <div class="mock mock--{{slug}}" aria-hidden="true">
+            <div class="mock__bar"><span></span><span></span><span></span></div>
+            <div class="mock__page">
+              <span class="mock__kicker"></span>
+              <span class="mock__title"></span>
+              <span class="mock__title mock__title--short"></span>
+              <span class="mock__text"></span>
+              <span class="mock__text mock__text--short"></span>
+              <span class="mock__btn"></span>
+              <span class="mock__motif"></span>
+              <span class="mock__row"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          {{/if}}
+
+          <aside class="case__notes" aria-label="Look and feel">
+            <ul class="case__palette" aria-label="Main colours">
+              {{#each palette}}<li style="--swatch: {{this}}"><span class="sr-only">{{this}}</span></li>{{/each}}
+            </ul>
+            <p class="case__fonts">{{fonts}}</p>
+            <p class="case__look">{{look}}</p>
+          </aside>
+        </div>
+
+        <div class="case__story">
+          <p class="case__number" aria-hidden="true">{{number}}</p>
+          <p class="pixel-label text-digital-strong">{{sector}} · {{region}}</p>
+          <h3 class="case__title">{{title}}</h3>
+          <p class="case__summary">{{summary}}</p>
+
+          <h4 class="case__subtitle">What I did</h4>
+          <ul class="case__did">
+            {{#each did}}<li>{{this}}</li>{{/each}}
+          </ul>
+
+          {{#if highlight}}
+          <blockquote class="case__highlight">
+            <p class="pixel-label">Favourite detail</p>
+            <p>{{highlight}}</p>
+          </blockquote>
+          {{/if}}
+
+          {{#if tags.length}}
+          <ul class="flex flex-wrap gap-2 mt-5">
+            {{#each tags}}<li class="tag">{{this}}</li>{{/each}}
+          </ul>
+          {{/if}}
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+</main>
+
+{{> footer }}
+
+</body>
+</html>

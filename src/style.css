@@ -1,61 +1,2585 @@
 @import "tailwindcss";
 
-.hero-wrapper {
-  max-width: 1200px;
-  margin: 40px auto;
-  border-radius: 20px;
-  overflow: hidden;
+/* ==========================================================================
+   Colour palette
+   --------------------------------------------------------------------------
+   One accent colour per part of the site, each with a soft background tint
+   and a darker "strong" shade for text and links (the accents themselves
+   are too light for small text on a light background).
+
+   Defined with @theme, so Tailwind also creates utilities for them,
+   for example bg-food-soft, text-digital-strong or border-general.
+   ========================================================================== */
+@theme {
+  /* Cooking Adventures */
+  --color-food: #36976f;
+  --color-food-soft: #e9f7f1;
+  --color-food-strong: #2a7757;
+
+  /* Digital Adventures */
+  --color-digital: #e57a9c;
+  --color-digital-soft: #f9e9ed;
+  --color-digital-strong: #a84e6a;
+
+  /* General pages: home, about, contact */
+  --color-general: #e88742;
+  --color-general-soft: #fff0e3;
+  --color-general-strong: #b5571a;
+
+  /* Neutral base */
+  --color-cream: #fffbf5;
+  --color-ink: #2b2a28;
+
+  /* Pixel accent font for small labels (loaded from Google Fonts in the
+     page head). Falls back to a monospace font. */
+  --font-pixel: "Tiny5", "Pixelify Sans", ui-monospace, monospace; /* Tiny5 = digits only, see partials/fonts.hbs */
+}
+
+/* ==========================================================================
+   Coloured scrollbar
+   The page scrollbar takes the colour of the page theme: orange on general
+   pages, green on Cooking, pink on Digital. The scrollbar belongs to <html>,
+   while the theme is set on <body>, hence :has(). Browsers without :has()
+   keep the orange default.
+   ========================================================================== */
+html {
+  --scroll-thumb: var(--color-general);
+  --scroll-track: var(--color-general-soft);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+html:has(body[data-theme="food"]) {
+  --scroll-thumb: var(--color-food);
+  --scroll-track: var(--color-food-soft);
+}
+
+html:has(body[data-theme="digital"]) {
+  --scroll-thumb: var(--color-digital);
+  --scroll-track: var(--color-digital-soft);
+}
+
+/* Older Safari and Chrome versions use these instead of scrollbar-color */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid var(--scroll-track);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Page themes
+   --------------------------------------------------------------------------
+   Every page sets data-theme on <body>: "food", "digital" or "general".
+   Shared components (navbar, footer, buttons) only use the --theme-*
+   variables below, so they automatically get the colours of the page
+   they are on.
+
+   The food theme reproduces the original green look exactly.
+   ========================================================================== */
+[data-theme="food"] {
+  --theme-accent: var(--color-food);
+  --theme-soft: var(--color-food-soft);
+  --theme-strong: var(--color-food-strong);
+  --theme-nav-bg: rgb(54 151 111 / 0.6);
+  --theme-nav-text: #ffffff;
+  --theme-nav-hover: #bbf7d0;
+  --theme-footer-bg: var(--color-food);
+  --theme-footer-text: #ffffff;
+  --theme-footer-muted: #bbf7d0;
+}
+
+[data-theme="digital"] {
+  --theme-accent: var(--color-digital);
+  --theme-soft: var(--color-digital-soft);
+  --theme-strong: var(--color-digital-strong);
+  --theme-nav-bg: var(--color-digital);
+  --theme-nav-text: var(--color-ink);
+  --theme-nav-hover: #ffffff;
+  --theme-footer-bg: var(--color-digital);
+  --theme-footer-text: var(--color-ink);
+  --theme-footer-muted: var(--color-ink);
+}
+
+[data-theme="general"] {
+  --theme-accent: var(--color-general);
+  --theme-soft: var(--color-general-soft);
+  --theme-strong: var(--color-general-strong);
+  --theme-nav-bg: var(--color-general);
+  --theme-nav-text: var(--color-ink);
+  --theme-nav-hover: #ffffff;
+  --theme-footer-bg: var(--color-general);
+  --theme-footer-text: var(--color-ink);
+  --theme-footer-muted: var(--color-ink);
+}
+
+/* ==========================================================================
+   Navigation (partials/navbar.hbs)
+   ========================================================================== */
+.site-nav {
+  background: var(--theme-nav-bg);
+  color: var(--theme-nav-text);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.site-nav__menu {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 1rem 1.5rem;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--theme-nav-hover);
+}
+
+/* Current page */
+.site-nav__link[aria-current="page"] {
+  border-bottom-color: currentColor;
+}
+
+/* --- Dropdown (Food categories) ------------------------------------
+   The arrow is a small pixel chevron (an SVG in navbar.hbs) that flips
+   when the list is open. The list itself is always in the food colours,
+   because it leads to recipes, whatever theme the current page has. */
+.site-nav__item--sub {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-.hero-image {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  object-position: center;
+.site-nav__sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 0.3rem;
+  transition: background-color 0.2s;
+}
+
+.site-nav__sub-toggle:hover,
+.site-nav__sub-toggle:focus-visible {
+  background: rgb(255 255 255 / 0.25);
+}
+
+.site-nav__arrow {
+  transition: transform 0.25s;
+}
+
+.site-nav__sub {
+  min-width: 14rem;
+  padding: 0.5rem;
+  background: #ffffff;
+  border-top: 4px solid var(--color-food);
+  box-shadow: 6px 6px 0 var(--color-food-soft), 0 12px 24px -12px rgb(0 0 0 / 0.35);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.site-nav__sub-link {
+  position: relative;
   display: block;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+  padding: 0.55rem 0.9rem 0.55rem 1.6rem;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.fade-in {
+/* small green pixel that appears on hover */
+.site-nav__sub-link::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: calc(50% - 0.2rem);
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--color-food);
+  transform: scale(0);
+  transition: transform 0.15s;
+}
+
+.site-nav__sub-link:hover,
+.site-nav__sub-link:focus-visible {
+  background: var(--color-food-soft);
+  color: var(--color-food-strong);
+}
+
+.site-nav__sub-link:hover::before,
+.site-nav__sub-link:focus-visible::before {
+  transform: scale(1);
+}
+
+@media (min-width: 768px) {
+  .site-nav__sub {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: 50%;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -0.4rem);
+    transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+  }
+
+  /* invisible bridge so the mouse can travel from "Food" to the list */
+  .site-nav__sub::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 1.2rem;
+  }
+
+  .site-nav__item--sub:hover .site-nav__sub,
+  .site-nav__item--sub:focus-within .site-nav__sub,
+  .site-nav__item--sub.is-sub-open .site-nav__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.18s, transform 0.18s;
+  }
+
+  .site-nav__item--sub:hover .site-nav__arrow,
+  .site-nav__item--sub:focus-within .site-nav__arrow,
+  .site-nav__item--sub.is-sub-open .site-nav__arrow {
+    transform: rotate(180deg);
+  }
+
+  /* closed with Escape while still hovered */
+  .site-nav__item--sub.is-sub-closed .site-nav__sub {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .site-nav__item--sub.is-sub-closed .site-nav__arrow {
+    transform: none;
+  }
+}
+
+/* The toggle button is only shown on small screens. */
+.site-nav__toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .site-nav__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Hamburger icon: three bars, drawn with one span and its shadows. */
+  .site-nav__icon {
+    position: relative;
+    width: 1.25rem;
+    height: 0.875rem;
+  }
+
+  .site-nav__icon span,
+  .site-nav__icon::before,
+  .site-nav__icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .site-nav__icon::before { top: 0; }
+  .site-nav__icon span { top: calc(50% - 1px); }
+  .site-nav__icon::after { bottom: 0; }
+
+  /* Icon turns into a cross while the menu is open. */
+  .site-nav__toggle[aria-expanded="true"] .site-nav__icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .site-nav__toggle[aria-expanded="true"] .site-nav__icon span {
+    opacity: 0;
+  }
+  .site-nav__toggle[aria-expanded="true"] .site-nav__icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Collapsed by default; the footer repeats every link for visitors
+     without JavaScript. */
+  .site-nav__menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 1.5rem 1rem;
+  }
+
+  .site-nav.is-open .site-nav__menu {
+    display: flex;
+  }
+
+  .site-nav__link {
+    padding: 0.5rem 0;
+  }
+}
+
+/* Dropdown on phones: opens under "Food" with the arrow button */
+@media (max-width: 767px) {
+  .site-nav__item--sub {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-nav__sub {
+    display: none;
+    flex-basis: 100%;
+    margin: 0.25rem 0 0.5rem;
+    text-align: center;
+    box-shadow: 4px 4px 0 var(--color-food-soft);
+  }
+
+  .site-nav__item--sub.is-sub-open .site-nav__sub {
+    display: block;
+  }
+
+  .site-nav__item--sub.is-sub-open .site-nav__arrow {
+    transform: rotate(180deg);
+  }
+
+  .site-nav__sub-link {
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   Footer (partials/footer.hbs)
+   ========================================================================== */
+.site-footer {
+  background: var(--theme-footer-bg);
+  color: var(--theme-footer-text);
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--theme-nav-hover);
+}
+
+.site-footer__copy {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--theme-footer-muted);
+}
+
+/* ==========================================================================
+   Shared small components
+   ========================================================================== */
+
+/* Small retro label above headings, a nod to the pixel-style logo. */
+.pixel-label {
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Recipe card used on the home page */
+.recipe-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 25px -12px rgb(0 0 0 / 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.recipe-card:hover,
+.recipe-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px -14px rgb(0 0 0 / 0.3);
+}
+
+/* ==========================================================================
+   Home page (index.html)
+   ========================================================================== */
+.home-intro {
+  /* Photo of a windmill in a tulip field, under an orange layer so the
+     text stays easy to read. Change the photo by replacing
+     public/images/site/home-windmill-tulips.jpg (wide, about 2000px; made by Kristy
+     with AI). The windmill sits on the right, hence the 72% position, so it
+     stays in view on phones too. */
+  background:
+    radial-gradient(ellipse 60% 75% at 50% 50%, rgb(255 240 227 / 0.9), rgb(255 240 227 / 0.6) 70%, rgb(255 240 227 / 0.35)),
+    linear-gradient(rgb(232 135 66 / 0.18), rgb(232 135 66 / 0.18)),
+    url("/images/site/home-windmill-tulips.jpg") 72% 35% / cover no-repeat,
+    var(--color-general-soft);
+  padding: 4.5rem 0;
+}
+
+/* Phones: the windmill sits right behind the text, so the light layer
+   covers more of the photo there. */
+@media (max-width: 767px) {
+  .home-intro {
+    background-image:
+      linear-gradient(rgb(255 240 227 / 0.78), rgb(255 240 227 / 0.7) 70%, rgb(255 240 227 / 0.4)),
+      linear-gradient(rgb(232 135 66 / 0.18), rgb(232 135 66 / 0.18)),
+      url("/images/site/home-windmill-tulips.jpg");
+  }
+}
+
+@media (min-width: 768px) {
+  .home-intro {
+    padding: 6rem 0;
+  }
+}
+
+/* Breathing room between the welcome photo and the Cooking/Digital band. */
+.home-doors {
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .home-doors {
+    margin-top: 4.5rem;
+  }
+}
+
+/* The split: Cooking and Digital as two halves of one band.
+   Wide screens: the hovered (or focused) side grows from 1 to 1.7 parts and
+   the other side shrinks, with its description fading out so the text never
+   gets squeezed. Phones: the halves are stacked.
+   The band runs the full width of the screen; the text lines up with the
+   rest of the page content via --split-edge. */
+.split {
+  --split-edge: max(2.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.split__side {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 22rem;
+  padding: 2rem;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .split {
+    flex-direction: row;
+    height: 34rem;
+  }
+
+  .split .split__side--food {
+    justify-content: flex-start;
+    padding-left: var(--split-edge);
+  }
+
+  .split .split__side--digital {
+    padding-right: var(--split-edge);
+  }
+
+  .split__side {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 3rem 3rem 3.5rem;
+    transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Only the side that is not hovered shrinks (a plain rule here would
+     out-rank the :hover rule below, because :has adds specificity) */
+  .split:has(.split__side:hover, .split__side:focus-visible) .split__side:not(:hover, :focus-visible) {
+    flex-grow: 0.75;
+  }
+
+  .split .split__side:hover,
+  .split .split__side:focus-visible {
+    flex-grow: 1.7;
+  }
+
+  /* The description of the side that makes room fades out */
+  .split:has(.split__side:hover, .split__side:focus-visible) .split__side:not(:hover, :focus-visible) .split__text,
+  .split:has(.split__side:hover, .split__side:focus-visible) .split__side:not(:hover, :focus-visible) .split__cta {
+    opacity: 0;
+  }
+}
+
+/* Static variant (About page): both halves stay the same width, the text
+   never fades and the band grows with its text instead of a fixed height.
+   The photo gets a stronger green wash because there is more text on it. */
+.split--static .split__side {
+  align-items: center;
+  line-height: 1.7;
+}
+
+.split--static .split__side--food::before {
+  background: linear-gradient(to top, rgb(30 92 66 / 0.94), rgb(42 119 87 / 0.82));
+}
+
+.split--static .split__side--digital::before {
+  background: rgb(249 233 237 / 0.88);
+}
+
+.split--static .split__content {
+  max-width: 34rem;
+}
+
+/* "&" reads better in the normal font than in the pixel font */
+.split--static .split__or {
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.split--static .split__cta {
+  margin-top: 0.5rem;
+  /* The home page fades the link of the side that makes room; here both
+     sides always stay readable, so this must win over that rule. */
+  opacity: 1 !important;
+}
+
+@media (min-width: 768px) {
+  .split.split--static {
+    height: auto;
+  }
+
+  .split--static .split__side {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    transition: none;
+  }
+
+  .split.split--static:has(.split__side:hover) .split__side,
+  .split.split--static .split__side:hover {
+    flex-grow: 1;
+  }
+
+  .split--static .split__side--food:hover .split__image {
+    transform: scale(1.03);
+  }
+}
+
+/* Cooking: the photo slider fills the whole half, with a green gradient
+   at the bottom so the white text stays readable. */
+.split__side--food {
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--color-food-strong);
+}
+
+.split__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1s ease-in-out, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* src/main.js adds .fade-in to fade each new photo in */
+.split__image.fade-in {
   opacity: 1;
 }
 
-.hero-overlay {
+.split__side--food:hover .split__image {
+  transform: scale(1);
+}
+
+.split__side--food::before {
+  content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+  background: linear-gradient(to top, rgb(30 92 66 / 0.95) 0%, rgb(42 119 87 / 0.75) 55%, rgb(42 119 87 / 0.25) 100%);
+}
 
+@media (min-width: 768px) {
+  .split__side--food::before {
+    background: linear-gradient(to top, rgb(30 92 66 / 0.92) 0%, rgb(42 119 87 / 0.55) 45%, rgb(42 119 87 / 0) 75%);
+  }
+}
+
+/* Digital: a close-up of a pink coding desk with Kristy's own water bottle
+   (made by Kristy with AI), with a soft pink wash behind the text.
+   Image: public/images/site/home-digital-desk.jpg */
+.split__side--digital {
+  color: var(--color-ink);
+  background-color: var(--color-digital-soft);
+  background-image: url("/images/site/home-digital-desk.jpg");
+  background-size: cover;
+  background-position: center 30%;
+}
+
+/* A soft pink wash behind the text so the pixels never cut through it */
+.split__side--digital::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(249 233 237 / 0.96) 0%, rgb(249 233 237 / 0.85) 45%, rgb(249 233 237 / 0) 80%);
+}
+
+/* Phones: the text covers most of the half, so the wash reaches higher. */
+@media (max-width: 767px) {
+  .split__side--digital::before {
+    background: linear-gradient(to top, rgb(249 233 237 / 0.96) 0%, rgb(249 233 237 / 0.88) 70%, rgb(249 233 237 / 0.2) 100%);
+  }
+}
+
+/* "or" badge on the line between the two worlds */
+.split__or {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 768px) {
+  .split__or {
+    left: 0;
+    top: 50%;
+  }
+}
+
+.split__content {
+  max-width: 28rem;
+}
+
+.split__label {
+  margin-bottom: 0.6rem;
+}
+
+.split__side--food .split__label {
+  color: #bbf7d0;
+}
+
+.split__side--digital .split__label {
+  color: var(--color-digital-strong);
+}
+
+.split__title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.split__text {
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  transition: opacity 0.35s;
+}
+
+.split__cta {
+  display: inline-block;
+  font-weight: 700;
+  padding-bottom: 2px;
+  border-bottom: 2px solid currentColor;
+  transition: opacity 0.35s;
+}
+
+.split__side--digital .split__cta {
+  color: var(--color-digital-strong);
+}
+
+.split__side:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -6px;
+}
+
+/* Respect visitors who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .split__side,
+  .split__image,
+  .split__text,
+  .split__cta,
+  .recipe-card,
+  .recipe-card img {
+    transition: none;
+  }
+
+  .recipe-card:hover {
+    transform: none;
+  }
+}
+
+/* Filmstrip: latest recipes in one row you scroll or swipe sideways.
+   The row lines up with the page content on the left and runs off the
+   screen on the right, so it is clear there is more to see. */
+.filmstrip {
+  --strip-gutter: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--strip-gutter);
+  padding: 0.5rem var(--strip-gutter) 1.5rem;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.filmstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.filmstrip__item {
+  flex: 0 0 auto;
+  width: min(72vw, 17rem);
+  scroll-snap-align: start;
+}
+
+.filmstrip__card,
+.filmstrip__more {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  align-items: center;
-
-  text-align: center;
-  color: white;
-  padding: 2rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 28px -16px rgb(0 0 0 / 0.4);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
 }
 
-.hero-title {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+.filmstrip__card:hover,
+.filmstrip__card:focus-visible,
+.filmstrip__more:hover,
+.filmstrip__more:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 34px -18px rgb(0 0 0 / 0.45);
+}
+
+.filmstrip__card:focus-visible,
+.filmstrip__more:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.filmstrip__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filmstrip__card:hover .filmstrip__image {
+  transform: scale(1.06);
+}
+
+/* Green fade at the bottom keeps the white title readable on any photo */
+.filmstrip__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(30 92 66 / 0.92) 0%, rgb(30 92 66 / 0.5) 35%, rgb(30 92 66 / 0) 60%);
+}
+
+.filmstrip__caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  color: #ffffff;
+}
+
+.filmstrip__category {
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--color-food-strong);
+  font-size: 0.75rem;
   font-weight: 700;
+}
+
+.filmstrip__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Last card: a link to all recipes */
+.filmstrip__more {
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: var(--color-food-strong);
+  color: #ffffff;
+}
+
+.filmstrip__more .pixel-label {
+  color: #bbf7d0;
+}
+
+/* Arrow buttons: only useful with a mouse, so hidden on touch screens */
+.filmstrip__buttons {
+  display: none;
+  gap: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filmstrip__buttons {
+    display: flex;
+  }
+}
+
+.filmstrip__button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-food-strong);
+  color: var(--color-food-strong);
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.filmstrip__button:hover:not(:disabled) {
+  background: var(--color-food-strong);
+  color: #ffffff;
+}
+
+.filmstrip__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip__card,
+  .filmstrip__more,
+  .filmstrip__image {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Timeline "My path" (digital/what-i-do.html, data in timeline.json)
+   Two tracks of pixel blocks: orange for study, work and life, pink for
+   digital. Each moment sits on its own track; at the last item the tracks
+   step towards each other and become one line. src/timeline.js sets
+   --lanes-end (where the tracks stop) and --fill (how far they are lit).
+   Phones: both tracks on the left, small blocks. Wide screens: tracks in
+   the middle, orange moments on the left, pink moments on the right.
+   ========================================================================== */
+.timeline-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.timeline-legend__item::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  vertical-align: -0.05rem;
+}
+
+.timeline-legend__item--digital::before {
+  background: var(--color-digital);
+}
+
+.timeline-legend__item--life::before {
+  background: var(--color-general);
+}
+
+.timeline {
+  /* Pixel grid: block size, gap, and the distance from the centre line to
+     each track (two steps of block + gap, so the staircase lines up). */
+  --block: 4px;
+  --step: calc(var(--block) * 1.75);
+  --half: calc(var(--step) * 2);
+  --center: calc(var(--half) + var(--block));
+  --lanes-end: 100%;
+  --fill: 0px;
+  position: relative;
+}
+
+.timeline__lane {
+  position: absolute;
+  top: 0;
+  width: var(--block);
+  height: var(--lanes-end);
+  margin-left: calc(var(--block) / -2);
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ink) 14%, transparent) 0 var(--block),
+    transparent var(--block) var(--step)
+  );
+}
+
+.timeline__lane--life {
+  left: calc(var(--center) - var(--half));
+}
+
+.timeline__lane--digital {
+  left: calc(var(--center) + var(--half));
+}
+
+/* The lit part of each track */
+.timeline__lane::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(var(--fill), 100%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--lane-colour) 0 var(--block),
+    transparent var(--block) var(--step)
+  );
+}
+
+.timeline__lane--life::after {
+  --lane-colour: var(--color-general);
+}
+
+.timeline__lane--digital::after {
+  --lane-colour: var(--color-digital);
+}
+
+.timeline__list {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline__item {
+  --dot: var(--color-general);
+  --lane-x: calc(var(--center) - var(--half));
+  position: relative;
+  padding-left: calc(var(--center) + var(--half) + 1.5rem);
+  padding-bottom: 2.25rem;
+}
+
+.timeline__item--digital {
+  --dot: var(--color-digital);
+  --lane-x: calc(var(--center) + var(--half));
+}
+
+/* Square "pixel" dot on its own track */
+.timeline__dot {
+  position: absolute;
+  z-index: 1;
+  left: var(--lane-x);
+  top: 0.35rem;
+  width: calc(var(--block) * 3);
+  height: calc(var(--block) * 3);
+  margin-left: calc(var(--block) * -1.5);
+  border-radius: 2px;
+  background: var(--color-cream);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ink) 22%, transparent);
+  transition: background 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+
+.timeline:not(.timeline--js) .timeline__dot,
+.timeline__item.is-reached .timeline__dot {
+  background: var(--dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 25%, transparent);
+  transform: scale(1.1);
+}
+
+.timeline__body {
+  max-width: 24rem;
+  opacity: 0.4;
+  transform: translateY(6px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.timeline:not(.timeline--js) .timeline__body,
+.timeline__item.is-reached .timeline__body {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__when {
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-digital-strong);
+  margin-bottom: 0.4rem;
+}
+
+.timeline__item--life .timeline__when {
+  color: #b4581a;
+}
+
+.timeline__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.timeline__text {
+  line-height: 1.6;
+}
+
+/* Last item: the staircase, then one shared dot on the centre line */
+.timeline__merge {
+  position: absolute;
+  top: 0;
+  left: var(--center);
+  width: calc(var(--block) * 9);
+  height: calc(var(--block) * 6.25);
+  margin-left: calc(var(--block) * -4.5);
+  overflow: visible;
+}
+
+.merge-block {
+  fill: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  transition: fill 0.3s;
+}
+
+.timeline__item--merge.is-reached .merge-block--life,
+.timeline:not(.timeline--js) .merge-block--life {
+  fill: var(--color-general);
+}
+
+.timeline__item--merge.is-reached .merge-block--digital,
+.timeline:not(.timeline--js) .merge-block--digital {
+  fill: var(--color-digital);
+  transition-delay: 0s;
+}
+
+.timeline__item--merge.is-reached .merge-block--both,
+.timeline:not(.timeline--js) .merge-block--both {
+  fill: url(#merge-both);
+}
+
+.timeline__item--merge {
+  --lane-x: var(--center);
+  padding-top: calc(var(--block) * 7);
+  padding-bottom: 0;
+}
+
+.timeline__item--merge .timeline__dot {
+  top: calc(var(--block) * 7 + 0.35rem);
+  width: calc(var(--block) * 4);
+  height: calc(var(--block) * 4);
+  margin-left: calc(var(--block) * -2);
+  background: var(--color-cream);
+}
+
+.timeline__item--merge.is-reached .timeline__dot,
+.timeline:not(.timeline--js) .timeline__item--merge .timeline__dot {
+  background: linear-gradient(90deg, var(--color-general), var(--color-digital));
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    --block: 8px;
+    --center: 50%;
+  }
+
+  /* Orange moments on the left of the tracks, pink ones on the right */
+  .timeline__item {
+    width: 50%;
+    padding-left: 0;
+    padding-right: calc(var(--half) + 2.5rem);
+    text-align: right;
+  }
+
+  .timeline__item .timeline__body {
+    margin-left: auto;
+  }
+
+  .timeline__item--life .timeline__dot {
+    left: calc(100% - var(--half));
+  }
+
+  .timeline__item--digital {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: calc(var(--half) + 2.5rem);
+    text-align: left;
+  }
+
+  .timeline__item--digital .timeline__body {
+    margin-left: 0;
+  }
+
+  .timeline__item--digital .timeline__dot {
+    left: var(--half);
+  }
+
+  /* When the side changes, let the next moment start a little higher */
+  .timeline__item--life + .timeline__item--digital,
+  .timeline__item--digital + .timeline__item--life {
+    margin-top: -2.5rem;
+  }
+
+  /* "Now" sits centred under the point where the tracks meet */
+  .timeline__item--merge,
+  .timeline__item--life + .timeline__item--merge {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .timeline__item--merge .timeline__dot {
+    left: 50%;
+  }
+
+  .timeline__item--merge .timeline__body {
+    margin: 0 auto;
+    padding-top: calc(var(--block) * 6.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__dot,
+  .timeline__body,
+  .merge-block {
+    transition: none;
+  }
+}
+
+/* Centric key-user story */
+.keyuser {
+  background: var(--color-digital-soft);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  line-height: 1.7;
+}
+
+.keyuser p + p {
+  margin-top: 1rem;
+}
+
+.keyuser__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.keyuser__skills li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-digital-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .keyuser {
+    padding: 2.75rem;
+  }
+}
+
+/* ==========================================================================
+   Sub-navigation (partials/digital-subnav.hbs)
+   ========================================================================== */
+.subnav {
+  background: var(--theme-soft);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-accent) 35%, transparent);
+}
+
+.subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.subnav__link {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  color: var(--theme-strong);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.subnav__link:hover,
+.subnav__link:focus-visible {
+  background: #ffffff;
+}
+
+.subnav__link[aria-current="page"] {
+  background: var(--theme-accent);
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   Digital Adventures pages
+   ========================================================================== */
+.page-intro {
+  background: var(--theme-soft);
+  padding: 4rem 0 3.5rem;
+}
+
+/* Digital overview: Kristy's own workspace (two screens and a laptop) in
+   pink duotone behind the intro, under a soft pink wash so the text stays
+   readable. Image: public/images/site/digital-workspace-pink.jpg */
+.page-intro--workspace {
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgb(249 233 237 / 0.93), rgb(249 233 237 / 0.72) 70%, rgb(249 233 237 / 0.5)),
+    url("/images/site/digital-workspace-pink.jpg") center 60% / cover no-repeat,
+    var(--color-digital-soft);
+  padding: 5rem 0 4.5rem;
+}
+
+@media (max-width: 767px) {
+  .page-intro--workspace {
+    background-image:
+      linear-gradient(rgb(249 233 237 / 0.85), rgb(249 233 237 / 0.85)),
+      url("/images/site/digital-workspace-pink.jpg");
+  }
+}
+
+/* Card for one example (digital/examples.html) */
+.example-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ffffff;
+  border-top: 5px solid var(--theme-accent);
+  box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.3);
+}
+
+.example-card__media {
+  aspect-ratio: 16 / 10;
+  background: var(--theme-soft);
+}
+
+.example-card__media img,
+.example-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--theme-soft);
+  color: var(--theme-strong);
+}
+
+/* Visible marker for text that Kristy still has to write.
+   Search the code for "placeholder-text" to find them all. */
+.placeholder-text {
+  border: 2px dashed color-mix(in srgb, var(--theme-accent) 60%, transparent);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  font-style: italic;
+}
+
+/* Numbered topic on the What I do page */
+.topic {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--theme-accent) 30%, transparent);
+}
+
+@media (min-width: 768px) {
+  .topic {
+    grid-template-columns: 14rem 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.topic__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.topic__text {
+  line-height: 1.7;
+}
+
+.topic__text p + p,
+.topic__text p + ul {
+  margin-top: 0.75rem;
+}
+
+.topic__text ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Small pink pixel instead of a bullet */
+.topic__text li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.topic__text li + li {
+  margin-top: 0.5rem;
+}
+
+.topic__text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  background: var(--color-digital);
+}
+
+.topic__link {
+  font-weight: 600;
+  color: var(--color-digital-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   About page (about.html)
+   ========================================================================== */
+
+/* The kitchen + creative band reuses .split--static (see Home page). */
+kbd {
+  font-family: var(--font-pixel);
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+  border: 1px solid #d6d3d1;
+  border-bottom-width: 3px;
+  border-radius: 0.35rem;
+  background: var(--color-cream);
+}
+
+/* --- Travel maps (SVG generated by scripts/generate-maps.js) ------------ */
+.map-card {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.3);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map__sea {
+  fill: #fdf7f0;
+}
+
+.map__land {
+  fill: #f6dcc5;
+  stroke: #e7b58c;
+  stroke-width: 0.6;
+}
+
+.map__borders {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 0.8;
+}
+
+.map__pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.map__pin circle {
+  fill: var(--color-general-strong);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  transition: transform 0.2s;
+}
+
+.map__pin .map__pin-halo {
+  fill: color-mix(in srgb, var(--color-general) 30%, transparent);
+  stroke: none;
+}
+
+.map__pin:hover circle,
+.map__pin:focus-visible circle,
+.map__pin.is-active circle {
+  transform: scale(1.4);
+}
+
+.map__pin:focus-visible .map__pin-halo {
+  fill: color-mix(in srgb, var(--color-general) 55%, transparent);
+}
+
+.map__route {
+  fill: none;
+  stroke: var(--color-general);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 5;
+}
+
+.map__sight {
+  fill: var(--color-food);
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+.map__label {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  fill: var(--color-ink);
+  paint-order: stroke;
+  stroke: #fdf7f0;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Name label above a dot, placed by src/map-labels.js */
+.map-label {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.4);
+}
+
+.map-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.map-label[hidden] {
+  display: none;
+}
+
+.map-card__caption {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  color: #6b6560;
+  border-top: 1px solid #f3e6da;
+}
+
+/* List version of the map, for small screens and screen readers */
+.place-list {
+  margin-top: 1.5rem;
+}
+
+.place-list summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-general-strong);
+}
+
+.place-list__grid {
+  display: grid;
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+
+.place-list__grid dt {
+  font-weight: 700;
+}
+
+.place-list__grid dd {
+  margin: 0;
+  color: #57524d;
+}
+
+/* Road trip: text and list next to the map on wide screens */
+.roadtrip {
+  display: grid;
+  gap: 2rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .roadtrip {
+    grid-template-columns: 2fr 3fr;
+    gap: 3rem;
+  }
+}
+
+.roadtrip__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  font-size: 0.9rem;
   margin-bottom: 1rem;
 }
 
-.hero-text {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-bottom: 2rem;
+.roadtrip__key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
 }
 
-.hero-button {
-  background: rgb(54, 151, 111);
-  padding: 0.9rem 2rem;
-  border-radius: 9999px;
+.roadtrip__key--stop {
+  border-radius: 50%;
+  background: var(--color-general-strong);
+}
+
+.roadtrip__key--sight {
+  margin-left: 0.75rem;
+  background: var(--color-food);
+  transform: rotate(45deg) scale(0.85);
+}
+
+.roadtrip__stops {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   Drawing-to-photo demo (digital/examples.html)
+   The drawing lies on top of the photo. On hover a pink line sweeps from left
+   to right while clip-path wipes the drawing away behind it. On touch screens
+   a scroll-driven animation does the same (and reverses when scrolling up);
+   src/drawing-reveal.js covers browsers without scroll-driven animations.
+   ========================================================================== */
+.reveal-demo {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .reveal-demo {
+    grid-template-columns: 1fr minmax(14rem, 18rem);
+    gap: 4rem;
+  }
+}
+
+.reveal {
+  width: 100%;
+  max-width: 18rem;
+  margin: 0 auto;
+  outline: none;
+}
+
+.reveal__frame {
+  position: relative;
+  /* Same shape as the images, so nothing is cut off */
+  aspect-ratio: 900 / 969;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.reveal__photo,
+.reveal__drawing img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.reveal__drawing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #ffffff;
+  clip-path: inset(0 0 0 var(--reveal, 0%));
+  transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The moving line, at the edge of the wipe */
+.reveal__frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--reveal, 0%) - 10px);
+  width: 3px;
+  z-index: 2;
+  background: var(--color-digital);
+  box-shadow: 0 0 6px 0 color-mix(in srgb, var(--color-digital) 70%, transparent);
+  pointer-events: none;
+  transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .reveal:hover .reveal__drawing,
+  .reveal:focus-visible .reveal__drawing {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .reveal:hover .reveal__frame::after,
+  .reveal:focus-visible .reveal__frame::after {
+    left: calc(100% + 7px);
+  }
+}
+
+/* Touch screens: the wipe follows the scroll position. */
+@keyframes reveal-wipe {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes reveal-line {
+  from { left: -10px; }
+  to { left: calc(100% + 7px); }
+}
+
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .reveal__frame {
+      view-timeline-name: --reveal-frame;
+    }
+
+    .reveal__drawing {
+      animation: reveal-wipe linear both;
+      animation-timeline: --reveal-frame;
+      animation-range: cover 30% cover 48%;
+    }
+
+    .reveal__frame::after {
+      animation: reveal-line linear both;
+      animation-timeline: --reveal-frame;
+      animation-range: cover 30% cover 48%;
+    }
+  }
+
+  /* Browsers without scroll-driven animations: the script sets --reveal. */
+  .reveal__drawing,
+  .reveal__frame::after {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__drawing,
+  .reveal__frame::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   404 page (404.html)
+   A big pixel "404" with a few loose pixels in the cooking (green) and
+   digital (pink) colours dropping out of it, and three ways back.
+   ========================================================================== */
+
+.not-found {
+  padding: 4rem 1.5rem 5rem;
+  background:
+    radial-gradient(circle at 50% 30%, var(--color-general-soft), transparent 70%);
+}
+
+.not-found__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.not-found__number {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  padding: 0 1rem 2.5rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(6rem, 22vw, 11rem);
+  line-height: 1;
+  color: var(--color-general);
+  /* A hard, stepped shadow keeps it pixel-like instead of soft. */
+  text-shadow: 0.06em 0.06em 0 var(--color-general-soft);
+}
+
+.not-found__pixel {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(0.6rem, 2vw, 0.9rem);
+  aspect-ratio: 1;
+  translate: -50% -100%;
+  animation: not-found-drop 2.6s var(--d) ease-in infinite;
+}
+
+.not-found__pixel--food { background: var(--color-food); }
+.not-found__pixel--digital { background: var(--color-digital); }
+
+@keyframes not-found-drop {
+  0%, 15% { transform: translateY(-1.4rem); opacity: 0; }
+  35% { opacity: 1; }
+  60%, 100% { transform: translateY(0); opacity: 1; }
+}
+
+.not-found__title {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.not-found__text {
+  color: rgb(43 42 40 / 0.75);
+  margin-bottom: 2.5rem;
+}
+
+.not-found__links {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  text-align: left;
+}
+
+.not-found__link {
+  --link-accent: var(--color-general);
+  --link-soft: var(--color-general-soft);
+  --link-strong: var(--color-general-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid var(--link-accent);
+  background: #ffffff;
+  /* Square corners and a hard offset shadow: a small pixel nod. */
+  box-shadow: 6px 6px 0 var(--link-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.not-found__link .pixel-label { color: var(--link-strong); }
+
+.not-found__link:hover,
+.not-found__link:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--link-accent);
+}
+
+.not-found__link--food {
+  --link-accent: var(--color-food);
+  --link-soft: var(--color-food-soft);
+  --link-strong: var(--color-food-strong);
+}
+
+.not-found__link--digital {
+  --link-accent: var(--color-digital);
+  --link-soft: var(--color-digital-soft);
+  --link-strong: var(--color-digital-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found__pixel { animation: none; }
+  .not-found__link { transition: none; }
+}
+
+/* ==========================================================================
+   Recipe tools (templates/recipe.hbs, src/recipe-tools.js)
+   Amount buttons and cooking mode at the top of each recipe card.
+   ========================================================================== */
+
+.recipe-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: -0.5rem 0 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed rgb(54 151 111 / 0.35);
+}
+
+.recipe-tools[hidden] { display: none; }
+
+.recipe-tools__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.recipe-tools__label {
+  margin-right: 0.25rem;
+  color: var(--color-food-strong);
+}
+
+.recipe-tools__chip {
+  min-width: 2.4rem;
+  padding: 0.3rem 0.45rem;
+  border: 2px solid var(--color-food);
+  background: #ffffff;
+  color: var(--color-food-strong);
   font-weight: 600;
-  transition: 0.3s;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
 
-.hero-button:hover {
-  background: rgb(41, 125, 90);
+.recipe-tools__chip:hover { background: var(--color-food-soft); }
+
+.recipe-tools__chip[aria-pressed="true"] {
+  background: var(--color-food);
+  color: #ffffff;
+}
+
+.recipe-tools__servings {
+  margin-left: 0.35rem;
+  font-size: 0.9rem;
+  color: rgb(43 42 40 / 0.7);
+}
+
+.recipe-tools__cook {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-food-strong);
+  background: var(--color-food-soft);
+  color: var(--color-food-strong);
+  font-weight: 600;
+  box-shadow: 4px 4px 0 rgb(42 119 87 / 0.25);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.recipe-tools__cook:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgb(42 119 87 / 0.3);
+}
+
+.recipe-tools__cook[aria-pressed="true"] {
+  background: var(--color-food-strong);
+  color: #ffffff;
+}
+
+/* A small pixel pan: a square with a handle. */
+.recipe-tools__cook-icon {
+  width: 0.8rem;
+  height: 0.55rem;
+  background: currentColor;
+  box-shadow: 0.55rem 0 0 -0.15rem currentColor;
+  margin-right: 0.4rem;
+}
+
+.recipe-tools__note {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--color-food-strong);
+}
+
+/* Cooking mode: bigger text, ingredients and steps become tick boxes. */
+.is-cooking { font-size: 1.12rem; }
+
+.is-cooking [data-ingredient],
+.is-cooking [data-step] {
+  position: relative;
+  padding: 0.35rem 0.5rem 0.35rem 2.2rem;
+  margin-left: -0.5rem;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.is-cooking [data-ingredient]:hover,
+.is-cooking [data-step]:hover { background: var(--color-food-soft); }
+
+.is-cooking [data-ingredient]::before,
+.is-cooking [data-step]::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-food);
+  background: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Steps keep their number inside the box. */
+.is-cooking ol { counter-reset: step; }
+.is-cooking [data-step] { counter-increment: step; }
+.is-cooking [data-step]::before {
+  content: counter(step);
+  color: var(--color-food-strong);
+}
+
+.is-cooking .is-checked {
+  color: rgb(43 42 40 / 0.45);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-food);
+}
+
+.is-cooking .is-checked::before {
+  background: var(--color-food);
+  color: #ffffff;
+}
+
+.is-cooking [data-ingredient].is-checked::before {
+  content: "✓";
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-tools__chip,
+  .recipe-tools__cook,
+  .is-cooking [data-ingredient],
+  .is-cooking [data-step] { transition: none; }
+}
+
+/* ==========================================================================
+   Digital overview cards (digital.html)
+   Two cards to the sub-pages. Square corners and a hard pink offset shadow,
+   the same pixel nod as the 404 page. The Examples card previews the
+   drawing-to-photo effect: hovering moves the scan line across.
+   ========================================================================== */
+
+.dcards {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .dcards { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+/* Card shape: pixel-stepped corners instead of a plain rectangle.
+   .dcard__shape is the pink outline, .dcard__inner the white card on top
+   of it; the hard pink shadow is a drop-shadow on the link, because a
+   box-shadow would be cut off by the clip-path. */
+.dcard {
+  --step: 10px;
+  display: block;
+  filter: drop-shadow(8px 8px 0 var(--color-digital-soft));
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.dcard:hover,
+.dcard:focus-visible {
+  transform: translate(-4px, -4px);
+  filter: drop-shadow(12px 12px 0 var(--color-digital));
+  outline: none;
+}
+
+.dcard__shape,
+.dcard__inner {
+  clip-path: polygon(
+    0 calc(var(--step) * 2), var(--step) calc(var(--step) * 2), var(--step) var(--step), calc(var(--step) * 2) var(--step), calc(var(--step) * 2) 0,
+    calc(100% - var(--step) * 2) 0, calc(100% - var(--step) * 2) var(--step), calc(100% - var(--step)) var(--step), calc(100% - var(--step)) calc(var(--step) * 2), 100% calc(var(--step) * 2),
+    100% calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--step) * 2) calc(100% - var(--step)), calc(100% - var(--step) * 2) 100%,
+    calc(var(--step) * 2) 100%, calc(var(--step) * 2) calc(100% - var(--step)), var(--step) calc(100% - var(--step)), var(--step) calc(100% - var(--step) * 2), 0 calc(100% - var(--step) * 2)
+  );
+}
+
+.dcard__shape {
+  display: block;
+  height: 100%;
+  padding: 3px;
+  background: var(--color-digital);
+}
+
+.dcard__inner {
+  --step: 9px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.dcard:focus-visible .dcard__shape {
+  background: var(--color-digital-strong);
+}
+
+.dcard__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-digital-soft);
+}
+
+/* Examples: a small, tilted browser window with the portrait inside.
+   The window is nearly square, so the portrait is not zoomed in much. */
+.dcard__media--browser {
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
+  background:
+    radial-gradient(color-mix(in srgb, var(--color-digital) 30%, transparent) 1.5px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--color-digital-soft);
+}
+
+.dcard__window {
+  display: flex;
+  flex-direction: column;
+  width: min(68%, 19rem);
+  border: 2px solid var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-digital);
+  rotate: -2deg;
+  transition: rotate 0.3s;
+}
+
+.dcard:hover .dcard__window,
+.dcard:focus-visible .dcard__window { rotate: 0deg; }
+
+.dcard__bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  background: var(--color-ink);
+}
+
+.dcard__bar i {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-digital-soft);
+}
+
+.dcard__screen {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.dcard__photo,
+.dcard__drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 0%;
+}
+
+/* At rest the drawing covers almost everything, with the scan line near
+   the right edge; on hover the line sweeps left and reveals the photo. */
+.dcard__screen { --cut: 82%; }
+.dcard__drawing { clip-path: inset(0 calc(100% - var(--cut)) 0 0); transition: clip-path 0.9s ease; }
+
+.dcard__scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 3px;
+  background: var(--color-digital);
+  box-shadow: 0 0 12px 2px rgb(229 122 156 / 0.7);
+  transition: left 0.9s ease;
+}
+
+.dcard:hover .dcard__screen,
+.dcard:focus-visible .dcard__screen { --cut: 8%; }
+
+/* What I do: the topics as loose pixel-style labels. */
+.dcard__media--topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.75rem 0.9rem;
+  padding: 1.5rem 2rem;
+  background:
+    url("/images/site/pixel-pattern.svg") center / 240px auto,
+    var(--color-digital-soft);
+}
+
+.dcard__chip {
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--color-digital-strong);
+  background: #ffffff;
+  color: var(--color-digital-strong);
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgb(168 78 106 / 0.25);
+  rotate: var(--r);
+  transition: rotate 0.3s;
+}
+
+.dcard__chip--solid {
+  background: var(--color-digital);
+  color: var(--color-ink);
+  border-color: var(--color-digital);
+}
+
+.dcard:hover .dcard__chip,
+.dcard:focus-visible .dcard__chip { rotate: 0deg; }
+
+.dcard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.75rem 2rem 2rem;
+}
+
+.dcard__label { color: var(--color-digital-strong); margin-bottom: 0.5rem; }
+
+.dcard__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+
+.dcard__text {
+  color: rgb(43 42 40 / 0.8);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.dcard__cta {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--color-digital-strong);
+}
+
+.dcard__cta span { display: inline-block; transition: transform 0.2s; }
+.dcard:hover .dcard__cta span { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dcard, .dcard__drawing, .dcard__scan, .dcard__chip, .dcard__window, .dcard__cta span { transition: none; }
+}
+
+/* ------------------------------------------------------------------
+   Website projects as "chapters" (digital/examples.html, projects.json)
+   Each chapter uses the colours of that website: --c1..--c4 are set
+   inline from its palette. Visual and story alternate left/right.
+   ------------------------------------------------------------------ */
+.cases {
+  display: grid;
+  gap: 6rem;
+  margin-top: 4rem;
+}
+
+.case {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .case {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 4.5rem;
+  }
+  .case:nth-child(even) .case__visual { order: 2; }
+}
+
+/* Soft band in the website's own main colour behind the visual */
+.case__visual {
+  position: relative;
+  padding: 1.75rem 1.75rem 0;
+}
+
+.case__visual::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 4rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--c2) 16%, transparent);
+  z-index: -1;
+}
+
+/* --- Visual: browser sketch, demo or video --------------------------- */
+.mock,
+.case__demo {
+  position: relative;
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s;
+}
+
+.case:nth-child(even) .mock,
+.case:nth-child(even) .case__demo {
+  transform: rotate(1.5deg);
+}
+
+.case:hover .mock,
+.case:hover .case__demo {
+  transform: rotate(0);
+}
+
+.mock {
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  box-shadow: 10px 10px 0 var(--color-digital);
+  background: var(--c1);
+}
+
+.mock__bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--color-ink);
+}
+
+.mock__bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--color-digital-soft);
+}
+
+.mock__page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  aspect-ratio: 16 / 10;
+  padding: 9% 8%;
+  overflow: hidden;
+}
+
+.mock__page > span {
+  display: block;
+  position: relative;
+  z-index: 1;
+  border-radius: 2px;
+}
+
+.mock__kicker { width: 22%; height: 0.4rem; background: var(--c2); }
+.mock__title { width: 62%; height: 1.15rem; background: var(--c4); }
+.mock__title--short { width: 40%; }
+.mock__text { width: 55%; height: 0.4rem; margin-top: 0.4rem; background: color-mix(in srgb, var(--c4) 55%, transparent); }
+.mock__text--short { width: 42%; margin-top: 0; }
+.mock__btn { width: 6.5rem; height: 1.6rem; margin-top: 0.6rem; background: var(--c2); }
+.mock__motif,
+.mock__row { position: absolute !important; }
+.mock__row { display: none !important; }
+
+/* Funeral home: light and soft, rounded, quiet cards in a row */
+.mock--funeral-home { background: linear-gradient(120deg, #ffffff 30%, var(--c2) 140%); }
+.mock--funeral-home .mock__kicker { background: var(--c3); }
+.mock--funeral-home .mock__title { background: var(--c1); height: 0.95rem; border-radius: 9999px; }
+.mock--funeral-home .mock__text { background: color-mix(in srgb, var(--c1) 45%, transparent); }
+.mock--funeral-home .mock__btn { background: var(--c1); border-radius: 9999px; }
+.mock--funeral-home .mock__motif {
+  right: 8%; top: 12%; width: 30%; height: 52%;
+  border-radius: 50% 50% 1rem 1rem;
+  background: radial-gradient(circle at 50% 35%, #ffffff, color-mix(in srgb, var(--c1) 35%, #ffffff));
+  opacity: 0.8;
+}
+.mock--funeral-home .mock__row {
+  display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 4%;
+  left: 6%; right: 6%; bottom: -6%; height: 22%;
+}
+.mock--funeral-home .mock__row i {
+  border-radius: 0.5rem; background: #ffffff;
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.25);
+  border-top: 4px solid var(--c3);
+}
+
+/* Industrial flooring: deep glossy blue, orange safety stripe, chunky type */
+.mock--industrial-flooring {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--c2) 70%, #ffffff) 0%, var(--c2) 45%, #111a4d 100%);
+}
+.mock--industrial-flooring .mock__kicker { display: none; }
+.mock--industrial-flooring .mock__title { background: #ffffff; height: 1.4rem; width: 50%; }
+.mock--industrial-flooring .mock__title--short { width: 38%; }
+.mock--industrial-flooring .mock__text { background: rgb(255 255 255 / 0.6); }
+.mock--industrial-flooring .mock__btn { background: var(--c1); border-radius: 0; }
+.mock--industrial-flooring .mock__motif {
+  left: -10%; right: -10%; top: 80%; height: 0.55rem;
+  background: var(--c1);
+  transform: rotate(-14deg);
+  opacity: 0.8;
+}
+
+/* Sheet metal: graphite, gold lines, photo with a cut corner and a slanted CTA */
+.mock--sheet-metal { background: var(--c1); }
+.mock--sheet-metal .mock__kicker { background: var(--c2); }
+.mock--sheet-metal .mock__title { background: #ffffff; width: 48%; }
+.mock--sheet-metal .mock__title--short { width: 34%; }
+.mock--sheet-metal .mock__text { background: rgb(255 255 255 / 0.45); width: 40%; }
+.mock--sheet-metal .mock__text--short { width: 30%; }
+.mock--sheet-metal .mock__btn { background: transparent; border: 2px solid var(--c2); border-radius: 0; }
+.mock--sheet-metal .mock__motif {
+  right: 7%; top: 12%; width: 36%; height: 58%;
+  background: linear-gradient(135deg, #6b7783, #3a444e);
+  clip-path: polygon(0 0, 78% 0, 100% 22%, 100% 100%, 0 100%);
+  box-shadow: none;
+}
+.mock--sheet-metal .mock__motif::after {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--c2);
+  clip-path: inherit;
+}
+.mock--sheet-metal .mock__row {
+  display: block !important;
+  left: 0; right: 0; bottom: 0; height: 18%;
+  background: linear-gradient(105deg, var(--c3) 0 55%, var(--c2) 55% 56%, #59646f 56%);
+}
+.mock--sheet-metal .mock__row i { display: none; }
+
+/* Demo / video sit in the same tilted frame */
+.case__demo .reveal {
+  max-width: none;
+}
+
+.case__demo .reveal__frame,
+.case__video {
+  border: 2px solid var(--color-ink);
+  box-shadow: 10px 10px 0 var(--color-digital);
+}
+
+.case__demo .reveal {
+  width: min(100%, 20rem);
+}
+
+.case__video {
+  overflow: hidden;
+  background: var(--c1);
+}
+
+.case__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Laser-style corner brackets around the measurement video */
+#project-measurement-lab .case__demo::before,
+#project-measurement-lab .case__demo::after {
+  content: "";
+  position: absolute;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 3px solid var(--c2);
+  z-index: 2;
+  pointer-events: none;
+}
+#project-measurement-lab .case__demo::before { top: -0.7rem; left: -0.7rem; border-right: 0; border-bottom: 0; }
+#project-measurement-lab .case__demo::after { bottom: 2.1rem; right: -0.7rem; border-left: 0; border-top: 0; }
+
+.case__try {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-digital-strong);
+}
+
+.case__try::before {
+  content: "▸ ";
+}
+
+.case__try-touch { display: none; }
+@media (hover: none) {
+  .case__try-mouse { display: none; }
+  .case__try-touch { display: inline; }
+}
+
+/* --- "Design notes": a note pinned to the visual --------------------- */
+.case__notes {
+  position: relative;
+  width: min(100%, 22rem);
+  margin: -1.25rem 0 0 auto;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: #ffffff;
+  border: 2px dashed var(--color-digital);
+  transform: rotate(1deg);
+  z-index: 3;
+}
+
+.case:nth-child(even) .case__notes {
+  margin: -1.25rem auto 0 0;
+  transform: rotate(-1deg);
+}
+
+.case__palette {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.case__palette li {
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.case__fonts {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-digital-strong);
+  margin-bottom: 0.4rem;
+}
+
+.case__look {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* --- Story ------------------------------------------------------------ */
+.case__story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1rem;
+}
+
+.case__number {
+  font-family: var(--font-pixel);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--color-digital);
+  text-shadow: 4px 4px 0 var(--color-digital-soft);
+  margin-bottom: 0.25rem;
+}
+
+.case__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.case__summary {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.case__subtitle {
+  margin-top: 0.9rem;
+  font-weight: 700;
+}
+
+.case__did {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.case__did li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+}
+
+/* pixel bullet in the website's accent colour */
+.case__did li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--c2);
+  box-shadow: 2px 2px 0 var(--color-digital);
+}
+
+.case__highlight {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem 1.1rem 3.25rem;
+  background: var(--color-digital-soft);
+  line-height: 1.6;
+}
+
+.case__highlight::before {
+  content: "“";
+  position: absolute;
+  left: 0.9rem;
+  top: 0.3rem;
+  font-family: var(--font-pixel);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-digital);
+}
+
+.case__highlight .pixel-label {
+  color: var(--color-digital-strong);
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 899px) {
+  /* On phones: story first, then the visual */
+  .case__story { order: -1; padding-top: 0; }
+  .case__visual { padding: 1.25rem 1.25rem 0; }
+  .case__number { font-size: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock, .case__demo { transition: none; }
+}
+
+/* Under a demo the note sits below the caption instead of overlapping it */
+.case__demo + .case__notes,
+.case:nth-child(even) .case__demo + .case__notes {
+  margin-top: 1rem;
 }
