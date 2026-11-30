@@ -188,3 +188,10 @@ The website was tested on different screen sizes and includes responsive CSS usi
 ## Editing the timeline ("My path")
 
 The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item has `when`, `title`, `text` and `kind` (`digital` puts it on the pink track, `life` on the orange track). Items are shown in the order of the file, oldest first; the last item is where the two tracks join. Run `npm run dev` and the page updates.
+
+## Adding a website project
+
+Website projects on `digital/examples.html` come from `projects.json`. Add an
+object to `projects` with `sector`, `region`, `title`, `summary`, `look`,
+`did` (list), `highlight`, `palette` (hex colours), `fonts` and `tags`.
+Never put client names or links in it. Set `"public": true` to show it.

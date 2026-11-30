@@ -2016,3 +2016,118 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .dcard, .dcard__drawing, .dcard__scan, .dcard__chip, .dcard__cta span { transition: none; }
 }
+
+/* ------------------------------------------------------------------
+   Website projects (digital/examples.html, data in projects.json)
+   Each card: head on top, then "look and feel" (colour swatches,
+   fonts, description) next to "what I did" on wider screens.
+   ------------------------------------------------------------------ */
+.projects {
+  display: grid;
+  gap: 2rem;
+}
+
+.project {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border-left: 5px solid var(--theme-accent);
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.3);
+}
+
+@media (min-width: 900px) {
+  .project {
+    grid-template-columns: 1fr 1.25fr;
+    grid-template-areas:
+      "head head"
+      "style did";
+    gap: 1.75rem 2.5rem;
+    padding: 2.25rem 2.5rem;
+  }
+  .project__head { grid-area: head; max-width: 46rem; }
+  .project__style { grid-area: style; }
+  .project__did { grid-area: did; }
+}
+
+.project__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project__style {
+  align-self: start;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--theme-soft);
+}
+
+.project__palette {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.project__palette li {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.project__fonts {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-strong);
+  margin-bottom: 0.5rem;
+}
+
+.project__look {
+  line-height: 1.65;
+}
+
+.project__subtitle {
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.project__did > ul:first-of-type {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.project__did > ul:first-of-type li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+}
+
+/* small pink pixel instead of a round bullet */
+.project__did > ul:first-of-type li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--theme-accent);
+}
+
+.project__highlight {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px dashed var(--theme-accent);
+  line-height: 1.55;
+}
