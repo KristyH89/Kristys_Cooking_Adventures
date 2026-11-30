@@ -155,6 +155,128 @@ html:has(body[data-theme="digital"]) {
   border-bottom-color: currentColor;
 }
 
+/* --- Dropdown (Food categories) ------------------------------------
+   The arrow is a small pixel chevron (an SVG in navbar.hbs) that flips
+   when the list is open. The list itself is always in the food colours,
+   because it leads to recipes, whatever theme the current page has. */
+.site-nav__item--sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.site-nav__sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 0.3rem;
+  transition: background-color 0.2s;
+}
+
+.site-nav__sub-toggle:hover,
+.site-nav__sub-toggle:focus-visible {
+  background: rgb(255 255 255 / 0.25);
+}
+
+.site-nav__arrow {
+  transition: transform 0.25s;
+}
+
+.site-nav__sub {
+  min-width: 14rem;
+  padding: 0.5rem;
+  background: #ffffff;
+  border-top: 4px solid var(--color-food);
+  box-shadow: 6px 6px 0 var(--color-food-soft), 0 12px 24px -12px rgb(0 0 0 / 0.35);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.site-nav__sub-link {
+  position: relative;
+  display: block;
+  padding: 0.55rem 0.9rem 0.55rem 1.6rem;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+/* small green pixel that appears on hover */
+.site-nav__sub-link::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: calc(50% - 0.2rem);
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--color-food);
+  transform: scale(0);
+  transition: transform 0.15s;
+}
+
+.site-nav__sub-link:hover,
+.site-nav__sub-link:focus-visible {
+  background: var(--color-food-soft);
+  color: var(--color-food-strong);
+}
+
+.site-nav__sub-link:hover::before,
+.site-nav__sub-link:focus-visible::before {
+  transform: scale(1);
+}
+
+@media (min-width: 768px) {
+  .site-nav__sub {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: 50%;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -0.4rem);
+    transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+  }
+
+  /* invisible bridge so the mouse can travel from "Food" to the list */
+  .site-nav__sub::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 1.2rem;
+  }
+
+  .site-nav__item--sub:hover .site-nav__sub,
+  .site-nav__item--sub:focus-within .site-nav__sub,
+  .site-nav__item--sub.is-sub-open .site-nav__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition: opacity 0.18s, transform 0.18s;
+  }
+
+  .site-nav__item--sub:hover .site-nav__arrow,
+  .site-nav__item--sub:focus-within .site-nav__arrow,
+  .site-nav__item--sub.is-sub-open .site-nav__arrow {
+    transform: rotate(180deg);
+  }
+
+  /* closed with Escape while still hovered */
+  .site-nav__item--sub.is-sub-closed .site-nav__sub {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .site-nav__item--sub.is-sub-closed .site-nav__arrow {
+    transform: none;
+  }
+}
+
 /* The toggle button is only shown on small screens. */
 .site-nav__toggle {
   display: none;
@@ -224,6 +346,34 @@ html:has(body[data-theme="digital"]) {
 
   .site-nav__link {
     padding: 0.5rem 0;
+  }
+}
+
+/* Dropdown on phones: opens under "Food" with the arrow button */
+@media (max-width: 767px) {
+  .site-nav__item--sub {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-nav__sub {
+    display: none;
+    flex-basis: 100%;
+    margin: 0.25rem 0 0.5rem;
+    text-align: center;
+    box-shadow: 4px 4px 0 var(--color-food-soft);
+  }
+
+  .site-nav__item--sub.is-sub-open .site-nav__sub {
+    display: block;
+  }
+
+  .site-nav__item--sub.is-sub-open .site-nav__arrow {
+    transform: rotate(180deg);
+  }
+
+  .site-nav__sub-link {
+    padding: 0.6rem 1rem;
   }
 }
 

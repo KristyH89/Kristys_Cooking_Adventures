@@ -17,6 +17,16 @@ export const NAV_ITEMS = [
   { key: 'contact', label: 'Contact', path: 'contact.html' },
 ];
 
+// Main navigation with the Food dropdown filled in: every category from
+// categories.json becomes a link under "Food". Used by vite.config.js and
+// scripts/generate-recipes.js, so all pages get the same menu.
+export const navItemsWithCategories = (categories) =>
+  NAV_ITEMS.map((item) =>
+    item.key === 'food'
+      ? { ...item, children: categories.map((c) => ({ label: c.title, path: `categories/${c.slug}.html` })) }
+      : item,
+  );
+
 // Sub-navigation shown on the Digital Adventures pages
 // (partials/digital-subnav.hbs). Same "key" idea as NAV_ITEMS.
 export const DIGITAL_NAV_ITEMS = [

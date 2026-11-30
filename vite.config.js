@@ -4,7 +4,7 @@ import handlebars from 'vite-plugin-handlebars'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import { resolve } from 'path'
 import { readFileSync } from 'fs'
-import { SITE_URL, NAV_ITEMS, DIGITAL_NAV_ITEMS } from './site.config.js'
+import { SITE_URL, DIGITAL_NAV_ITEMS, navItemsWithCategories } from './site.config.js'
 
 // The site is only hosted on Vercel, at the root of the domain.
 const base = '/'
@@ -74,7 +74,8 @@ export default defineConfig({
       context: {
         base,
         siteUrl: SITE_URL,
-        navItems: NAV_ITEMS,
+        // Food gets a dropdown with every category (partials/navbar.hbs)
+        navItems: navItemsWithCategories(categories),
         digitalNavItems: DIGITAL_NAV_ITEMS,
         digitalExamples,
         projects,

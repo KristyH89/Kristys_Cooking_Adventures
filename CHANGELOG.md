@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Food dropdown and About tweaks (redesign/food-menu)
+- "Food" in the main menu now opens a list of all categories on hover or keyboard focus, with a small pixel arrow that flips when open. On phones the arrow button opens the list under Food. Escape and clicking elsewhere close it. The categories come from categories.json (`navItemsWithCategories` in site.config.js), so a new category shows up automatically, on recipe and category pages too.
+- About: more space between the intro and the kitchen/creative band, and the kitchen photo is now the strawberry cheesecake.
+
 ## Website projects on Digital examples (redesign/projects)
 - New `projects.json` with one entry per website: type of business, region, look and feel (colour swatches + fonts), what I did and a favourite detail. Client names and links are deliberately left out.
 - New "Websites I built" section on `digital/examples.html`, generated from that file. Only entries with `"public": true` are shown.

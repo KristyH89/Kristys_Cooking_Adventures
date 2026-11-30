@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import Handlebars from 'handlebars';
-import { SITE_URL, NAV_ITEMS } from '../site.config.js';
+import { SITE_URL, navItemsWithCategories } from '../site.config.js';
 
 console.log('Script started.');
 
@@ -123,7 +123,7 @@ for (const recipe of recipes) {
   const html = recipeTemplate({
     base,
     siteUrl: SITE_URL,
-    navItems: NAV_ITEMS,
+    navItems: navItemsWithCategories(categories),
     ...recipe,
     jsonLd: buildRecipeJsonLd(recipe),
   });
@@ -147,7 +147,7 @@ for (const category of categories) {
   const html = categoryTemplate({
     base,
     siteUrl: SITE_URL,
-    navItems: NAV_ITEMS,
+    navItems: navItemsWithCategories(categories),
     categorySlug: category.slug,
     categoryTitle: category.title,
     categoryDescription: category.description,
