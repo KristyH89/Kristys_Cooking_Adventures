@@ -10,6 +10,7 @@ Kristy's own path on the What I do page.
 - "My path" timeline on `digital/what-i-do.html`, from her first CU2 page to web development today. Data in `timeline.json`. Two tracks of pixel blocks, orange for study, work and life and pink for digital, run side by side and step together into one line at "Now". The tracks light up while scrolling and each moment comes forward when reached (`src/timeline.js`); without JavaScript or with reduced motion everything is shown at once.
 - What I do: Kristy's own intro and texts for all five topics (websites, design and usability, SEO, GEO, experiments), with pixel bullets and a link to the examples. Client names are left out.
 - Examples: Kristy's own explanation of the drawing-to-photo effect (made for a technical company, drawings created with AI, a scanning line).
+- Numbers in the pixel font are now clearly readable: digits come from Tiny5 (only 0–9 are downloaded), because the "5" of Pixelify Sans looked like an "S".
 - Coloured scrollbar in the colour of each page: orange on general pages, green on Cooking, pink on Digital (`src/style.css`).
 - "From user to key user": her experience as Centric key user, with the skills it taught her.
 

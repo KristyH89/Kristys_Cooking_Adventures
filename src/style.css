@@ -32,7 +32,7 @@
 
   /* Pixel accent font for small labels (loaded from Google Fonts in the
      page head). Falls back to a monospace font. */
-  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-pixel: "Tiny5", "Pixelify Sans", ui-monospace, monospace; /* Tiny5 = digits only, see partials/fonts.hbs */
 }
 
 /* ==========================================================================
