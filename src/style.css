@@ -36,6 +36,45 @@
 }
 
 /* ==========================================================================
+   Coloured scrollbar
+   The page scrollbar takes the colour of the page theme: orange on general
+   pages, green on Cooking, pink on Digital. The scrollbar belongs to <html>,
+   while the theme is set on <body>, hence :has(). Browsers without :has()
+   keep the orange default.
+   ========================================================================== */
+html {
+  --scroll-thumb: var(--color-general);
+  --scroll-track: var(--color-general-soft);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+html:has(body[data-theme="food"]) {
+  --scroll-thumb: var(--color-food);
+  --scroll-track: var(--color-food-soft);
+}
+
+html:has(body[data-theme="digital"]) {
+  --scroll-thumb: var(--color-digital);
+  --scroll-track: var(--color-digital-soft);
+}
+
+/* Older Safari and Chrome versions use these instead of scrollbar-color */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid var(--scroll-track);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
    Page themes
    --------------------------------------------------------------------------
    Every page sets data-theme on <body>: "food", "digital" or "general".
