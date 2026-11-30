@@ -283,13 +283,26 @@ html:has(body[data-theme="digital"]) {
 .home-intro {
   /* Photo of a windmill in a tulip field, under an orange layer so the
      text stays easy to read. Change the photo by replacing
-     public/images/site/home-windmill-tulips.jpg (wide, about 2000px). */
+     public/images/site/home-windmill-tulips.jpg (wide, about 2000px; made by Kristy
+     with AI). The windmill sits on the right, hence the 72% position, so it
+     stays in view on phones too. */
   background:
-    linear-gradient(to bottom, rgb(255 240 227 / 0.9), rgb(255 240 227 / 0.78) 60%, rgb(232 135 66 / 0.55)),
-    linear-gradient(rgb(232 135 66 / 0.35), rgb(232 135 66 / 0.35)),
-    url("/images/site/home-windmill-tulips.jpg") center 45% / cover no-repeat,
+    radial-gradient(ellipse 60% 75% at 50% 50%, rgb(255 240 227 / 0.9), rgb(255 240 227 / 0.6) 70%, rgb(255 240 227 / 0.35)),
+    linear-gradient(rgb(232 135 66 / 0.18), rgb(232 135 66 / 0.18)),
+    url("/images/site/home-windmill-tulips.jpg") 72% 35% / cover no-repeat,
     var(--color-general-soft);
   padding: 4.5rem 0;
+}
+
+/* Phones: the windmill sits right behind the text, so the light layer
+   covers more of the photo there. */
+@media (max-width: 767px) {
+  .home-intro {
+    background-image:
+      linear-gradient(rgb(255 240 227 / 0.78), rgb(255 240 227 / 0.7) 70%, rgb(255 240 227 / 0.4)),
+      linear-gradient(rgb(232 135 66 / 0.18), rgb(232 135 66 / 0.18)),
+      url("/images/site/home-windmill-tulips.jpg");
+  }
 }
 
 @media (min-width: 768px) {

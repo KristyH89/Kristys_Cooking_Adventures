@@ -5,7 +5,7 @@ All notable changes to this website are listed here, newest first.
 ## Unreleased (branch `redesign/home-background`)
 
 ### Changed
-- Home: the welcome section now has a photo of a windmill in a tulip field behind it, under an orange layer so the text stays readable (`public/images/site/home-windmill-tulips.jpg`, resized to 2000px, about 100 kB). Replaces the light orange dotted background.
+- Home: the welcome section now has a picture of a windmill in a tulip field behind it (made by Kristy with AI), under a light orange layer so the text stays readable (`public/images/site/home-windmill-tulips.jpg`, about 210 kB). Replaces the light orange dotted background.
 
 ## Unreleased (branch `redesign/recipe-extras`)
 
