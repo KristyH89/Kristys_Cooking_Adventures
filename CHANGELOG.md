@@ -2,6 +2,9 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Visitor statistics (branch `redesign/analytics`)
+- Vercel Web Analytics added (`@vercel/analytics`, `inject()` in `src/main.js`). It counts visitors and page views without cookies or personal data, so no cookie banner is needed. Turn it on in the Vercel project under Analytics; the numbers show up there.
+
 ## New address (branch `redesign/new-domain`)
 - The site moves to https://kristys-creative-adventures.vercel.app. `SITE_URL` in `site.config.js` now points there, so sitemap.xml, robots.txt, canonical/Open Graph tags and the recipe structured data use the new address.
 - `vercel.json` sends every visit to the old address (kristys-cooking-adventures.vercel.app) to the same page on the new one, with a permanent (308) redirect. Old links, bookmarks and search results keep working.

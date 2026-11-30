@@ -1,6 +1,12 @@
 import './style.css'
 
 import { asset } from './utils/path.js';
+// Visitor statistics (Vercel Web Analytics): no cookies, no personal data,
+// so no cookie banner is needed. Only counts on the live site; locally and
+// in previews it does nothing. Turn it on under Analytics in Vercel.
+import { inject } from '@vercel/analytics';
+
+inject();
 
 // Photos shown one after another in the hero slider on the home page.
 
