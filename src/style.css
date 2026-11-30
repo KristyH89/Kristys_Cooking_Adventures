@@ -2008,62 +2008,107 @@ kbd {
 
 .dcards {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
 @media (min-width: 768px) {
-  .dcards { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .dcards { grid-template-columns: 1fr 1fr; gap: 3rem; }
 }
 
+/* Card shape: pixel-stepped corners instead of a plain rectangle.
+   .dcard__shape is the pink outline, .dcard__inner the white card on top
+   of it; the hard pink shadow is a drop-shadow on the link, because a
+   box-shadow would be cut off by the clip-path. */
 .dcard {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 2px solid var(--color-digital);
-  box-shadow: 8px 8px 0 var(--color-digital-soft);
-  transition: transform 0.2s, box-shadow 0.2s;
+  --step: 10px;
+  display: block;
+  filter: drop-shadow(8px 8px 0 var(--color-digital-soft));
+  transition: transform 0.2s, filter 0.2s;
 }
 
 .dcard:hover,
 .dcard:focus-visible {
   transform: translate(-4px, -4px);
-  box-shadow: 12px 12px 0 var(--color-digital);
+  filter: drop-shadow(12px 12px 0 var(--color-digital));
+  outline: none;
+}
+
+.dcard__shape,
+.dcard__inner {
+  clip-path: polygon(
+    0 calc(var(--step) * 2), var(--step) calc(var(--step) * 2), var(--step) var(--step), calc(var(--step) * 2) var(--step), calc(var(--step) * 2) 0,
+    calc(100% - var(--step) * 2) 0, calc(100% - var(--step) * 2) var(--step), calc(100% - var(--step)) var(--step), calc(100% - var(--step)) calc(var(--step) * 2), 100% calc(var(--step) * 2),
+    100% calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step) * 2), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--step) * 2) calc(100% - var(--step)), calc(100% - var(--step) * 2) 100%,
+    calc(var(--step) * 2) 100%, calc(var(--step) * 2) calc(100% - var(--step)), var(--step) calc(100% - var(--step)), var(--step) calc(100% - var(--step) * 2), 0 calc(100% - var(--step) * 2)
+  );
+}
+
+.dcard__shape {
+  display: block;
+  height: 100%;
+  padding: 3px;
+  background: var(--color-digital);
+}
+
+.dcard__inner {
+  --step: 9px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+}
+
+.dcard:focus-visible .dcard__shape {
+  background: var(--color-digital-strong);
 }
 
 .dcard__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-bottom: 2px solid var(--color-digital);
   background: var(--color-digital-soft);
 }
 
-/* Examples: a small browser window with the portrait inside. */
+/* Examples: a small, tilted browser window with the portrait inside.
+   The window is nearly square, so the portrait is not zoomed in much. */
 .dcard__media--browser {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem 1.25rem 0;
+  display: grid;
+  place-items: center;
+  padding: 1.75rem;
   background:
     radial-gradient(color-mix(in srgb, var(--color-digital) 30%, transparent) 1.5px, transparent 1.5px) 0 0 / 16px 16px,
     var(--color-digital-soft);
 }
 
+.dcard__window {
+  display: flex;
+  flex-direction: column;
+  width: min(68%, 19rem);
+  border: 2px solid var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-digital);
+  rotate: -2deg;
+  transition: rotate 0.3s;
+}
+
+.dcard:hover .dcard__window,
+.dcard:focus-visible .dcard__window { rotate: 0deg; }
+
 .dcard__bar {
   display: flex;
   gap: 0.35rem;
-  padding: 0.5rem 0.6rem;
-  background: var(--color-digital);
+  padding: 0.45rem 0.55rem;
+  background: var(--color-ink);
 }
 
 .dcard__bar i {
   width: 0.5rem;
   height: 0.5rem;
-  background: #ffffff;
+  background: var(--color-digital-soft);
 }
 
 .dcard__screen {
   position: relative;
-  flex: 1;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #ffffff;
 }
@@ -2075,11 +2120,12 @@ kbd {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 0%;
 }
 
-/* The drawing covers the left part; --cut is where the scan line is. */
-.dcard__screen { --cut: 55%; }
+/* At rest the drawing covers almost everything, with the scan line near
+   the right edge; on hover the line sweeps left and reveals the photo. */
+.dcard__screen { --cut: 82%; }
 .dcard__drawing { clip-path: inset(0 calc(100% - var(--cut)) 0 0); transition: clip-path 0.9s ease; }
 
 .dcard__scan {
@@ -2094,7 +2140,7 @@ kbd {
 }
 
 .dcard:hover .dcard__screen,
-.dcard:focus-visible .dcard__screen { --cut: 15%; }
+.dcard:focus-visible .dcard__screen { --cut: 8%; }
 
 /* What I do: the topics as loose pixel-style labels. */
 .dcard__media--topics {
@@ -2136,7 +2182,7 @@ kbd {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 1.5rem 1.75rem 1.75rem;
+  padding: 1.75rem 2rem 2rem;
 }
 
 .dcard__label { color: var(--color-digital-strong); margin-bottom: 0.5rem; }
@@ -2164,7 +2210,7 @@ kbd {
 .dcard:hover .dcard__cta span { transform: translateX(4px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .dcard, .dcard__drawing, .dcard__scan, .dcard__chip, .dcard__cta span { transition: none; }
+  .dcard, .dcard__drawing, .dcard__scan, .dcard__chip, .dcard__window, .dcard__cta span { transition: none; }
 }
 
 /* ------------------------------------------------------------------

@@ -38,16 +38,19 @@
 
   <!-- Two cards to the Digital sub-pages, each with its own small visual:
        a preview of the drawing-to-photo effect, and the topics of What I do. -->
-  <section class="max-w-5xl mx-auto px-6 py-14 md:py-20" aria-label="Digital pages">
+  <section class="max-w-6xl mx-auto px-6 py-14 md:py-20" aria-label="Digital pages">
     <div class="dcards">
 
       <a href="{{route 'digital/examples.html'}}" class="dcard">
+        <span class="dcard__shape"><span class="dcard__inner">
         <div class="dcard__media dcard__media--browser" aria-hidden="true">
+          <span class="dcard__window">
           <span class="dcard__bar"><i></i><i></i><i></i></span>
           <span class="dcard__screen">
             <img src="/images/digital/kristy-photo.webp" alt="" class="dcard__photo" loading="lazy" />
             <img src="/images/digital/kristy-blueprint.webp" alt="" class="dcard__drawing" loading="lazy" />
             <span class="dcard__scan"></span>
+          </span>
           </span>
         </div>
         <div class="dcard__body">
@@ -56,9 +59,11 @@
           <p class="dcard__text">Interactive effects and animations from real projects, rebuilt with my own photos so you can try them yourself.</p>
           <span class="dcard__cta">See examples <span aria-hidden="true">→</span></span>
         </div>
+        </span></span>
       </a>
 
       <a href="{{route 'digital/what-i-do.html'}}" class="dcard">
+        <span class="dcard__shape"><span class="dcard__inner">
         <div class="dcard__media dcard__media--topics" aria-hidden="true">
           <span class="dcard__chip" style="--r: -4deg">Websites</span>
           <span class="dcard__chip dcard__chip--solid" style="--r: 3deg">SEO</span>
@@ -72,6 +77,7 @@
           <p class="dcard__text">What I work with and what I can help with, one topic at a time, plus my path from social work to web development.</p>
           <span class="dcard__cta">Read more <span aria-hidden="true">→</span></span>
         </div>
+        </span></span>
       </a>
 
     </div>

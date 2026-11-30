@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Digital overview cards, second round (redesign/overview-cards)
+- Cards are bigger, with pixel-stepped corners instead of plain rectangles, and a hard pink shadow that grows on hover.
+- The portrait now sits in a nearly square, slightly tilted browser window, so it is much less zoomed in. At rest the drawing covers most of it, with the scan line near the right edge. On hover the line sweeps across to show the photo.
+
 ## Food dropdown and About tweaks (redesign/food-menu)
 - "Food" in the main menu now opens a list of all categories on hover or keyboard focus, with a small pixel arrow that flips when open. On phones the arrow button opens the list under Food. Escape and clicking elsewhere close it. The categories come from categories.json (`navItemsWithCategories` in site.config.js), so a new category shows up automatically, on recipe and category pages too.
 - About: more space between the intro and the kitchen/creative band, and the kitchen photo is now the strawberry cheesecake.
