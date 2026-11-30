@@ -56,9 +56,27 @@
       "kind": "life"
     },
     {
+      "when": "Nov 2024",
+      "title": "Learning Swedish",
+      "text": "Started SFI (Swedish for Immigrants) and completed level D in November 2025.",
+      "kind": "life"
+    },
+    {
+      "when": "Jan 2026",
+      "title": "Full Stack Developer",
+      "text": "Started the Full Stack Developer programme at Lexicon.",
+      "kind": "digital"
+    },
+    {
+      "when": "Sep 2026",
+      "title": "Internship",
+      "text": "Internship as a web developer from 14 September to 4 December 2026.",
+      "kind": "digital"
+    },
+    {
       "when": "Now",
       "title": "Web development",
-      "text": "Learning and working as a web developer, and building this website.",
+      "text": "Building websites, learning every day, and creating this website.",
       "kind": "digital"
     }
   ]
