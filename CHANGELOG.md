@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Unreleased (branch `redesign/digital-overview`)
+
+### Fixed
+- Digital overview: the two links to Examples and What I do had no styling, so their texts ran into each other. They are now two cards side by side (stacked on phones), in the pixel style with a hard pink shadow. The Examples card shows a small browser window with the drawing-to-photo portrait (the scan line moves on hover); the What I do card shows the topics as pixel labels.
+
 ## Unreleased (branch `redesign/home-background`)
 
 ### Changed

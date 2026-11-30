@@ -36,30 +36,41 @@
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-6 mt-14">
-    <div class="doors">
+  <!-- Two cards to the Digital sub-pages, each with its own small visual:
+       a preview of the drawing-to-photo effect, and the topics of What I do. -->
+  <section class="max-w-5xl mx-auto px-6 py-14 md:py-20" aria-label="Digital pages">
+    <div class="dcards">
 
-      <a href="{{route 'digital/examples.html'}}" class="door" data-theme="digital">
-        <div class="door__media door__media--pattern" aria-hidden="true"></div>
-        <div class="door__body">
-          <p class="pixel-label door__label">01 · Examples</p>
-          <h2 class="door__title">Effects, details and projects</h2>
-          <p class="door__text">
-            Short clips of interactive effects and animations, and website projects.
-          </p>
-          <span class="door__cta">See examples <span aria-hidden="true">→</span></span>
+      <a href="{{route 'digital/examples.html'}}" class="dcard">
+        <div class="dcard__media dcard__media--browser" aria-hidden="true">
+          <span class="dcard__bar"><i></i><i></i><i></i></span>
+          <span class="dcard__screen">
+            <img src="/images/digital/kristy-photo.webp" alt="" class="dcard__photo" loading="lazy" />
+            <img src="/images/digital/kristy-blueprint.webp" alt="" class="dcard__drawing" loading="lazy" />
+            <span class="dcard__scan"></span>
+          </span>
+        </div>
+        <div class="dcard__body">
+          <p class="pixel-label dcard__label">01 · Examples</p>
+          <h2 class="dcard__title">Effects, details and projects</h2>
+          <p class="dcard__text">Interactive effects and animations from real projects, rebuilt with my own photos so you can try them yourself.</p>
+          <span class="dcard__cta">See examples <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
-      <a href="{{route 'digital/what-i-do.html'}}" class="door door--offset" data-theme="digital">
-        <div class="door__media door__media--pattern" aria-hidden="true"></div>
-        <div class="door__body">
-          <p class="pixel-label door__label">02 · What I do</p>
-          <h2 class="door__title">Systems, SEO, GEO and usability</h2>
-          <p class="door__text">
-            What I work with and what I can help with, one topic at a time.
-          </p>
-          <span class="door__cta">Read more <span aria-hidden="true">→</span></span>
+      <a href="{{route 'digital/what-i-do.html'}}" class="dcard">
+        <div class="dcard__media dcard__media--topics" aria-hidden="true">
+          <span class="dcard__chip" style="--r: -4deg">Websites</span>
+          <span class="dcard__chip dcard__chip--solid" style="--r: 3deg">SEO</span>
+          <span class="dcard__chip" style="--r: -2deg">GEO</span>
+          <span class="dcard__chip dcard__chip--solid" style="--r: 5deg">Usability</span>
+          <span class="dcard__chip" style="--r: -5deg">Experiments</span>
+        </div>
+        <div class="dcard__body">
+          <p class="pixel-label dcard__label">02 · What I do</p>
+          <h2 class="dcard__title">Websites, SEO, GEO and usability</h2>
+          <p class="dcard__text">What I work with and what I can help with, one topic at a time, plus my path from social work to web development.</p>
+          <span class="dcard__cta">Read more <span aria-hidden="true">→</span></span>
         </div>
       </a>
 

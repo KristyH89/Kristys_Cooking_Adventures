@@ -1819,3 +1819,171 @@ kbd {
   .is-cooking [data-ingredient],
   .is-cooking [data-step] { transition: none; }
 }
+
+/* ==========================================================================
+   Digital overview cards (digital.html)
+   Two cards to the sub-pages. Square corners and a hard pink offset shadow,
+   the same pixel nod as the 404 page. The Examples card previews the
+   drawing-to-photo effect: hovering moves the scan line across.
+   ========================================================================== */
+
+.dcards {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .dcards { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+
+.dcard {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 2px solid var(--color-digital);
+  box-shadow: 8px 8px 0 var(--color-digital-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dcard:hover,
+.dcard:focus-visible {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 var(--color-digital);
+}
+
+.dcard__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 2px solid var(--color-digital);
+  background: var(--color-digital-soft);
+}
+
+/* Examples: a small browser window with the portrait inside. */
+.dcard__media--browser {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 0;
+  background:
+    radial-gradient(color-mix(in srgb, var(--color-digital) 30%, transparent) 1.5px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--color-digital-soft);
+}
+
+.dcard__bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--color-digital);
+}
+
+.dcard__bar i {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #ffffff;
+}
+
+.dcard__screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.dcard__photo,
+.dcard__drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* The drawing covers the left part; --cut is where the scan line is. */
+.dcard__screen { --cut: 55%; }
+.dcard__drawing { clip-path: inset(0 calc(100% - var(--cut)) 0 0); transition: clip-path 0.9s ease; }
+
+.dcard__scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 3px;
+  background: var(--color-digital);
+  box-shadow: 0 0 12px 2px rgb(229 122 156 / 0.7);
+  transition: left 0.9s ease;
+}
+
+.dcard:hover .dcard__screen,
+.dcard:focus-visible .dcard__screen { --cut: 15%; }
+
+/* What I do: the topics as loose pixel-style labels. */
+.dcard__media--topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0.75rem 0.9rem;
+  padding: 1.5rem 2rem;
+  background:
+    url("/images/site/pixel-pattern.svg") center / 240px auto,
+    var(--color-digital-soft);
+}
+
+.dcard__chip {
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--color-digital-strong);
+  background: #ffffff;
+  color: var(--color-digital-strong);
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgb(168 78 106 / 0.25);
+  rotate: var(--r);
+  transition: rotate 0.3s;
+}
+
+.dcard__chip--solid {
+  background: var(--color-digital);
+  color: var(--color-ink);
+  border-color: var(--color-digital);
+}
+
+.dcard:hover .dcard__chip,
+.dcard:focus-visible .dcard__chip { rotate: 0deg; }
+
+.dcard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.dcard__label { color: var(--color-digital-strong); margin-bottom: 0.5rem; }
+
+.dcard__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+
+.dcard__text {
+  color: rgb(43 42 40 / 0.8);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.dcard__cta {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--color-digital-strong);
+}
+
+.dcard__cta span { display: inline-block; transition: transform 0.2s; }
+.dcard:hover .dcard__cta span { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dcard, .dcard__drawing, .dcard__scan, .dcard__chip, .dcard__cta span { transition: none; }
+}
