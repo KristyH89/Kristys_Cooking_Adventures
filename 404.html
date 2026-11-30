@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found – Kristy's Creative Adventures</title>
+
+  <!-- Vercel shows this page for every address that does not exist.
+       It should never show up in search results. -->
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="This page could not be found." />
+
+  <script type="module" src="/src/main.js"></script>
+  <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />
+
+  {{> fonts}}
+</head>
+
+<body data-theme="general" class="bg-cream text-ink font-sans flex flex-col min-h-screen">
+
+  {{> navbar active=""}}
+
+  <main class="flex-grow">
+    <section class="not-found">
+      <div class="not-found__inner">
+
+        <!-- The big number, with loose pixels in the colours of the two
+             worlds (green for cooking, pink for digital) falling out of it. -->
+        <div class="not-found__number" aria-hidden="true">
+          <span>404</span>
+          <i class="not-found__pixel not-found__pixel--food" style="--x: 8%; --y: 78%; --d: 0s"></i>
+          <i class="not-found__pixel not-found__pixel--digital" style="--x: 22%; --y: 92%; --d: .4s"></i>
+          <i class="not-found__pixel not-found__pixel--food" style="--x: 47%; --y: 100%; --d: .8s"></i>
+          <i class="not-found__pixel not-found__pixel--digital" style="--x: 71%; --y: 86%; --d: .2s"></i>
+          <i class="not-found__pixel not-found__pixel--food" style="--x: 90%; --y: 96%; --d: .6s"></i>
+        </div>
+
+        <p class="pixel-label text-general-strong mb-3">Page not found</p>
+        <h1 class="not-found__title">This page got lost somewhere between the kitchen and the code.</h1>
+        <p class="not-found__text">
+          The link may be old, or the page has moved. Pick a way back:
+        </p>
+
+        <nav class="not-found__links" aria-label="Ways back">
+          <a href="{{route 'index.html'}}" class="not-found__link not-found__link--general">
+            <span class="pixel-label">Home</span>
+            <span>Start at the beginning</span>
+          </a>
+          <a href="{{route 'food.html'}}" class="not-found__link not-found__link--food">
+            <span class="pixel-label">Cooking</span>
+            <span>All recipes</span>
+          </a>
+          <a href="{{route 'digital.html'}}" class="not-found__link not-found__link--digital">
+            <span class="pixel-label">Digital</span>
+            <span>Websites and code</span>
+          </a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  {{> footer}}
+
+</body>
+</html>

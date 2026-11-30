@@ -1,0 +1,83 @@
+{
+  "_comment": "Kristy's path, shown as a timeline on digital/what-i-do.html. Oldest first. kind: 'digital' (pink dot) or 'life' (orange dot: study, work, moving).",
+  "items": [
+    {
+      "when": "± 2000",
+      "title": "My first page on CU2",
+      "text": "Around the age of ten I had a page on CU2, an early kind of social network where you had to add the code yourself. I put a questionnaire on it, and if I wanted images, I had to place them with CSS.",
+      "kind": "digital"
+    },
+    {
+      "when": "± 2004",
+      "title": "My own website",
+      "text": "A few years later it clicked: if I can do this, I can build something completely myself. Around fifteen I made my own website with HTML and CSS.",
+      "kind": "digital"
+    },
+    {
+      "when": "2007",
+      "title": "Social Work",
+      "text": "Started my bachelor's degree in Social Work and Services (Maatschappelijk Werk en Dienstverlening).",
+      "kind": "life"
+    },
+    {
+      "when": "2014",
+      "title": "Graduated",
+      "text": "Bachelor's degree in Social Work.",
+      "kind": "life"
+    },
+    {
+      "when": "2015",
+      "title": "Langhenkel",
+      "text": "Internal training to become a social support consultant: finding out what help people need to keep living independently at home.",
+      "kind": "life"
+    },
+    {
+      "when": "2017",
+      "title": "Municipality of Zwartewaterland",
+      "text": "Social support consultant from July 2017 until October 2024, arranging household help, mobility aids such as wheelchairs and mobility scooters, home adjustments, and personal guidance or day activities for people with mental health needs.",
+      "kind": "life"
+    },
+    {
+      "when": "2020",
+      "title": "Centric key user",
+      "text": "Mapping our processes, testing new functionality, writing work instructions and showing colleagues how everything works.",
+      "kind": "digital"
+    },
+    {
+      "when": "2024",
+      "title": "Centric training",
+      "text": "Extended training in the Centric system, with admin rights in the test environment and a certificate.",
+      "kind": "digital"
+    },
+    {
+      "when": "Aug 2024",
+      "title": "Moving to Sweden",
+      "text": "On 2 August 2024 we moved to Småland.",
+      "kind": "life"
+    },
+    {
+      "when": "Nov 2024",
+      "title": "Learning Swedish",
+      "text": "Started SFI (Swedish for Immigrants) and completed level D in November 2025.",
+      "kind": "life"
+    },
+    {
+      "when": "Jan 2026",
+      "title": "Full Stack Developer",
+      "text": "Started the Full Stack Developer programme at Lexicon.",
+      "kind": "digital"
+    },
+    {
+      "when": "Sep 2026",
+      "title": "Internship",
+      "text": "Internship as a web developer at POZ Ai, from 14 September to 4 December 2026. A great learning experience: building websites for a funeral home, an industrial flooring company and technical companies taught me about fields I would never have come across otherwise.",
+      "kind": "digital"
+    },
+    {
+      "when": "Now",
+      "title": "Web development",
+      "text": "Building websites, learning every day, and creating this website.",
+      "kind": "digital"
+    }
+  ]
+}

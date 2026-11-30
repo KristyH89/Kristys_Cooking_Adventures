@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What I do – Digital Adventures – Kristy's Creative Adventures</title>
+
+  <meta name="description" content="What I work with: websites and CMS, web design and usability, SEO, GEO and creative digital experiments." />
+
+  <!-- Under construction: kept out of search results and out of the sitemap
+       until it has real content. Remove this tag (and add the page to
+       staticPages in scripts/generate-recipes.js) when it is finished. -->
+
+  <script type="module" src="/src/main.js"></script>
+  <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />
+  {{> fonts}}
+</head>
+
+<body data-theme="digital" class="bg-cream text-ink font-sans flex flex-col min-h-screen">
+
+{{> navbar active="digital"}}
+{{> digital-subnav active="what-i-do"}}
+
+<main class="flex-grow">
+
+  <section class="page-intro">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="pixel-label text-digital-strong mb-4">What I do</p>
+      <h1 class="text-4xl font-bold mb-6">Systems, SEO, GEO and usability</h1>
+      <p class="text-lg leading-relaxed">
+        I build and improve websites for real businesses, from a calm funeral website to
+        company sites in Swedish and English. I care about how a site looks, how easy it is to
+        use and how well it can be found, both in search engines and in AI answers.
+      </p>
+    </div>
+  </section>
+
+  <!-- One <section class="topic"> per topic. Add or remove topics as you like. -->
+  <div class="max-w-5xl mx-auto px-6 mt-10">
+
+      <section class="topic">
+        <div>
+          <p class="pixel-label text-digital-strong mb-1">01</p>
+          <h2 class="topic__title">Websites and CMS</h2>
+        </div>
+        <div class="topic__text">
+          <p>I have built several websites, each with its own character:</p>
+          <ul>
+            <li>A calm, stylish and modern website for a funeral home, with several integrations, such as online obituaries.</li>
+            <li>A website for an industrial flooring company. Apart from portraits there were no photos of their own, so I created all the visuals myself.</li>
+            <li>A complete website for an engineering company, built with the help of AI and set up in both Swedish and English.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="topic">
+        <div>
+          <p class="pixel-label text-digital-strong mb-1">02</p>
+          <h2 class="topic__title">Web design and usability</h2>
+        </div>
+        <div class="topic__text">
+          <p>
+            I like designs that feel calm and clear, with small details that make a site memorable,
+            like drawn portraits that turn into the real photo, or a line that grows as you scroll.
+            I try to match each effect to the company: for a business that measures things, a
+            laser-style line fits better than something playful.
+          </p>
+          <p><a href="{{route 'digital/examples.html'}}" class="topic__link">See the examples →</a></p>
+        </div>
+      </section>
+
+      <section class="topic">
+        <div>
+          <p class="pixel-label text-digital-strong mb-1">03</p>
+          <h2 class="topic__title">SEO</h2>
+        </div>
+        <div class="topic__text">
+          <p>
+            I fill in the SEO for every page, so each page is easier to find. I get pages indexed
+            in Google Search Console and use Google Analytics to collect data for an SEO check, so
+            improvements are based on how visitors actually find a site.
+          </p>
+        </div>
+      </section>
+
+      <section class="topic">
+        <div>
+          <p class="pixel-label text-digital-strong mb-1">04</p>
+          <h2 class="topic__title">GEO</h2>
+        </div>
+        <div class="topic__text">
+          <p>
+            GEO (generative engine optimisation) is about being found in AI answers, not only in
+            search results. I look at how a website is built up, so AI tools can understand it,
+            write page content with that in mind and keep learning more about this new field.
+          </p>
+        </div>
+      </section>
+
+      <section class="topic">
+        <div>
+          <p class="pixel-label text-digital-strong mb-1">05</p>
+          <h2 class="topic__title">Creative digital experiments</h2>
+        </div>
+        <div class="topic__text">
+          <p>
+            Many of my favourite details started as experiments. On this site you can see my own
+            versions: my portrait as a drawing that turns into a photo, and my path below as two
+            pixel tracks that come together.
+          </p>
+        </div>
+      </section>
+
+  </div>
+
+  <!-- ===== MY PATH =====
+       Two tracks from timeline.json: orange (study, work and life) and pink
+       (digital). They run side by side and join into one line at the last
+       item ("Now"). The tracks are made of pixel blocks that light up while
+       you scroll (src/timeline.js). -->
+  <section class="max-w-5xl mx-auto px-6 mt-24" aria-labelledby="path-title">
+    <div class="text-center mb-14">
+      <p class="pixel-label text-digital-strong mb-2">My path</p>
+      <h2 id="path-title" class="text-3xl font-bold">From social work to web development</h2>
+      <p class="timeline-legend">
+        <span class="timeline-legend__item timeline-legend__item--life">Study, work and life</span>
+        <span class="timeline-legend__item timeline-legend__item--digital">Digital</span>
+      </p>
+    </div>
+
+    <div class="timeline" data-timeline>
+      <div class="timeline__lanes" aria-hidden="true">
+        <span class="timeline__lane timeline__lane--life"></span>
+        <span class="timeline__lane timeline__lane--digital"></span>
+      </div>
+
+      <ol class="timeline__list">
+        {{#each timeline}}
+        <li class="timeline__item timeline__item--{{kind}}{{#if @last}} timeline__item--merge{{/if}}">
+          {{#if @last}}
+          <!-- Pixel staircase where the two tracks become one -->
+          <svg class="timeline__merge" viewBox="-36 0 72 50" aria-hidden="true">
+            <defs>
+              <linearGradient id="merge-both" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--color-general)" />
+                <stop offset="1" stop-color="var(--color-digital)" />
+              </linearGradient>
+            </defs>
+            <rect class="merge-block merge-block--life" x="-32" y="0" width="8" height="8" />
+            <rect class="merge-block merge-block--digital" x="24" y="0" width="8" height="8" />
+            <rect class="merge-block merge-block--life" x="-18" y="14" width="8" height="8" />
+            <rect class="merge-block merge-block--digital" x="10" y="14" width="8" height="8" />
+            <rect class="merge-block merge-block--both" x="-4" y="28" width="8" height="8" />
+            <rect class="merge-block merge-block--both" x="-4" y="42" width="8" height="8" />
+          </svg>
+          {{/if}}
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__body">
+            <p class="timeline__when">{{when}}</p>
+            <h3 class="timeline__title">{{title}}</h3>
+            <p class="timeline__text">{{text}}</p>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== CENTRIC: FROM USER TO KEY USER ===== -->
+  <section class="max-w-3xl mx-auto px-6 mt-24 mb-24" aria-labelledby="keyuser-title">
+    <article class="keyuser">
+      <p class="pixel-label text-digital-strong mb-2">Experience</p>
+      <h2 id="keyuser-title" class="text-3xl font-bold mb-6">From user to key user</h2>
+      <p>
+        For years I worked daily with Centric, the case management system we used for social
+        support at the municipality. In 2020 I became a key user. I mapped out our current processes and what we
+        needed, so the application manager knew exactly what to build. When something was ready in
+        the test environment, I tested whether it worked as expected, reported back and retested
+        where needed. Once it went live, I wrote work instructions and showed my colleagues how
+        everything worked.
+      </p>
+      <p>
+        In 2024 I took the Centric training and was the only one from our group to go on to the
+        additional days, for which I received a certificate. That gave me admin rights in the test environment.
+        While testing a new task for supported housing, I found an error, traced the cause, fixed it
+        myself and let the administrator know, so I could carry on testing.
+      </p>
+      <ul class="keyuser__skills" aria-label="What this taught me">
+        <li>Process mapping</li>
+        <li>Testing</li>
+        <li>Troubleshooting</li>
+        <li>Work instructions</li>
+        <li>Training colleagues</li>
+      </ul>
+    </article>
+  </section>
+
+</main>
+
+{{> footer }}
+
+</body>
+</html>

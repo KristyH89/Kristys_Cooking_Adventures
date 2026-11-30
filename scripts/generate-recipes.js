@@ -1,4 +1,4 @@
-﻿// scripts/generate-recipes.js
+// scripts/generate-recipes.js
 //
 // Reads recipes.json and categories.json, fills in the recipe.hbs and
 // category.hbs templates, and writes the result as separate .html files
@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import Handlebars from 'handlebars';
-import { SITE_URL } from '../site.config.js';
+import { SITE_URL, navItemsWithCategories } from '../site.config.js';
 
 console.log('Script started.');
 
@@ -44,6 +44,7 @@ const navbarSource = readFileSync(resolve(ROOT, 'partials/navbar.hbs'), 'utf-8')
 const footerSource = readFileSync(resolve(ROOT, 'partials/footer.hbs'), 'utf-8');
 Handlebars.registerPartial('navbar', navbarSource);
 Handlebars.registerPartial('footer', footerSource);
+Handlebars.registerPartial('fonts', readFileSync(resolve(ROOT, 'partials/fonts.hbs'), 'utf-8'));
 console.log('Partials registered.');
 
 // 4. Register helpers, same as in vite.config.js, plus a 'concat' helper
@@ -51,6 +52,7 @@ console.log('Partials registered.');
 // The site is only hosted on Vercel, at the root of the domain.
 const base = '/';
 Handlebars.registerHelper('route', (path) => `${base}${path}`);
+Handlebars.registerHelper('eq', (a, b) => a === b);
 Handlebars.registerHelper('concat', (...args) => args.slice(0, -1).join(''));
 
 // 5. Make sure the output directories exist
@@ -65,8 +67,66 @@ const generatedRecipeFiles = [];
 
 console.log('Generating recipe pages...');
 
+// Structured data (schema.org/Recipe) for search engines and AI tools.
+// Google uses it for recipe results with a photo; it only contains what is
+// really in recipes.json, so nothing is guessed. Optional fields in
+// recipes.json that are picked up when present:
+//   "servings": 4            -> recipeYield, and the portion buttons
+//   "prepTime": "PT20M"      -> ISO 8601 durations (PT1H30M = 1.5 hours)
+//   "cookTime": "PT45M"
+//   "totalTime": "PT1H5M"
+function buildRecipeJsonLd(recipe) {
+  const sections = recipe.sections || [];
+  const ingredients = [
+    ...(recipe.ingredients || []),
+    ...sections.flatMap((section) => section.ingredients || []),
+  ];
+
+  const toSteps = (steps = []) => steps.map((text) => ({ '@type': 'HowToStep', text }));
+  const instructions = recipe.steps
+    ? toSteps(recipe.steps)
+    : sections
+        .filter((section) => section.steps?.length)
+        .map((section) => ({
+          '@type': 'HowToSection',
+          name: section.title,
+          itemListElement: toSteps(section.steps),
+        }));
+
+  const categoryNames = (recipe.category || [])
+    .map((slug) => categories.find((category) => category.slug === slug)?.title)
+    .filter(Boolean);
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: recipe.title,
+    image: [`${SITE_URL}/images/recipe-photos/${recipe.image}`],
+    description: recipe.output || recipe.intro,
+    author: { '@type': 'Person', name: 'Kristy', url: `${SITE_URL}/about.html` },
+    url: `${SITE_URL}/recipe/${recipe.slug}.html`,
+    recipeCategory: categoryNames.length ? categoryNames.join(', ') : undefined,
+    recipeYield: recipe.servings ? `${recipe.servings} servings` : undefined,
+    prepTime: recipe.prepTime,
+    cookTime: recipe.cookTime,
+    totalTime: recipe.totalTime,
+    recipeIngredient: ingredients,
+    recipeInstructions: instructions,
+  };
+
+  // JSON.stringify drops the undefined fields. "<" is escaped so a recipe
+  // text can never close the <script> tag early.
+  return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+}
+
 for (const recipe of recipes) {
-  const html = recipeTemplate({ base, siteUrl: SITE_URL, ...recipe });
+  const html = recipeTemplate({
+    base,
+    siteUrl: SITE_URL,
+    navItems: navItemsWithCategories(categories),
+    ...recipe,
+    jsonLd: buildRecipeJsonLd(recipe),
+  });
   const outputPath = resolve(recipeOutputDir, `${recipe.slug}.html`);
   writeFileSync(outputPath, html, 'utf-8');
   generatedRecipeFiles.push(`recipe/${recipe.slug}.html`);
@@ -87,6 +147,7 @@ for (const category of categories) {
   const html = categoryTemplate({
     base,
     siteUrl: SITE_URL,
+    navItems: navItemsWithCategories(categories),
     categorySlug: category.slug,
     categoryTitle: category.title,
     categoryDescription: category.description,
@@ -108,7 +169,15 @@ console.log('Generating public/sitemap.xml...');
 const siteUrl = SITE_URL;
 const today = new Date().toISOString().split('T')[0];
 
-const staticPages = ['index.html', 'food.html', 'contact.html'];
+const staticPages = [
+  'index.html',
+  'food.html',
+  'digital.html',
+  'digital/examples.html',
+  'digital/what-i-do.html',
+  'about.html',
+  'contact.html',
+];
 
 const sitemapUrls = [
   ...staticPages.map((page) => `${siteUrl}/${page}`),
