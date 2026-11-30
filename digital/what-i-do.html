@@ -85,30 +85,56 @@
   </div>
 
   <!-- ===== MY PATH =====
-       Timeline from timeline.json. The line fills in while you scroll and
-       each dot lights up when you reach it (src/timeline.js). -->
-  <section class="max-w-4xl mx-auto px-6 mt-24" aria-labelledby="path-title">
-    <div class="text-center mb-12">
+       Two tracks from timeline.json: orange (study, work and life) and pink
+       (digital). They run side by side and join into one line at the last
+       item ("Now"). The tracks are made of pixel blocks that light up while
+       you scroll (src/timeline.js). -->
+  <section class="max-w-5xl mx-auto px-6 mt-24" aria-labelledby="path-title">
+    <div class="text-center mb-14">
       <p class="pixel-label text-digital-strong mb-2">My path</p>
       <h2 id="path-title" class="text-3xl font-bold">From social work to web development</h2>
       <p class="timeline-legend">
-        <span class="timeline-legend__item timeline-legend__item--digital">Digital</span>
         <span class="timeline-legend__item timeline-legend__item--life">Study, work and life</span>
+        <span class="timeline-legend__item timeline-legend__item--digital">Digital</span>
       </p>
     </div>
 
-    <ol class="timeline" data-timeline>
-      {{#each timeline}}
-      <li class="timeline__item timeline__item--{{kind}}">
-        <span class="timeline__dot" aria-hidden="true"></span>
-        <div class="timeline__card">
-          <p class="timeline__when">{{when}}</p>
-          <h3 class="timeline__title">{{title}}</h3>
-          <p class="timeline__text">{{text}}</p>
-        </div>
-      </li>
-      {{/each}}
-    </ol>
+    <div class="timeline" data-timeline>
+      <div class="timeline__lanes" aria-hidden="true">
+        <span class="timeline__lane timeline__lane--life"></span>
+        <span class="timeline__lane timeline__lane--digital"></span>
+      </div>
+
+      <ol class="timeline__list">
+        {{#each timeline}}
+        <li class="timeline__item timeline__item--{{kind}}{{#if @last}} timeline__item--merge{{/if}}">
+          {{#if @last}}
+          <!-- Pixel staircase where the two tracks become one -->
+          <svg class="timeline__merge" viewBox="-36 0 72 50" aria-hidden="true">
+            <defs>
+              <linearGradient id="merge-both" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--color-general)" />
+                <stop offset="1" stop-color="var(--color-digital)" />
+              </linearGradient>
+            </defs>
+            <rect class="merge-block merge-block--life" x="-32" y="0" width="8" height="8" />
+            <rect class="merge-block merge-block--digital" x="24" y="0" width="8" height="8" />
+            <rect class="merge-block merge-block--life" x="-18" y="14" width="8" height="8" />
+            <rect class="merge-block merge-block--digital" x="10" y="14" width="8" height="8" />
+            <rect class="merge-block merge-block--both" x="-4" y="28" width="8" height="8" />
+            <rect class="merge-block merge-block--both" x="-4" y="42" width="8" height="8" />
+          </svg>
+          {{/if}}
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__body">
+            <p class="timeline__when">{{when}}</p>
+            <h3 class="timeline__title">{{title}}</h3>
+            <p class="timeline__text">{{text}}</p>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
   </section>
 
   <!-- ===== CENTRIC: FROM USER TO KEY USER ===== -->

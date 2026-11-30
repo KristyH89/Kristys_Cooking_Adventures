@@ -178,4 +178,4 @@ The website was tested on different screen sizes and includes responsive CSS usi
 
 ## Editing the timeline ("My path")
 
-The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item has `when`, `title`, `text` and `kind` (`digital` for a pink dot, `life` for an orange one). Items are shown in the order of the file, oldest first. Run `npm run dev` and the page updates.
+The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item has `when`, `title`, `text` and `kind` (`digital` puts it on the pink track, `life` on the orange track). Items are shown in the order of the file, oldest first; the last item is where the two tracks join. Run `npm run dev` and the page updates.

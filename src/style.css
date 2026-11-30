@@ -677,12 +677,13 @@
 }
 
 /* ==========================================================================
-   Timeline (digital/what-i-do.html, data in timeline.json)
-   A grey track with a coloured line that fills in while scrolling
-   (--timeline-progress, set by src/timeline.js). Dots light up once the
-   line reaches them. Pink = digital, orange = study, work and life.
-   Phones: line on the left. Wide screens: line in the middle, cards
-   alternate left and right.
+   Timeline "My path" (digital/what-i-do.html, data in timeline.json)
+   Two tracks of pixel blocks: orange for study, work and life, pink for
+   digital. Each moment sits on its own track; at the last item the tracks
+   step towards each other and become one line. src/timeline.js sets
+   --lanes-end (where the tracks stop) and --fill (how far they are lit).
+   Phones: both tracks on the left, small blocks. Wide screens: tracks in
+   the middle, orange moments on the left, pink moments on the right.
    ========================================================================== */
 .timeline-legend {
   display: flex;
@@ -699,7 +700,7 @@
   width: 0.7rem;
   height: 0.7rem;
   margin-right: 0.4rem;
-  border-radius: 50%;
+  border-radius: 2px;
   vertical-align: -0.05rem;
 }
 
@@ -712,99 +713,122 @@
 }
 
 .timeline {
-  --timeline-progress: 0;
-  --line-x: 0.75rem;
+  /* Pixel grid: block size, gap, and the distance from the centre line to
+     each track (two steps of block + gap, so the staircase lines up). */
+  --block: 4px;
+  --step: calc(var(--block) * 1.75);
+  --half: calc(var(--step) * 2);
+  --center: calc(var(--half) + var(--block));
+  --lanes-end: 100%;
+  --fill: 0px;
   position: relative;
+}
+
+.timeline__lane {
+  position: absolute;
+  top: 0;
+  width: var(--block);
+  height: var(--lanes-end);
+  margin-left: calc(var(--block) / -2);
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ink) 14%, transparent) 0 var(--block),
+    transparent var(--block) var(--step)
+  );
+}
+
+.timeline__lane--life {
+  left: calc(var(--center) - var(--half));
+}
+
+.timeline__lane--digital {
+  left: calc(var(--center) + var(--half));
+}
+
+/* The lit part of each track */
+.timeline__lane::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(var(--fill), 100%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--lane-colour) 0 var(--block),
+    transparent var(--block) var(--step)
+  );
+}
+
+.timeline__lane--life::after {
+  --lane-colour: var(--color-general);
+}
+
+.timeline__lane--digital::after {
+  --lane-colour: var(--color-digital);
+}
+
+.timeline__list {
   list-style: none;
   padding: 0;
 }
 
-/* Track and fill */
-.timeline::before,
-.timeline::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: var(--line-x);
-  width: 4px;
-  margin-left: -2px;
-  border-radius: 2px;
-}
-
-.timeline::before {
-  bottom: 0;
-  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
-}
-
-.timeline::after {
-  height: calc(var(--timeline-progress) * 100%);
-  background: linear-gradient(to bottom, var(--color-digital), var(--color-general) 50%, var(--color-digital));
-  box-shadow: 0 0 8px 0 color-mix(in srgb, var(--color-digital) 60%, transparent);
-}
-
-/* Without JavaScript the whole line and all items are shown */
-.timeline:not(.timeline--js)::after {
-  height: 100%;
-}
-
 .timeline__item {
   --dot: var(--color-general);
+  --lane-x: calc(var(--center) - var(--half));
   position: relative;
-  padding-left: calc(var(--line-x) + 1.75rem);
-  padding-bottom: 2rem;
+  padding-left: calc(var(--center) + var(--half) + 1.5rem);
+  padding-bottom: 2.25rem;
 }
 
 .timeline__item--digital {
   --dot: var(--color-digital);
+  --lane-x: calc(var(--center) + var(--half));
 }
 
+/* Square "pixel" dot on its own track */
 .timeline__dot {
   position: absolute;
   z-index: 1;
-  left: var(--line-x);
-  top: 1.35rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-left: -0.625rem;
-  border-radius: 50%;
+  left: var(--lane-x);
+  top: 0.35rem;
+  width: calc(var(--block) * 3);
+  height: calc(var(--block) * 3);
+  margin-left: calc(var(--block) * -1.5);
+  border-radius: 2px;
   background: var(--color-cream);
-  border: 3px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
-  transition: background 0.4s, border-color 0.4s, transform 0.4s;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ink) 22%, transparent);
+  transition: background 0.4s, box-shadow 0.4s, transform 0.4s;
 }
 
 .timeline:not(.timeline--js) .timeline__dot,
 .timeline__item.is-reached .timeline__dot {
   background: var(--dot);
-  border-color: var(--dot);
-  transform: scale(1.15);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 25%, transparent);
+  transform: scale(1.1);
 }
 
-.timeline__card {
-  background: #ffffff;
-  border-radius: 1rem;
-  padding: 1.1rem 1.25rem;
-  box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.3);
-  border-left: 4px solid var(--dot);
-  opacity: 0.55;
-  transform: translateY(8px);
+.timeline__body {
+  max-width: 24rem;
+  opacity: 0.4;
+  transform: translateY(6px);
   transition: opacity 0.5s, transform 0.5s;
 }
 
-.timeline:not(.timeline--js) .timeline__card,
-.timeline__item.is-reached .timeline__card {
+.timeline:not(.timeline--js) .timeline__body,
+.timeline__item.is-reached .timeline__body {
   opacity: 1;
   transform: none;
 }
 
 .timeline__when {
   font-family: var(--font-pixel);
-  font-size: 0.85rem;
+  font-size: 1.6rem;
+  line-height: 1;
   color: var(--color-digital-strong);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.4rem;
 }
 
 .timeline__item--life .timeline__when {
-  color: #a3531c;
+  color: #b4581a;
 }
 
 .timeline__title {
@@ -817,47 +841,125 @@
   line-height: 1.6;
 }
 
+/* Last item: the staircase, then one shared dot on the centre line */
+.timeline__merge {
+  position: absolute;
+  top: 0;
+  left: var(--center);
+  width: calc(var(--block) * 9);
+  height: calc(var(--block) * 6.25);
+  margin-left: calc(var(--block) * -4.5);
+  overflow: visible;
+}
+
+.merge-block {
+  fill: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  transition: fill 0.3s;
+}
+
+.timeline__item--merge.is-reached .merge-block--life,
+.timeline:not(.timeline--js) .merge-block--life {
+  fill: var(--color-general);
+}
+
+.timeline__item--merge.is-reached .merge-block--digital,
+.timeline:not(.timeline--js) .merge-block--digital {
+  fill: var(--color-digital);
+  transition-delay: 0s;
+}
+
+.timeline__item--merge.is-reached .merge-block--both,
+.timeline:not(.timeline--js) .merge-block--both {
+  fill: url(#merge-both);
+}
+
+.timeline__item--merge {
+  --lane-x: var(--center);
+  padding-top: calc(var(--block) * 7);
+  padding-bottom: 0;
+}
+
+.timeline__item--merge .timeline__dot {
+  top: calc(var(--block) * 7 + 0.35rem);
+  width: calc(var(--block) * 4);
+  height: calc(var(--block) * 4);
+  margin-left: calc(var(--block) * -2);
+  background: var(--color-cream);
+}
+
+.timeline__item--merge.is-reached .timeline__dot,
+.timeline:not(.timeline--js) .timeline__item--merge .timeline__dot {
+  background: linear-gradient(90deg, var(--color-general), var(--color-digital));
+}
+
 @media (min-width: 768px) {
   .timeline {
-    --line-x: 50%;
+    --block: 8px;
+    --center: 50%;
   }
 
+  /* Orange moments on the left of the tracks, pink ones on the right */
   .timeline__item {
     width: 50%;
     padding-left: 0;
-    padding-right: 2.5rem;
-  }
-
-  .timeline__item:nth-child(even) {
-    margin-left: 50%;
-    padding-right: 0;
-    padding-left: 2.5rem;
-  }
-
-  /* The dot sits on the middle line for both sides */
-  .timeline__item .timeline__dot {
-    left: 100%;
-  }
-
-  .timeline__item:nth-child(even) .timeline__dot {
-    left: 0;
-  }
-
-  .timeline__item:nth-child(odd) .timeline__card {
-    border-left: 0;
-    border-right: 4px solid var(--dot);
+    padding-right: calc(var(--half) + 2.5rem);
     text-align: right;
   }
 
-  /* Cards overlap a little so the timeline doesn't get too long */
-  .timeline__item + .timeline__item {
-    margin-top: -3.5rem;
+  .timeline__item .timeline__body {
+    margin-left: auto;
+  }
+
+  .timeline__item--life .timeline__dot {
+    left: calc(100% - var(--half));
+  }
+
+  .timeline__item--digital {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: calc(var(--half) + 2.5rem);
+    text-align: left;
+  }
+
+  .timeline__item--digital .timeline__body {
+    margin-left: 0;
+  }
+
+  .timeline__item--digital .timeline__dot {
+    left: var(--half);
+  }
+
+  /* When the side changes, let the next moment start a little higher */
+  .timeline__item--life + .timeline__item--digital,
+  .timeline__item--digital + .timeline__item--life {
+    margin-top: -2.5rem;
+  }
+
+  /* "Now" sits centred under the point where the tracks meet */
+  .timeline__item--merge,
+  .timeline__item--life + .timeline__item--merge {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .timeline__item--merge .timeline__dot {
+    left: 50%;
+  }
+
+  .timeline__item--merge .timeline__body {
+    margin: 0 auto;
+    padding-top: calc(var(--block) * 6.5);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .timeline__dot,
-  .timeline__card {
+  .timeline__body,
+  .merge-block {
     transition: none;
   }
 }
