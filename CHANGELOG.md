@@ -5,6 +5,7 @@ All notable changes to this website are listed here, newest first.
 ## More general projects intro (redesign/general-projects-intro)
 
 - The intro above the website projects on Digital → Examples no longer names the company where Kristy did her internship, in all three languages.
+- The agency project no longer says it is the website of the company where Kristy works. The internship stays in the timeline.
 
 ## Technical improvements for the agency (redesign/agency-improvements)
 

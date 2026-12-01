@@ -106,7 +106,7 @@
     "sector": "Webb-, design- och AI-byrå",
     "region": "Småland",
     "title": "Snabbare, mätbar och lättare att hitta, bakom kulisserna",
-    "summary": "Tekniska förbättringar av webbplatsen för byrån där jag arbetar. Inte designen, utan allt under ytan: hur snabbt sidorna laddas, om besökare som hör av sig räknas, hur webbplatsen syns i Google, och en engelsk version.",
+    "summary": "Tekniska förbättringar av webbplatsen för en webb-, design- och AI-byrå. Inte designen, utan allt under ytan: hur snabbt sidorna laddas, om besökare som hör av sig räknas, hur webbplatsen syns i Google, och en engelsk version.",
     "did": [
       "Sparade om 61 tunga bilder som WebP i samma storlek, från totalt 24,8 MB till 7,6 MB. Jag jämförde varje fil med originalet, så det syns ingen skillnad",
       "Bytte ut dem på alla 33 sidor, även i bakgrunder och bildkaruseller, där sidbyggaren använder mediets ID och inte bara URL:en",
