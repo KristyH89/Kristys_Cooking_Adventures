@@ -2833,3 +2833,19 @@ kbd {
   .term__body { padding: 1rem 0.9rem 1.25rem; }
   .term__out { margin-left: 0.5rem; }
 }
+
+/* Project shown with a screenshot of the site (projects.json "image") */
+.mock--shot { background: #ffffff; }
+.mock--shot img { display: block; width: 100%; height: auto; }
+
+/* Link to a project's code (projects.json "link") */
+.case__link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--color-digital-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case__link:hover { color: var(--color-ink); }
