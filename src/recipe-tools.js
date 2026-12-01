@@ -12,9 +12,15 @@
 // A quantity: "1½", "1/2", "1.5", "1,5", "250" or "½".
 const FRACTIONS = { '½': 1 / 2, '¼': 1 / 4, '¾': 3 / 4, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 1 / 8, '⅜': 3 / 8 };
 const QTY = String.raw`\d+\s*[½¼¾⅓⅔⅛⅜]|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔⅛⅜]`;
-// Optional "±" / "~" or "Zest of " before the number, then a number,
-// optionally a range ("1–2", "400-500").
-const LEADING = new RegExp(String.raw`^((?:[±~]\s*)|(?:(?:Zest|Juice) of\s+))?(${QTY})(\s*[–-]\s*(${QTY}))?`);
+// Optional "±" / "~" or "Zest of " (also in Dutch and Swedish) before the
+// number, then a number, optionally a range ("1–2", "400-500").
+const LEADING = new RegExp(
+  String.raw`^((?:[±~]\s*)|(?:(?:Zest|Juice) of\s+)|(?:(?:Rasp|Sap) van\s+)|(?:(?:Rivet skal|Saft) av\s+))?(${QTY})(\s*[–-]\s*(${QTY}))?`,
+);
+
+// Texts for the buttons and notes, in the language of the page. They come
+// from data-text-... attributes in templates/recipe.hbs.
+const text = (tools, name) => tools.dataset[name] || '';
 
 function parseQty(text) {
   const t = text.replace(/\s+/g, '');
@@ -60,8 +66,8 @@ function setupAmount(tools, recipe) {
   const apply = (factor) => {
     items.forEach((item) => { item.textContent = scaleIngredient(item.dataset.original, factor); });
     chips.forEach((chip) => chip.setAttribute('aria-pressed', String(Number(chip.dataset.scale) === factor)));
-    if (servings) servingsLabel.textContent = `${formatQty(servings * factor)} servings`;
-    if (factor !== 1) note.dataset.amount = 'Baking times and pan sizes stay the same, so keep an eye on them.';
+    if (servings) servingsLabel.textContent = text(tools, 'textServings').replace('{n}', formatQty(servings * factor));
+    if (factor !== 1) note.dataset.amount = text(tools, 'textAmountNote');
     else delete note.dataset.amount;
     renderNote(note);
   };
@@ -104,16 +110,14 @@ function setupCookingMode(tools, recipe) {
     cooking = true;
     recipe.classList.add('is-cooking');
     toggle.setAttribute('aria-pressed', 'true');
-    label.textContent = 'Stop cooking mode';
+    label.textContent = text(tools, 'textCookStop');
     checkables.forEach((item) => {
       item.setAttribute('role', 'checkbox');
       item.setAttribute('tabindex', '0');
       item.setAttribute('aria-checked', String(item.classList.contains('is-checked')));
     });
     const on = await keepScreenOn();
-    note.dataset.cooking = on
-      ? 'Tap what you have done. Your screen stays on.'
-      : 'Tap what you have done. (This browser cannot keep the screen on.)';
+    note.dataset.cooking = text(tools, on ? 'textCookOn' : 'textCookNoLock');
     renderNote(note);
   };
 
@@ -121,7 +125,7 @@ function setupCookingMode(tools, recipe) {
     cooking = false;
     recipe.classList.remove('is-cooking');
     toggle.setAttribute('aria-pressed', 'false');
-    label.textContent = 'Cooking mode';
+    label.textContent = text(tools, 'textCookStart');
     checkables.forEach((item) => {
       setChecked(item, false);
       item.removeAttribute('role');

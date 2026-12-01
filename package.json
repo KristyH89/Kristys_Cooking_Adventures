@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "node scripts/generate-recipes.js && node scripts/generate-maps.js",
+    "check": "node scripts/check-translations.js",
+    "generate": "node scripts/generate-pages.js && node scripts/generate-recipes.js && node scripts/generate-maps.js",
     "dev": "npm run generate && vite",
-    "build": "npm run generate && vite build",
+    "build": "npm run check && npm run generate && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
