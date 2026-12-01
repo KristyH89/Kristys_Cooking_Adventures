@@ -8,6 +8,7 @@ import { setupFilmstrip } from './filmstrip.js';
 import { setupTimeline } from './timeline.js';
 import { setupRecipeTools } from './recipe-tools.js';
 import { setupGalleries } from './gallery.js';
+import { setupPostcard } from './postcard.js';
 import { inject } from '@vercel/analytics';
 
 setupNavigation();
@@ -17,6 +18,7 @@ setupFilmstrip();
 setupTimeline();
 setupRecipeTools();
 setupGalleries();
+setupPostcard();
 
 // Visitor statistics (Vercel Web Analytics): no cookies, no personal data,
 // so no cookie banner is needed. Only counts on the live site; locally and
