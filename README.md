@@ -145,6 +145,7 @@ Plus a cream base (`#FFFBF5`) and ink for text (`#2B2A28`).
 ## 🧭 Navigation
 
 - Menu items are listed in `NAV_ITEMS` in `site.config.js`, with a label per language; the navbar and footer both use that list.
+- The contact page is a postcard. The profile links on it (the "P.S.") come from `CONTACT_LINKS` in `site.config.js`; a link with an empty `url` is left out. When the form has been sent, `src/postcard.js` stamps a postmark with today's date over the cake stamp.
 - A page marks its own menu item with `{{> navbar active="food"}}` (the `key` from `NAV_ITEMS`).
 - On small screens the menu collapses behind a Menu button (`src/navigation.js`).
 
