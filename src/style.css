@@ -2704,40 +2704,124 @@ kbd {
   line-height: 1.35;
 }
 
-/* "How I can help" on digital.html: numbered blocks in a grid */
-.help {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 2rem;
+/* "How I can help" on digital.html: a bridge from People to Technology.
+   One pink line (left on phones, centre from 900px) with the five steps
+   hanging on it, alternating sides on wide screens. */
+.bridge {
+  --line-x: 1.1rem;
+  position: relative;
+  margin-top: 2.5rem;
+  padding-left: 3.25rem;
 }
 
-@media (min-width: 768px) {
-  .help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bridge::before {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: var(--line-x);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--color-digital);
+  transform-origin: top;
 }
 
-@media (min-width: 1024px) {
-  .help { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bridge::before {
+      animation: bridge-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+  }
 }
 
-.help__item {
-  padding: 1.4rem 1.5rem 1.5rem;
-  background: #ffffff;
-  border: 2px solid var(--color-ink);
-  box-shadow: 6px 6px 0 var(--color-digital);
+@keyframes bridge-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
-.help__number {
+.bridge__end {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-left: calc(var(--line-x) - 3.25rem);
+  padding: 0.45rem 0.9rem;
   font-family: var(--font-pixel);
-  font-size: 1.6rem;
-  line-height: 1;
-  color: var(--color-digital);
-  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-digital);
 }
 
-.help__title {
+.bridge__end--tech {
+  background: var(--color-digital-strong);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.bridge__steps {
+  display: grid;
+  gap: 1.75rem;
+  margin: 2rem 0;
+}
+
+.bridge__step { position: relative; }
+
+.bridge__dot {
+  position: absolute;
+  top: 0.15rem;
+  left: calc(var(--line-x) - 3.25rem);
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  background: var(--color-digital-soft);
+  border: 2px solid var(--color-ink);
+  z-index: 1;
+}
+
+.bridge__title {
   font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
-.help__text { line-height: 1.6; }
+.bridge__text { line-height: 1.65; max-width: 34rem; }
+
+@media (min-width: 900px) {
+  .bridge {
+    --line-x: 50%;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .bridge__end { margin-left: 0; }
+
+  .bridge__steps {
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .bridge__step {
+    width: 50%;
+    padding: 0 3rem 0 0;
+    text-align: right;
+  }
+
+  .bridge__step:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 0 3rem;
+    text-align: left;
+  }
+
+  .bridge__dot { left: 100%; }
+  .bridge__step:nth-child(even) .bridge__dot { left: 0; }
+
+  .bridge__step:nth-child(odd) .bridge__text { margin-left: auto; }
+}
