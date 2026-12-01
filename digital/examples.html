@@ -125,11 +125,38 @@
           </figure>
           {{else if image}}
           <figure class="case__demo">
+            {{#if gallery.length}}
+            <button type="button" class="mock mock--shot mock--zoom" data-gallery-open="gallery-{{slug}}"
+                    aria-label="{{t en="View larger screenshots ({n})" nl="Bekijk grotere screenshots ({n})" sv="Visa större skärmbilder ({n})" n=gallery.length}}">
+              <span class="mock__bar" aria-hidden="true"><span></span><span></span><span></span></span>
+              <img src="/images/digital/{{image}}" alt="{{imageAlt}}" width="1400" height="860" loading="lazy" />
+              <span class="mock__zoom" aria-hidden="true">{{t en="View {n} screenshots" nl="Bekijk {n} screenshots" sv="Visa {n} skärmbilder" n=gallery.length}} ⤢</span>
+            </button>
+            {{else}}
             <div class="mock mock--shot">
               <div class="mock__bar" aria-hidden="true"><span></span><span></span><span></span></div>
               <img src="/images/digital/{{image}}" alt="{{imageAlt}}" width="1400" height="860" loading="lazy" />
             </div>
+            {{/if}}
           </figure>
+          {{#if gallery.length}}
+          <dialog class="gallery" id="gallery-{{slug}}" aria-label="{{title}}">
+            <div class="gallery__frame">
+              {{#each gallery}}
+              <figure class="gallery__slide"{{#unless @first}} hidden{{/unless}}>
+                <img src="/images/digital/{{src}}" alt="{{alt}}" loading="lazy" />
+                <figcaption class="gallery__caption">{{alt}}</figcaption>
+              </figure>
+              {{/each}}
+            </div>
+            <div class="gallery__controls">
+              <button type="button" class="gallery__btn" data-gallery-prev aria-label="{{t en="Previous screenshot" nl="Vorige screenshot" sv="Föregående skärmbild"}}">←</button>
+              <span class="gallery__count" aria-live="polite"></span>
+              <button type="button" class="gallery__btn" data-gallery-next aria-label="{{t en="Next screenshot" nl="Volgende screenshot" sv="Nästa skärmbild"}}">→</button>
+              <button type="button" class="gallery__btn gallery__close" data-gallery-close aria-label="{{t en="Close" nl="Sluiten" sv="Stäng"}}">✕</button>
+            </div>
+          </dialog>
+          {{/if}}
           {{else if stats}}
           <figure class="mock mock--stats">
             <div class="mock__bar" aria-hidden="true"><span></span><span></span><span></span></div>

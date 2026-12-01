@@ -238,5 +238,7 @@ and add `stats`: a list of `{ "before", "after", "label" }` figures, shown in a
 browser frame instead of a sketch of the site.
 A project can also have an `image` (a screenshot in `public/images/digital`, with
 `imageAlt`) and a `link` (for example to the code on GitHub).
+Add a `gallery` (a list of `{ "src", "alt" }`) to make the screenshot clickable:
+it then opens larger screenshots to browse through (translate the `alt` texts too).
 Never put client names or links in it. Set `"public": true` to show it.
 Add the Dutch and Swedish text under the same `slug` in `locales/nl/projects.json` and `locales/sv/projects.json`.

@@ -2849,3 +2849,102 @@ kbd {
 }
 
 .case__link:hover { color: var(--color-ink); }
+
+/* Clickable screenshot that opens a project's gallery */
+.mock--zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.mock--zoom .mock__bar { display: flex; }
+
+.mock__zoom {
+  position: absolute;
+  right: 0.75rem;
+  top: 2.6rem; /* under the browser bar, clear of the design note below */
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-digital);
+  transition: transform 0.2s;
+}
+
+.mock--zoom:hover .mock__zoom,
+.mock--zoom:focus-visible .mock__zoom { transform: translate(-2px, -2px); }
+
+.mock--zoom:focus-visible {
+  outline: 3px solid var(--color-digital-strong);
+  outline-offset: 4px;
+}
+
+/* The gallery itself: a dark, full-screen <dialog> */
+.gallery {
+  width: min(96vw, 1200px);
+  max-width: none;
+  height: min(92vh, 900px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--color-ink);
+  background: #1d1b22;
+  color: #f4eef1;
+  box-shadow: 10px 10px 0 var(--color-digital);
+}
+
+.gallery[open] { display: flex; flex-direction: column; }
+.gallery::backdrop { background: rgb(20 18 24 / 0.75); }
+
+.gallery__frame {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.gallery__slide { margin: 0; }
+.gallery__slide img { display: block; width: 100%; height: auto; }
+
+.gallery__caption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #d9d0d5;
+}
+
+.gallery__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-ink);
+  border-top: 2px solid #000;
+}
+
+.gallery__count {
+  font-family: var(--font-pixel);
+  color: #c9bfc5;
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+.gallery__btn {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  background: var(--color-digital-soft);
+  border: 2px solid #000;
+  cursor: pointer;
+}
+
+.gallery__btn:hover { background: var(--color-digital); }
+
+.gallery__btn:focus-visible {
+  outline: 2px solid var(--color-digital);
+  outline-offset: 2px;
+}
+
+.gallery__close { margin-left: auto; }

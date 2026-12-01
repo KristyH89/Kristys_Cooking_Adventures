@@ -170,6 +170,24 @@
       "PostgreSQL",
       "OpenAI"
     ],
-    "imageAlt": "Startsidan för Fly Orange med chattassistenten öppen, som visar flyg till Rom"
+    "imageAlt": "Startsidan för Fly Orange med chattassistenten öppen, som visar flyg till Rom",
+    "gallery": [
+      {
+        "src": "fly-orange-chat-large.webp",
+        "alt": "Startsidan med chattassistenten som visar flyg till Rom"
+      },
+      {
+        "src": "fly-orange-flights.webp",
+        "alt": "Tillgängliga flyg, med filter och flygkort i stil med boardingkort"
+      },
+      {
+        "src": "fly-orange-booking.webp",
+        "alt": "Boka tur och retur, med returflyg och incheckat bagage"
+      },
+      {
+        "src": "fly-orange-home.webp",
+        "alt": "Hela startsidan, från sökning till sidfot"
+      }
+    ]
   }
 }

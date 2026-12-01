@@ -235,7 +235,25 @@
       "image": "fly-orange-chat.webp",
       "imageAlt": "The Fly Orange home page with the chat assistant open, listing flights to Rome",
       "link": "https://github.com/KristyH89/Project-test3-FlightReservationUI",
-      "public": true
+      "public": true,
+      "gallery": [
+        {
+          "src": "fly-orange-chat-large.webp",
+          "alt": "The home page with the chat assistant listing flights to Rome"
+        },
+        {
+          "src": "fly-orange-flights.webp",
+          "alt": "Available flights, with filters and boarding-pass style flight cards"
+        },
+        {
+          "src": "fly-orange-booking.webp",
+          "alt": "Booking a round trip, with a return flight and checked baggage"
+        },
+        {
+          "src": "fly-orange-home.webp",
+          "alt": "The whole home page, from search to footer"
+        }
+      ]
     }
   ]
 }
