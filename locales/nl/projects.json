@@ -170,6 +170,24 @@
       "PostgreSQL",
       "OpenAI"
     ],
-    "imageAlt": "De homepage van Fly Orange met de chatassistent open, die vluchten naar Rome laat zien"
+    "imageAlt": "De homepage van Fly Orange met de chatassistent open, die vluchten naar Rome laat zien",
+    "gallery": [
+      {
+        "src": "fly-orange-chat-large.webp",
+        "alt": "De homepage met de chatassistent die vluchten naar Rome laat zien"
+      },
+      {
+        "src": "fly-orange-flights.webp",
+        "alt": "Beschikbare vluchten, met filters en vluchtkaarten in de stijl van een instapkaart"
+      },
+      {
+        "src": "fly-orange-booking.webp",
+        "alt": "Een retourvlucht boeken, met terugvlucht en ruimbagage"
+      },
+      {
+        "src": "fly-orange-home.webp",
+        "alt": "De hele homepage, van zoeken tot footer"
+      }
+    ]
   }
 }
