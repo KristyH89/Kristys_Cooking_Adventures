@@ -2654,3 +2654,52 @@ kbd {
   background: #ffffff;
   border: 2px dashed var(--theme-accent);
 }
+
+/* Project without its own look (technical work): before/after figures
+   in a browser frame instead of a sketch of the site (projects.json "stats") */
+.case--stats .case__visual::before { background: var(--color-digital-soft); }
+.case--stats .case__visual { padding-bottom: 1.75rem; }
+
+.mock--stats { background: #ffffff; margin: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-ink);
+  border-top: 2px solid var(--color-ink);
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 7.5rem;
+  padding: 1rem 1.1rem;
+  background: #ffffff;
+}
+
+.stats__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.stats__before {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.stats__after {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1;
+  color: var(--color-digital-strong);
+}
+
+.stats__label {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
