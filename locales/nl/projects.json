@@ -147,5 +147,29 @@
         "label": "pagina's gecontroleerd op 3 schermen"
       }
     ]
+  },
+  "fly-orange": {
+    "sector": "Opleidingsproject",
+    "region": "Full Stack Java developer",
+    "title": "Een boekingssite voor vluchten met een AI-assistent die voor je boekt",
+    "summary": "Fly Orange is een verzonnen Nederlandse luchtvaartmaatschappij die ik tijdens mijn Full Stack-opleiding heb gemaakt. De eerste opdracht was een frontend voor een boekingssysteem op een gegeven backend. De tweede was een AI-chatbot, en ik koos ervoor om die in de boekingssite te bouwen, zodat je vluchten kunt zoeken, boeken en annuleren door gewoon te chatten.",
+    "look": "Warm oranje op een zachte crèmekleurige achtergrond, met een klassieke schreefletter voor de koppen en een monospace-letter voor de vluchtgegevens. De vluchtkaarten lijken op instapkaarten, en een molen en tulpenveld bovenaan laten de Nederlandse roots zien.",
+    "did": [
+      "De frontend gebouwd in React met TypeScript en Vite: vluchten zoeken, filteren en sorteren, boeken, en boekingen opzoeken en annuleren",
+      "Het grootste deel van de gegeven Spring Boot-backend opnieuw opgebouwd: vluchten, routes en boekingen in aparte tabellen, zodat één vlucht veel passagiers, data en een retourvlucht kan hebben",
+      "De database van MySQL naar PostgreSQL overgezet",
+      "Een AI-assistent (Spring AI met OpenAI) die met tool calling echt vluchten zoekt, boekt en annuleert, en altijd eerst om bevestiging vraagt",
+      "Eigen extra's: retourvluchten, ruimbagage, eenvoudige accounts met een wachtwoord en 25 bestemmingen",
+      "Online gezet: de frontend op GitHub Pages, de backend op Render en de database op Neon"
+    ],
+    "highlight": "De assistent geeft niet alleen advies: hij boekt echt een vlucht in de database, maar pas nadat je hebt bevestigd welke.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Spring Boot",
+      "PostgreSQL",
+      "OpenAI"
+    ],
+    "imageAlt": "De homepage van Fly Orange met de chatassistent open, die vluchten naar Rome laat zien"
   }
 }

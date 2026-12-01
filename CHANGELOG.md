@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Fly Orange course project (redesign/fly-orange)
+
+- New project on Digital → Examples: Fly Orange, Kristy's flight booking site with an AI assistant from her Full Stack course, shown with a screenshot and a link to the code on GitHub, in English, Dutch and Swedish.
+- Projects can now have an `image` (a screenshot in a browser frame) and a `link`.
 ## Help block as a terminal (redesign/help-terminal)
 
 - "How I can help" on the Digital overview is now a terminal window instead of a grid of boxes: `help` is typed, and each of the five topics opens like printed output (one at a time, works without JavaScript), ordered from people to technology.

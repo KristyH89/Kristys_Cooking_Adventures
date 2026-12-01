@@ -236,5 +236,7 @@ object to `projects` with `sector`, `region`, `title`, `summary`, `look`,
 For technical work without a look of its own, leave `look` and `palette` empty
 and add `stats`: a list of `{ "before", "after", "label" }` figures, shown in a
 browser frame instead of a sketch of the site.
+A project can also have an `image` (a screenshot in `public/images/digital`, with
+`imageAlt`) and a `link` (for example to the code on GitHub).
 Never put client names or links in it. Set `"public": true` to show it.
 Add the Dutch and Swedish text under the same `slug` in `locales/nl/projects.json` and `locales/sv/projects.json`.

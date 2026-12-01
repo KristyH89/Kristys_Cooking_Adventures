@@ -76,20 +76,21 @@
         flooring company, precision engineering, a measurement lab and a sheet metal manufacturer.
         Building a website means learning how a company works, and that turned out to be one of the
         best parts. Not every project is about the design: sometimes the work happens behind the
-        scenes.
+        scenes. And during my Full Stack course I built a complete booking system of my own.
         {{/en}}
         {{#nl}}
         Ik heb websites gebouwd voor soorten bedrijven waar ik nog nooit mee had gewerkt: een
         uitvaartonderneming, een vloerenbedrijf, een precisiebedrijf in metaal, een meetlab en een
         plaatwerkbedrijf. Een website bouwen betekent leren hoe een bedrijf werkt, en dat bleek een
         van de leukste kanten van het werk. Niet elk project gaat over het ontwerp: soms gebeurt het
-        werk achter de schermen.
+        werk achter de schermen. En tijdens mijn Full Stack-opleiding bouwde ik een compleet eigen boekingssysteem.
         {{/nl}}
         {{#sv}}
         Jag har byggt webbplatser för branscher jag aldrig hade arbetat med förut: en begravningsbyrå,
         ett golvföretag, ett precisionsmekaniskt företag, ett mätlabb och en plåttillverkare. Att bygga
         en webbplats innebär att lära sig hur ett företag fungerar, och det visade sig vara en av de
         bästa delarna. Alla projekt handlar inte om designen: ibland sker arbetet bakom kulisserna.
+        Och under min Full Stack-utbildning byggde jag ett helt eget bokningssystem.
         {{/sv}}
       </p>
     </div>
@@ -121,6 +122,13 @@
               <video src="/images/digital/{{video}}" autoplay muted loop playsinline aria-label="{{videoAlt}}"></video>
             </div>
             <figcaption class="case__try">{{t en="The timeline from the About page, filling in while scrolling" nl="De tijdlijn van de Over ons-pagina, die zich vult terwijl je scrolt" sv="Tidslinjen från Om oss-sidan, som fylls i medan man scrollar"}}</figcaption>
+          </figure>
+          {{else if image}}
+          <figure class="case__demo">
+            <div class="mock mock--shot">
+              <div class="mock__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="/images/digital/{{image}}" alt="{{imageAlt}}" width="1400" height="860" loading="lazy" />
+            </div>
           </figure>
           {{else if stats}}
           <figure class="mock mock--stats">
@@ -184,6 +192,10 @@
           <ul class="flex flex-wrap gap-2 mt-5">
             {{#each tags}}<li class="tag">{{this}}</li>{{/each}}
           </ul>
+          {{/if}}
+
+          {{#if link}}
+          <a href="{{link}}" class="case__link" target="_blank" rel="noopener">{{t en="View the code on GitHub" nl="Bekijk de code op GitHub" sv="Se koden på GitHub"}} <span aria-hidden="true">↗</span></a>
           {{/if}}
         </div>
       </article>
