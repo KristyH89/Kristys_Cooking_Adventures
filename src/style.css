@@ -2948,3 +2948,377 @@ kbd {
 }
 
 .gallery__close { margin-left: auto; }
+
+/* =========================================================
+   Contact page as a postcard (contact.html, src/postcard.js)
+   A note with the links on the left, the cake as a stamp and the form on
+   address lines on the right. An airmail edge in the three theme colours
+   (food, digital, general). When the form has been sent, the card gets
+   .is-sent and the postmark is stamped over the stamp.
+   ========================================================= */
+.postcard-page {
+  background:
+    radial-gradient(circle at 15% 20%, rgb(232 135 66 / 0.12), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgb(229 122 156 / 0.12), transparent 40%),
+    var(--color-general-soft);
+  padding: 4rem 0 5rem;
+  overflow: hidden;
+}
+
+.postcard {
+  --postcard-paper: #fffdf8;
+  --postcard-line: #e7ddcf;
+  --postcard-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  position: relative;
+  background: var(--postcard-paper);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 18px 40px -18px rgb(80 50 20 / 0.45),
+    0 4px 10px -4px rgb(80 50 20 / 0.15);
+  transform: rotate(-0.8deg);
+  transition: transform 0.4s ease;
+}
+
+.postcard:hover,
+.postcard:focus-within {
+  transform: rotate(0deg);
+}
+
+/* Airmail edge: diagonal stripes in green, pink and orange */
+.postcard__airmail {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-food) 0 14px,
+    transparent 14px 22px,
+    var(--color-digital) 22px 36px,
+    transparent 36px 44px,
+    var(--color-general) 44px 58px,
+    transparent 58px 66px
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.postcard__grid {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: 2.25rem 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .postcard__grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 0;
+    padding: 3rem 2.75rem 2.75rem;
+  }
+
+  .postcard__note {
+    padding-right: 2.5rem;
+    border-right: 2px dashed var(--postcard-line);
+  }
+
+  .postcard__back {
+    padding-left: 2.5rem;
+  }
+}
+
+.postcard__greeting {
+  font-family: var(--postcard-hand);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--color-general-strong);
+  margin-bottom: 1rem;
+}
+
+.postcard__text {
+  font-family: var(--postcard-hand);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.postcard__sign {
+  font-family: var(--postcard-hand);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-top: 1.25rem;
+  color: var(--color-ink);
+}
+
+.postcard__ps {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--postcard-line);
+}
+
+.postcard__ps-label {
+  font-family: var(--postcard-hand);
+  font-size: 1.4rem;
+  color: var(--color-general-strong);
+  margin-bottom: 0.6rem;
+}
+
+.postcard__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.postcard__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--color-general);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.postcard__link:hover,
+.postcard__link:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-general);
+}
+
+/* Stamp with perforated edges, and the postmark next to it */
+.postcard__corner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+  min-height: 150px;
+}
+
+/* "To: Kristy" on the address side, next to the stamp */
+.postcard__to {
+  font-family: var(--postcard-hand);
+  font-size: 1.6rem;
+  color: var(--color-general-strong);
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--postcard-line);
+  min-width: 45%;
+}
+
+.postcard__to span {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.postcard__stamp {
+  width: 128px;
+  height: 160px;
+  padding: 10px;
+  background: radial-gradient(circle, transparent 4px, #fff 4.5px) -8px -8px / 16px 16px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.18));
+  transform: rotate(3deg);
+}
+
+.postcard__stamp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  outline: 3px solid #fff;
+}
+
+.postcard__postmark {
+  position: absolute;
+  top: 18px;
+  right: 70px;
+  width: 210px;
+  color: rgb(43 42 40 / 0.72);
+  opacity: 0;
+  transform: scale(1.6) rotate(-14deg);
+  transform-origin: 30% 50%;
+  pointer-events: none;
+}
+
+.postcard__postmark-ring {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 1px;
+  fill: currentColor;
+}
+
+.postcard__postmark-word {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  fill: currentColor;
+}
+
+.postcard__postmark-date {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 10px;
+  fill: currentColor;
+}
+
+.postcard.is-sent .postcard__postmark {
+  animation: postcard-stamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+@keyframes postcard-stamp {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard,
+  .postcard:hover {
+    transition: none;
+  }
+
+  .postcard.is-sent .postcard__postmark {
+    animation: none;
+    opacity: 1;
+    transform: rotate(-14deg);
+  }
+}
+
+/* Form fields as the address lines of a postcard */
+.postcard__field {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.postcard__label {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-general-strong);
+}
+
+.postcard__input {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.1rem;
+  font-family: var(--postcard-hand);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--postcard-line);
+  border-radius: 0;
+  transition: border-color 0.15s;
+}
+
+.postcard__input::placeholder {
+  color: #b3a898;
+}
+
+.postcard__input:focus {
+  outline: none;
+  border-bottom-color: var(--color-general);
+}
+
+.postcard__input:focus-visible {
+  box-shadow: 0 2px 0 var(--color-general);
+}
+
+/* Lined paper: one line per row of text */
+.postcard__textarea {
+  resize: vertical;
+  min-height: 10.5rem;
+  padding-top: 0;
+  border-bottom: 0;
+  background: repeating-linear-gradient(
+    transparent 0 calc(2rem - 2px),
+    var(--postcard-line) calc(2rem - 2px) 2rem
+  );
+  background-attachment: local;
+}
+
+.postcard__textarea:focus {
+  background: repeating-linear-gradient(
+    transparent 0 calc(2rem - 2px),
+    var(--color-general-soft) calc(2rem - 2px) 2rem
+  );
+  background-attachment: local;
+  box-shadow: inset 0 -2px 0 var(--color-general);
+}
+
+.postcard__error {
+  font-size: 0.875rem;
+  color: #b42318;
+}
+
+.postcard__notice {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 2px dashed;
+  font-weight: 600;
+}
+
+.postcard__notice--ok {
+  color: var(--color-food-strong);
+  border-color: var(--color-food);
+  background: var(--color-food-soft);
+}
+
+.postcard__notice--error {
+  color: #b42318;
+  border-color: #f04438;
+  background: #fef3f2;
+}
+
+/* Formspree marks a shown message with data-fs-active */
+[data-fs-success][data-fs-active],
+[data-fs-error][data-fs-active] {
+  display: block;
+}
+
+.postcard__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-general-strong);
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.postcard__send:hover,
+.postcard__send:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.postcard__send:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.postcard__send:disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+  .postcard__greeting { font-size: 2.3rem; }
+  .postcard__text, .postcard__sign { font-size: 1.4rem; }
+  .postcard__stamp { width: 96px; height: 120px; }
+  .postcard__corner { min-height: 120px; }
+  .postcard__postmark { width: 170px; right: 50px; top: 8px; }
+}

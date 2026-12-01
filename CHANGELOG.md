@@ -2,6 +2,12 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Contact page as a postcard (redesign/contact-postcard)
+
+- The contact page is now a postcard with an airmail edge in the green, pink and orange of the site: a handwritten note on the left, the midsummer cake as a stamp and the form on address lines on the right. After sending, a postmark with the date is stamped over it.
+- Links to Kristy's LinkedIn and GitHub on the card (`CONTACT_LINKS` in `site.config.js`).
+- The page text and the description for search engines now cover both recipes and digital work, in English, Dutch and Swedish. The Formspree form and its fields are unchanged.
+
 ## Screenshot gallery for projects (redesign/project-gallery)
 
 - The Fly Orange screenshot is now clickable: it opens a gallery with four larger screenshots (chat assistant, available flights, booking a round trip, the whole home page). Browse with the arrows or the arrow keys, close with Escape, the close button or a click outside. Captions in English, Dutch and Swedish.
