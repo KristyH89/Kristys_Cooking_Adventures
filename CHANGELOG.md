@@ -2,6 +2,9 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Help block as a terminal (redesign/help-terminal)
+
+- "How I can help" on the Digital overview is now a terminal window instead of a grid of boxes: `help` is typed, and each of the five topics opens like printed output (one at a time, works without JavaScript), ordered from people to technology.
 ## How I can help (redesign/how-i-can-help)
 
 - New block on the Digital overview page: five areas Kristy can help with. Systems and applications, explaining technology and training, and development, data and troubleshooting weigh as much as websites and SEO. With a button to Contact, in English, Dutch and Swedish.
