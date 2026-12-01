@@ -153,19 +153,54 @@
     },
     {
       "slug": "agency-improvements",
-      "sector": "Web agency (POZ Ai)",
+      "sector": "Web, design and AI agency",
       "region": "Småland",
-      "title": "Improvements to the agency's own website",
-      "summary": "TODO (Kristy): list of improvements follows.",
+      "title": "Faster, measurable and findable, behind the scenes",
+      "summary": "Technical improvements to the website of the agency where I work. Not the design, but everything underneath: how fast the pages load, whether visitors who get in touch are counted, how the site shows up in Google, and an English version.",
       "look": "",
       "did": [
-        "Helped translate the site into English with WPML"
+        "Saved 61 heavy images again as WebP at the same size, from 24.8 MB to 7.6 MB together. I compared every file with the original, so there is no visible difference",
+        "Replaced them on all 33 pages, also in backgrounds and carousels, where the page builder uses the media ID and not only the URL",
+        "A lighter video version for phones: the start page on mobile went from about 14 MB to 3.5 MB",
+        "Measuring contact requests in Google Analytics through a thank-you page, with the office and logged-in staff filtered out",
+        "Submitted the sitemap to Google Search Console for the first time, and used the search data to decide which page to improve first",
+        "SEO title, meta description, focus keyword and structured data type for every page",
+        "Translated the site into British English with WPML and cleaned up the mistakes the automatic translation made, such as missing spaces and broken lists",
+        "Checked all 36 pages on desktop, tablet and phone and measured what fell outside the screen, then fixed the layout with shared CSS instead of separate fixes per page"
       ],
-      "highlight": "",
+      "highlight": "The images: three times lighter, and nobody can see the difference.",
       "palette": [],
       "fonts": "",
-      "tags": [],
-      "public": false
+      "tags": [
+        "Performance",
+        "SEO",
+        "Google Analytics",
+        "WPML",
+        "CSS"
+      ],
+      "stats": [
+        {
+          "before": "24.8 MB",
+          "after": "7.6 MB",
+          "label": "images"
+        },
+        {
+          "before": "14 MB",
+          "after": "3.5 MB",
+          "label": "start page on a phone"
+        },
+        {
+          "before": "0",
+          "after": "33",
+          "label": "pages in English"
+        },
+        {
+          "before": "0",
+          "after": "36",
+          "label": "pages checked on 3 screens"
+        }
+      ],
+      "public": true
     }
   ]
 }

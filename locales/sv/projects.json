@@ -12,7 +12,12 @@
       "En kort guide i tre steg för frågan alla har först: var börjar jag?"
     ],
     "highlight": "Kopplingarna till externa tjänster, så att familjer hittar dödsannonser, minnessidor och planeringsverktyg på ett lugnt ställe.",
-    "tags": ["WordPress", "Elementor", "Integrationer", "UX"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "Integrationer",
+      "UX"
+    ]
   },
   "industrial-flooring": {
     "sector": "Företag inom industrigolv",
@@ -27,7 +32,12 @@
       "Telefonnummer och kontaktknapp alltid nära till hands"
     ],
     "highlight": "Utan egna bilder skapade och valde jag varje bild, så att hela webbplatsen ändå känns som ett starkt varumärke.",
-    "tags": ["WordPress", "Elementor", "AI-bilder", "Visuell design"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "AI-bilder",
+      "Visuell design"
+    ]
   },
   "precision-engineering": {
     "sector": "Precisionsmekaniskt företag",
@@ -42,7 +52,12 @@
       "En lista över branscher där varje bild tonas in, går från grått till färg och zoomar in lite"
     ],
     "highlight": "De tecknade porträtten som förvandlas till ett riktigt foto, som om de skannas: en detalj som passar ett tekniskt företag.",
-    "tags": ["WordPress", "AI", "WPML", "Effekter"]
+    "tags": [
+      "WordPress",
+      "AI",
+      "WPML",
+      "Effekter"
+    ]
   },
   "measurement-lab": {
     "sector": "Företag inom mätteknik",
@@ -58,7 +73,12 @@
       "Hjälpte till att översätta webbplatsen till engelska med WPML"
     ],
     "highlight": "Detaljerna i laserstil: scroll-linjen, hörnklamrarna och tidslinjen känns alla som mätning.",
-    "tags": ["WordPress", "Elementor", "Scrolleffekter", "WPML"],
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "Scrolleffekter",
+      "WPML"
+    ],
     "videoAlt": "En lodrät tidslinje med årtal; linjen växer och prickarna fylls i medan man scrollar"
   },
   "sheet-metal": {
@@ -75,6 +95,57 @@
       "Hjälpte till att översätta webbplatsen till engelska med WPML"
     ],
     "highlight": "Den skurna kanten från logotypen som återkommer överallt, i bilderna, guldlinjerna och det sneda kontaktblocket. Och historien på Om oss-sidan, som jag är stolt över.",
-    "tags": ["WordPress", "Elementor", "WPML", "Visuell design"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "WPML",
+      "Visuell design"
+    ]
+  },
+  "agency-improvements": {
+    "sector": "Webb-, design- och AI-byrå",
+    "region": "Småland",
+    "title": "Snabbare, mätbar och lättare att hitta, bakom kulisserna",
+    "summary": "Tekniska förbättringar av webbplatsen för byrån där jag arbetar. Inte designen, utan allt under ytan: hur snabbt sidorna laddas, om besökare som hör av sig räknas, hur webbplatsen syns i Google, och en engelsk version.",
+    "did": [
+      "Sparade om 61 tunga bilder som WebP i samma storlek, från totalt 24,8 MB till 7,6 MB. Jag jämförde varje fil med originalet, så det syns ingen skillnad",
+      "Bytte ut dem på alla 33 sidor, även i bakgrunder och bildkaruseller, där sidbyggaren använder mediets ID och inte bara URL:en",
+      "En lättare videoversion för mobilen: startsidan på mobil gick från cirka 14 MB till 3,5 MB",
+      "Mätning av kontaktförfrågningar i Google Analytics via en tacksida, med kontoret och inloggad personal bortfiltrerade",
+      "Skickade in webbplatskartan till Google Search Console för första gången, och använde sökdatan för att välja vilken sida som skulle förbättras först",
+      "SEO-rubrik, metabeskrivning, fokusord och typ av strukturerad data för varje sida",
+      "Översatte webbplatsen till brittisk engelska med WPML och rättade de fel som den automatiska översättningen gjorde, som saknade mellanslag och trasiga listor",
+      "Kontrollerade alla 36 sidor på dator, surfplatta och mobil och mätte vad som hamnade utanför skärmen, och löste sedan layouten med gemensam CSS i stället för separata lösningar per sida"
+    ],
+    "highlight": "Bilderna: tre gånger lättare, och ingen ser skillnaden.",
+    "tags": [
+      "Prestanda",
+      "SEO",
+      "Google Analytics",
+      "WPML",
+      "CSS"
+    ],
+    "stats": [
+      {
+        "before": "24,8 MB",
+        "after": "7,6 MB",
+        "label": "bilder"
+      },
+      {
+        "before": "14 MB",
+        "after": "3,5 MB",
+        "label": "startsidan på mobil"
+      },
+      {
+        "before": "0",
+        "after": "33",
+        "label": "sidor på engelska"
+      },
+      {
+        "before": "0",
+        "after": "36",
+        "label": "sidor kontrollerade på 3 skärmar"
+      }
+    ]
   }
 }

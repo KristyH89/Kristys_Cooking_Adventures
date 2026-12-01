@@ -2,6 +2,12 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Technical improvements for the agency (redesign/agency-improvements)
+
+- New project on Digital → Examples: behind-the-scenes improvements to the website of the agency where Kristy works (lighter images and video, measuring contact requests, Search Console, SEO metadata, English version, layout checks). Kept anonymous, no layout or client details.
+- Projects can now have `stats` (before → after figures), shown in a browser frame instead of a site sketch. The design note is hidden when a project has no `look`.
+- Dutch and Swedish translations in `locales/nl` and `locales/sv`.
+
 ## Three languages: English, Dutch and Swedish (redesign/languages)
 - The whole site now exists in English (root), Dutch (`/nl/`) and Swedish (`/sv/`): all pages, the menu and footer, all 24 recipes, the categories, the website projects, the timeline and the travel map.
 - Language switcher (EN · NL · SV) in the top right corner of the logo bar, linking to the same page in the other language.
