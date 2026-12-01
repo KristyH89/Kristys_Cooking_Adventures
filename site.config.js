@@ -62,3 +62,10 @@ export const DIGITAL_NAV_ITEMS = [
 
 export const digitalNavItems = (lang = DEFAULT_LANG) =>
   DIGITAL_NAV_ITEMS.map((item) => ({ ...item, label: item.label[lang] }));
+
+// Profiles linked on the contact page (the "P.S." on the postcard).
+// A link with an empty url is left out.
+export const CONTACT_LINKS = [
+  { key: 'linkedin', label: 'LinkedIn', url: '' },
+  { key: 'github', label: 'GitHub', url: 'https://github.com/KristyH89' },
+];

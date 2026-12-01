@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import handlebars from 'vite-plugin-handlebars'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import { resolve } from 'path'
-import { LANGUAGES, STATIC_PAGES } from './site.config.js'
+import { LANGUAGES, STATIC_PAGES, CONTACT_LINKS } from './site.config.js'
 import { base, helpers, loadData, baseContext, parsePagePath } from './scripts/i18n.js'
 
 const outDir = 'dist'
@@ -55,6 +55,8 @@ function pageContext(pagePath) {
     placeCount: data.placeCount,
     countryCount: data.countryCount,
     roadTrip: data.roadTrip,
+    // Used on the contact page
+    contactLinks: CONTACT_LINKS.filter((link) => link.url),
   }
 }
 
