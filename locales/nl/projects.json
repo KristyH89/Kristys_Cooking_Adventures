@@ -12,7 +12,12 @@
       "Een korte gids in drie stappen voor de vraag die iedereen als eerste heeft: waar begin ik?"
     ],
     "highlight": "De koppelingen met externe diensten, zodat families overlijdensberichten, herdenkingspagina's en planningstools op één rustige plek vinden.",
-    "tags": ["WordPress", "Elementor", "Koppelingen", "UX"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "Koppelingen",
+      "UX"
+    ]
   },
   "industrial-flooring": {
     "sector": "Bedrijf in industriële vloeren",
@@ -27,7 +32,12 @@
       "Telefoonnummer en contactknop altijd binnen handbereik"
     ],
     "highlight": "Zonder eigen foto's heb ik elk beeld gemaakt en uitgekozen, zodat de hele site toch voelt als één sterk merk.",
-    "tags": ["WordPress", "Elementor", "AI-beelden", "Visueel ontwerp"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "AI-beelden",
+      "Visueel ontwerp"
+    ]
   },
   "precision-engineering": {
     "sector": "Precisiebedrijf in metaal",
@@ -42,7 +52,12 @@
       "Een lijst met branches waarbij elke afbeelding infadet, van grijs naar kleur gaat en een beetje inzoomt"
     ],
     "highlight": "De getekende portretten die veranderen in een echte foto, alsof ze gescand worden: een detail dat past bij een technisch bedrijf.",
-    "tags": ["WordPress", "AI", "WPML", "Effecten"]
+    "tags": [
+      "WordPress",
+      "AI",
+      "WPML",
+      "Effecten"
+    ]
   },
   "measurement-lab": {
     "sector": "Bedrijf in meettechniek",
@@ -58,7 +73,12 @@
       "Geholpen de site naar het Engels te vertalen met WPML"
     ],
     "highlight": "De details in laserstijl: de scrollijn, de hoekhaken en de tijdlijn voelen allemaal als meten.",
-    "tags": ["WordPress", "Elementor", "Scrolleffecten", "WPML"],
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "Scrolleffecten",
+      "WPML"
+    ],
     "videoAlt": "Een verticale tijdlijn met jaartallen; de lijn groeit en de stippen vullen zich terwijl je scrolt"
   },
   "sheet-metal": {
@@ -75,6 +95,57 @@
       "Geholpen de site naar het Engels te vertalen met WPML"
     ],
     "highlight": "De snijrand uit het logo die overal terugkomt, in de foto's, de gouden lijnen en het schuine contactblok. En de geschiedenis op de Over ons-pagina, waar ik trots op ben.",
-    "tags": ["WordPress", "Elementor", "WPML", "Visueel ontwerp"]
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "WPML",
+      "Visueel ontwerp"
+    ]
+  },
+  "agency-improvements": {
+    "sector": "Web-, design- en AI-bureau",
+    "region": "Småland",
+    "title": "Sneller, meetbaar en vindbaar, achter de schermen",
+    "summary": "Technische verbeteringen aan de website van het bureau waar ik werk. Niet het ontwerp, maar alles eronder: hoe snel de pagina's laden, of bezoekers die contact opnemen worden geteld, hoe de site in Google verschijnt, en een Engelse versie.",
+    "did": [
+      "61 zware afbeeldingen opnieuw opgeslagen als WebP met dezelfde afmetingen, samen van 24,8 MB naar 7,6 MB. Ik heb elk bestand met het origineel vergeleken, dus er is geen verschil te zien",
+      "Ze vervangen op alle 33 pagina's, ook in achtergronden en carrousels, waar de paginabouwer het media-ID gebruikt en niet alleen de URL",
+      "Een lichtere videoversie voor telefoons: de startpagina op mobiel ging van ongeveer 14 MB naar 3,5 MB",
+      "Contactaanvragen meten in Google Analytics via een bedankpagina, met het kantoor en ingelogde medewerkers eruit gefilterd",
+      "Voor het eerst de sitemap ingediend bij Google Search Console, en met de zoekgegevens bepaald welke pagina als eerste beter moest",
+      "SEO-titel, metabeschrijving, focuszoekwoord en type gestructureerde data voor elke pagina",
+      "De site met WPML naar Brits Engels vertaald en de fouten van de automatische vertaling opgeschoond, zoals ontbrekende spaties en kapotte lijsten",
+      "Alle 36 pagina's gecontroleerd op desktop, tablet en telefoon en gemeten wat buiten het scherm viel, en daarna de layout opgelost met gedeelde CSS in plaats van losse oplossingen per pagina"
+    ],
+    "highlight": "De afbeeldingen: drie keer lichter, en niemand ziet het verschil.",
+    "tags": [
+      "Snelheid",
+      "SEO",
+      "Google Analytics",
+      "WPML",
+      "CSS"
+    ],
+    "stats": [
+      {
+        "before": "24,8 MB",
+        "after": "7,6 MB",
+        "label": "afbeeldingen"
+      },
+      {
+        "before": "14 MB",
+        "after": "3,5 MB",
+        "label": "startpagina op een telefoon"
+      },
+      {
+        "before": "0",
+        "after": "33",
+        "label": "pagina's in het Engels"
+      },
+      {
+        "before": "0",
+        "after": "36",
+        "label": "pagina's gecontroleerd op 3 schermen"
+      }
+    ]
   }
 }
