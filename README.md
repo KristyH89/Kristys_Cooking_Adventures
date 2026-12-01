@@ -233,5 +233,8 @@ The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item h
 Website projects on `digital/examples.html` come from `projects.json`. Add an
 object to `projects` with `sector`, `region`, `title`, `summary`, `look`,
 `did` (list), `highlight`, `palette` (hex colours), `fonts` and `tags`.
+For technical work without a look of its own, leave `look` and `palette` empty
+and add `stats`: a list of `{ "before", "after", "label" }` figures, shown in a
+browser frame instead of a sketch of the site.
 Never put client names or links in it. Set `"public": true` to show it.
 Add the Dutch and Swedish text under the same `slug` in `locales/nl/projects.json` and `locales/sv/projects.json`.
