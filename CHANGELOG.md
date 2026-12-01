@@ -2,6 +2,9 @@
 
 All notable changes to this website are listed here, newest first.
 
+## How I can help (redesign/how-i-can-help)
+
+- New block on the Digital overview page: five areas Kristy can help with. Systems and applications, explaining technology and training, and development, data and troubleshooting weigh as much as websites and SEO. With a button to Contact, in English, Dutch and Swedish.
 ## More general projects intro (redesign/general-projects-intro)
 
 - The intro above the website projects on Digital → Examples no longer names the company where Kristy did her internship, in all three languages.
