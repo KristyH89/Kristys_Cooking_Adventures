@@ -2,6 +2,15 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Three languages: English, Dutch and Swedish (redesign/languages)
+- The whole site now exists in English (root), Dutch (`/nl/`) and Swedish (`/sv/`): all pages, the menu and footer, all 24 recipes, the categories, the website projects, the timeline and the travel map.
+- Language switcher (EN · NL · SV) in the top right corner of the logo bar, linking to the same page in the other language.
+- Text on the pages sits next to the English with `{{t en=… nl=… sv=…}}` and `{{#en}}…{{/en}}` blocks; data translations live in `locales/nl/` and `locales/sv/` (`scripts/i18n.js`).
+- Every page has `hreflang` tags and a canonical link; `sitemap.xml` lists all pages in all three languages (111 addresses).
+- `npm run check` (part of the build) checks that every language is complete. A recipe without a translation is shown in English with a short note.
+- The recipe tools (amount buttons, cooking mode) speak the language of the page, and scale "Rasp van …" / "Rivet skal av …" too.
+- Food page: the category cards are now generated from `categories.json` (new field `image`). Timeline items got an `id`.
+
 ## New tagline (redesign/new-tagline)
 - Kristy's updated logo with the tagline "Mixing flavours, ideas & technology" (was "From Kitchen Creations to Digital Adventures"). White background made transparent and the edges trimmed; header image size updated.
 
