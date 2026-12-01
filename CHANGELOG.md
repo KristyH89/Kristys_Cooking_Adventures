@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## More general projects intro (redesign/general-projects-intro)
+
+- The intro above the website projects on Digital → Examples no longer names the company where Kristy did her internship, in all three languages.
+
 ## Technical improvements for the agency (redesign/agency-improvements)
 
 - New project on Digital → Examples: behind-the-scenes improvements to the website of the agency where Kristy works (lighter images and video, measuring contact requests, Search Console, SEO metadata, English version, layout checks). Kept anonymous, no layout or client details.
