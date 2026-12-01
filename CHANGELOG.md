@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Screenshot gallery for projects (redesign/project-gallery)
+
+- The Fly Orange screenshot is now clickable: it opens a gallery with four larger screenshots (chat assistant, available flights, booking a round trip, the whole home page). Browse with the arrows or the arrow keys, close with Escape, the close button or a click outside. Captions in English, Dutch and Swedish.
+- Projects can have a `gallery` (list of `{ src, alt }`); `src/gallery.js` handles it.
 ## Fly Orange course project (redesign/fly-orange)
 
 - New project on Digital → Examples: Fly Orange, Kristy's flight booking site with an AI assistant from her Full Stack course, shown with a screenshot and a link to the code on GitHub, in English, Dutch and Swedish.
