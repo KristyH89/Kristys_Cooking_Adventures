@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Examples – Digital Adventures – Kristy's Creative Adventures</title>
+  <title>{{t en="Examples – Digital Adventures" nl="Voorbeelden – Digitale avonturen" sv="Exempel – Digitala äventyr"}} – Kristy's Creative Adventures</title>
 
-  <meta name="description" content="Examples of web design effects, interactive details and website projects." />
-
-  <!-- Under construction: kept out of search results and out of the sitemap
-       until it has real content. Remove this tag (and add the page to
-       staticPages in scripts/generate-recipes.js) when it is finished. -->
+  <meta name="description" content="{{t en="Examples of web design effects, interactive details and website projects." nl="Voorbeelden van webdesign-effecten, interactieve details en websiteprojecten." sv="Exempel på effekter inom webbdesign, interaktiva detaljer och webbprojekt."}}" />
+  {{> head-languages}}
 
   <script type="module" src="/src/main.js"></script>
   <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />
@@ -25,11 +22,10 @@
 
   <section class="page-intro">
     <div class="max-w-3xl mx-auto px-6 text-center">
-      <p class="pixel-label text-digital-strong mb-4">Examples</p>
-      <h1 class="text-4xl font-bold mb-6">Effects, details and projects</h1>
+      <p class="pixel-label text-digital-strong mb-4">{{t en="Examples" nl="Voorbeelden" sv="Exempel"}}</p>
+      <h1 class="text-4xl font-bold mb-6">{{t en="Effects, details and projects" nl="Effecten, details en projecten" sv="Effekter, detaljer och projekt"}}</h1>
       <p class="text-lg leading-relaxed">
-        The details are what make a website memorable. Here are effects I built for real projects,
-        recreated with my own photos and content so you can try them yourself.
+        {{t en="The details are what make a website memorable. Here are effects I built for real projects, recreated with my own photos and content so you can try them yourself." nl="Juist de details maken een website memorabel. Hier zie je effecten die ik voor echte projecten heb gebouwd, nagemaakt met mijn eigen foto's en teksten zodat je ze zelf kunt uitproberen." sv="Det är detaljerna som gör att man minns en webbplats. Här är effekter jag har byggt för riktiga projekt, återskapade med mina egna bilder och texter så att du kan prova dem själv."}}
       </p>
     </div>
   </section>
@@ -72,13 +68,27 @@
   {{#if projects.length}}
   <section class="max-w-6xl mx-auto px-6 mt-16" aria-labelledby="projects-title">
     <div class="max-w-3xl">
-      <p class="pixel-label text-digital-strong mb-3">Projects</p>
-      <h2 id="projects-title" class="text-2xl md:text-3xl font-bold mb-3">Websites I built</h2>
+      <p class="pixel-label text-digital-strong mb-3">{{t en="Projects" nl="Projecten" sv="Projekt"}}</p>
+      <h2 id="projects-title" class="text-2xl md:text-3xl font-bold mb-3">{{t en="Websites I built" nl="Websites die ik heb gebouwd" sv="Webbplatser jag har byggt"}}</h2>
       <p class="leading-relaxed">
+        {{#en}}
         During my internship at POZ Ai I built websites for businesses I had never worked with
         before: a funeral home, a flooring company, precision engineering, a measurement lab and a
         sheet metal manufacturer. Building a website means learning how a company works, and that
         turned out to be one of the best parts.
+        {{/en}}
+        {{#nl}}
+        Tijdens mijn stage bij POZ Ai bouwde ik websites voor soorten bedrijven waar ik nog nooit mee
+        had gewerkt: een uitvaartonderneming, een vloerenbedrijf, een precisiebedrijf in metaal, een
+        meetlab en een plaatwerkbedrijf. Een website bouwen betekent leren hoe een bedrijf werkt, en dat
+        bleek een van de leukste kanten van het werk.
+        {{/nl}}
+        {{#sv}}
+        Under min praktik på POZ Ai byggde jag webbplatser för branscher jag aldrig hade arbetat med
+        förut: en begravningsbyrå, ett golvföretag, ett precisionsmekaniskt företag, ett mätlabb och en
+        plåttillverkare. Att bygga en webbplats innebär att lära sig hur ett företag fungerar, och det
+        visade sig vara en av de bästa delarna.
+        {{/sv}}
       </p>
     </div>
 
@@ -92,15 +102,15 @@
             <div class="reveal" tabindex="0">
               <div class="reveal__frame">
                 <img class="reveal__photo" src="/images/digital/kristy-photo.webp"
-                     alt="Portrait photo of Kristy" width="900" height="969" loading="lazy" />
+                     alt="{{t en="Portrait photo of Kristy" nl="Portretfoto van Kristy" sv="Porträttfoto av Kristy"}}" width="900" height="969" loading="lazy" />
                 <div class="reveal__drawing">
                   <img src="/images/digital/kristy-blueprint.webp" alt="" width="900" height="969" loading="lazy" />
                 </div>
               </div>
             </div>
             <figcaption class="case__try">
-              <span class="case__try-mouse">Live demo: move your mouse over my portrait to scan it</span>
-              <span class="case__try-touch">Live demo: scroll to scan my portrait</span>
+              <span class="case__try-mouse">{{t en="Live demo: move your mouse over my portrait to scan it" nl="Live demo: beweeg je muis over mijn portret om het te scannen" sv="Livedemo: för musen över mitt porträtt för att skanna det"}}</span>
+              <span class="case__try-touch">{{t en="Live demo: scroll to scan my portrait" nl="Live demo: scroll om mijn portret te scannen" sv="Livedemo: scrolla för att skanna mitt porträtt"}}</span>
             </figcaption>
           </figure>
           {{else if video}}
@@ -108,7 +118,7 @@
             <div class="case__video">
               <video src="/images/digital/{{video}}" autoplay muted loop playsinline aria-label="{{videoAlt}}"></video>
             </div>
-            <figcaption class="case__try">The timeline from the About page, filling in while scrolling</figcaption>
+            <figcaption class="case__try">{{t en="The timeline from the About page, filling in while scrolling" nl="De tijdlijn van de Over ons-pagina, die zich vult terwijl je scrolt" sv="Tidslinjen från Om oss-sidan, som fylls i medan man scrollar"}}</figcaption>
           </figure>
           {{else}}
           <div class="mock mock--{{slug}}" aria-hidden="true">
@@ -126,8 +136,8 @@
           </div>
           {{/if}}
 
-          <aside class="case__notes" aria-label="Look and feel">
-            <ul class="case__palette" aria-label="Main colours">
+          <aside class="case__notes" aria-label="{{t en="Look and feel" nl="Uitstraling" sv="Känsla och utseende"}}">
+            <ul class="case__palette" aria-label="{{t en="Main colours" nl="Hoofdkleuren" sv="Huvudfärger"}}">
               {{#each palette}}<li style="--swatch: {{this}}"><span class="sr-only">{{this}}</span></li>{{/each}}
             </ul>
             <p class="case__fonts">{{fonts}}</p>
@@ -141,14 +151,14 @@
           <h3 class="case__title">{{title}}</h3>
           <p class="case__summary">{{summary}}</p>
 
-          <h4 class="case__subtitle">What I did</h4>
+          <h4 class="case__subtitle">{{t en="What I did" nl="Wat ik deed" sv="Vad jag gjorde"}}</h4>
           <ul class="case__did">
             {{#each did}}<li>{{this}}</li>{{/each}}
           </ul>
 
           {{#if highlight}}
           <blockquote class="case__highlight">
-            <p class="pixel-label">Favourite detail</p>
+            <p class="pixel-label">{{t en="Favourite detail" nl="Favoriete detail" sv="Favoritdetalj"}}</p>
             <p>{{highlight}}</p>
           </blockquote>
           {{/if}}

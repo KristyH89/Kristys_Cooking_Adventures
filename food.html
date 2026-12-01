@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food – Kristy's Creative Adventures</title>
+  <title>{{t en="Food" nl="Eten" sv="Mat"}} – Kristy's Creative Adventures</title>
 
-  <meta name="description" content="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." />
+  <meta name="description" content="{{t en="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." nl="Ontdek de zelfgemaakte recepten van Kristy per categorie: bakken en desserts, makkelijke maaltijden, hoofdgerechten, snel en makkelijk, langzaam en bijzonder, en wild." sv="Utforska Kristys hemlagade recept efter kategori: bakning och efterrätter, enkla måltider, huvudrätter, snabbt och enkelt, långkok och festmat, och vilt."}}" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Explore My Recipes – Kristy's Creative Adventures" />
-  <meta property="og:description" content="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." />
+  <meta property="og:title" content="{{t en="Explore My Recipes" nl="Ontdek mijn recepten" sv="Utforska mina recept"}} – Kristy's Creative Adventures" />
+  <meta property="og:description" content="{{t en="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." nl="Ontdek de zelfgemaakte recepten van Kristy per categorie: bakken en desserts, makkelijke maaltijden, hoofdgerechten, snel en makkelijk, langzaam en bijzonder, en wild." sv="Utforska Kristys hemlagade recept efter kategori: bakning och efterrätter, enkla måltider, huvudrätter, snabbt och enkelt, långkok och festmat, och vilt."}}" />
   <meta property="og:image" content="{{siteUrl}}/images/recipe-photos/rabarbercake.jpeg" />
-  <meta property="og:url" content="{{siteUrl}}/food.html" />
+  {{> head-languages}}
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Explore My Recipes – Kristy's Creative Adventures" />
-  <meta name="twitter:description" content="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." />
+  <meta name="twitter:title" content="{{t en="Explore My Recipes" nl="Ontdek mijn recepten" sv="Utforska mina recept"}} – Kristy's Creative Adventures" />
+  <meta name="twitter:description" content="{{t en="Explore Kristy's homemade recipe collection by category - baking and desserts, easy meals, main dishes, quick and easy, slow and special, and wild game." nl="Ontdek de zelfgemaakte recepten van Kristy per categorie: bakken en desserts, makkelijke maaltijden, hoofdgerechten, snel en makkelijk, langzaam en bijzonder, en wild." sv="Utforska Kristys hemlagade recept efter kategori: bakning och efterrätter, enkla måltider, huvudrätter, snabbt och enkelt, långkok och festmat, och vilt."}}" />
   <meta name="twitter:image" content="{{siteUrl}}/images/recipe-photos/rabarbercake.jpeg" />
 
   <script type="module" src="/src/main.js"></script>
@@ -30,89 +30,28 @@
   <main class="flex-grow max-w-6xl mx-auto px-6 py-16">
 
     <h1 class="text-4xl font-bold text-green-700 text-center mb-10">
-      Explore My Recipes
+      {{t en="Explore My Recipes" nl="Ontdek mijn recepten" sv="Utforska mina recept"}}
     </h1>
 
     <p class="text-center text-gray-700 max-w-2xl mx-auto mb-16">
-      Choose a category to explore delicious homemade recipes.  
-      Click on a picture to open the category.
+      {{t en="Choose a category to explore delicious homemade recipes. Click on a picture to open the category." nl="Kies een categorie en ontdek heerlijke zelfgemaakte recepten. Klik op een foto om de categorie te openen." sv="Välj en kategori och upptäck goda hemlagade recept. Klicka på en bild för att öppna kategorin."}}
     </p>
 
-    <!-- CATEGORY GRID -->
+    <!-- CATEGORY GRID: one card per category in categories.json
+         (title in the language of the page, photo from "image"). -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-
-      <!-- Baking & Desserts -->
-      <a href="{{route 'categories/baking-desserts.html'}}" class="block group">
+      {{#each categories}}
+      <a href="{{route (concat 'categories/' slug '.html')}}" class="block group">
         <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/rabarbercake.jpeg"
+          <img src="/images/recipe-photos/{{image}}"
                class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Baking & Desserts">
+               alt="{{title}}">
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Baking & Desserts</h2>
+            <h2 class="text-white text-2xl font-bold tracking-wide">{{title}}</h2>
           </div>
         </div>
       </a>
-
-      <!-- Easy -->
-      <a href="{{route 'categories/easy.html'}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/potatogratin.jpeg"
-               class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Easy Recipes">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Easy</h2>
-          </div>
-        </div>
-      </a>
-
-      <!-- Main Dishes -->
-      <a href="{{route 'categories/main-dishes.html'}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/vildsvin-stamppot-wortels.jpeg"
-               class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Main Dishes">
-         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Main Dishes</h2>
-          </div>
-        </div>
-      </a>
-
-      <!-- Quick & Easy -->
-      <a href="{{route 'categories/quick-easy.html'}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/wrappizza.jpeg"
-               class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Quick & Easy">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Quick & Easy</h2>
-          </div>
-        </div>
-      </a>
-
-      <!-- Slow & Special -->
-      <a href="{{route 'categories/slow-special.html'}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/vildsvin-rib-med-rod-kal-och-potatismos.jpeg"
-               class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Slow & Special">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Slow & Special</h2>
-          </div>
-        </div>
-      </a>
-
-      <!-- Wild Game -->
-      <a href="{{route 'categories/wild-game.html'}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow-lg">
-          <img src="/images/recipe-photos/homemade-kebab-and-pita.jpeg"
-               class="w-full h-56 object-cover transition group-hover:scale-105"
-               alt="Wild Game">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
-  <h2 class="text-white text-2xl font-bold tracking-wide">Wild Game</h2>
-          </div>
-        </div>
-      </a>
-
+      {{/each}}
     </div>
 
   </main>
