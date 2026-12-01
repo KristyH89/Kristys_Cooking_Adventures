@@ -147,5 +147,29 @@
         "label": "sidor kontrollerade på 3 skärmar"
       }
     ]
+  },
+  "fly-orange": {
+    "sector": "Utbildningsprojekt",
+    "region": "Full Stack Java-utvecklare",
+    "title": "En bokningssajt för flyg med en AI-assistent som bokar åt dig",
+    "summary": "Fly Orange är ett påhittat nederländskt flygbolag som jag skapade under min Full Stack-utbildning. Den första uppgiften var ett gränssnitt för ett bokningssystem på en färdig backend. Den andra var en AI-chattbot, och jag valde att bygga in den i bokningssajten, så att man kan söka, boka och avboka flyg bara genom att chatta.",
+    "look": "Varm orange på en mjuk krämfärgad bakgrund, med ett klassiskt typsnitt med serifer för rubrikerna och ett monospace-typsnitt för flyguppgifterna. Flygkorten ser ut som boardingkort, och en väderkvarn och ett tulpanfält högst upp visar de nederländska rötterna.",
+    "did": [
+      "Byggde frontend i React med TypeScript och Vite: söka, filtrera och sortera flyg, boka, och slå upp och avboka bokningar",
+      "Byggde om större delen av den färdiga Spring Boot-backenden: flyg, rutter och bokningar i separata tabeller, så att ett flyg kan ha många passagerare, datum och en returresa",
+      "Flyttade databasen från MySQL till PostgreSQL",
+      "En AI-assistent (Spring AI med OpenAI) som med tool calling verkligen söker, bokar och avbokar flyg, och alltid ber om bekräftelse först",
+      "Egna tillägg: tur och retur, incheckat bagage, enkla konton med lösenord och 25 resmål",
+      "Publicerade den: frontend på GitHub Pages, backend på Render och databasen på Neon"
+    ],
+    "highlight": "Assistenten ger inte bara råd: den bokar verkligen ett flyg i databasen, men först när du har bekräftat vilket.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Spring Boot",
+      "PostgreSQL",
+      "OpenAI"
+    ],
+    "imageAlt": "Startsidan för Fly Orange med chattassistenten öppen, som visar flyg till Rom"
   }
 }

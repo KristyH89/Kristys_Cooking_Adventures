@@ -201,6 +201,41 @@
         }
       ],
       "public": true
+    },
+    {
+      "slug": "fly-orange",
+      "sector": "Course project",
+      "region": "Full Stack Java developer",
+      "title": "A flight booking site with an AI assistant that books for you",
+      "summary": "Fly Orange is a made-up Dutch airline I created during my Full Stack course. The first assignment was a frontend for a flight booking system on a provided backend. The second was an AI chatbot, and I chose to build it into the booking site, so you can search, book and cancel flights just by chatting.",
+      "look": "Warm orange on a soft cream background, with a classic serif for the headings and a monospace font for flight details. Flight cards look like boarding passes, and a windmill and tulip field at the top give it its Dutch roots.",
+      "did": [
+        "Built the frontend in React with TypeScript and Vite: searching, filtering and sorting flights, booking, and looking up and cancelling bookings",
+        "Rebuilt most of the provided Spring Boot backend: split flights, routes and bookings into separate tables, so one flight can have many passengers, dates and a return flight",
+        "Moved the database from MySQL to PostgreSQL",
+        "An AI assistant (Spring AI with OpenAI) that uses tool calling to really search, book and cancel flights, and always asks for confirmation first",
+        "Extras of my own: round trips, checked baggage, simple accounts with a password, and 25 destinations",
+        "Put it online: frontend on GitHub Pages, backend on Render and the database on Neon"
+      ],
+      "highlight": "The assistant does not just give advice: it books a real flight in the database, but only after you have confirmed which one.",
+      "palette": [
+        "#F97316",
+        "#FFEDD9",
+        "#C2410C",
+        "#1C2333"
+      ],
+      "fonts": "Fraunces · Manrope · IBM Plex Mono",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Spring Boot",
+        "PostgreSQL",
+        "OpenAI"
+      ],
+      "image": "fly-orange-chat.webp",
+      "imageAlt": "The Fly Orange home page with the chat assistant open, listing flights to Rome",
+      "link": "https://github.com/KristyH89/Project-test3-FlightReservationUI",
+      "public": true
     }
   ]
 }
