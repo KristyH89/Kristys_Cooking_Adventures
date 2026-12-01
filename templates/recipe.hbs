@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +15,7 @@
   <meta property="og:description" content="{{output}}" />
   {{/if}}
   <meta property="og:image" content="{{siteUrl}}/images/recipe-photos/{{image}}" />
-  <meta property="og:url" content="{{siteUrl}}/recipe/{{slug}}.html" />
+  {{> head-languages}}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{title}} – Kristy's Creative Adventures" />
@@ -42,7 +42,15 @@
 
   <main class="flex-grow max-w-4xl mx-auto px-6 py-16">
 
-    <h1 class="text-4xl font-bold text-green-700 text-center mb-6">
+    {{!-- No translation yet in locales/<language>/recipes.json: the recipe
+          is shown in English, with a short note. --}}
+    {{#unless translated}}
+    <p class="recipe-untranslated">
+      {{t en="" nl="Dit recept is nog niet vertaald, daarom staat het hier in het Engels." sv="Det här receptet är inte översatt än, så det visas på engelska."}}
+    </p>
+    {{/unless}}
+
+    <h1 class="text-4xl font-bold text-green-700 text-center mb-6" {{#unless translated}}lang="en"{{/unless}}>
       {{title}}
     </h1>
 
@@ -52,13 +60,19 @@
     </p>
     {{/if}}
 
-    <div class="bg-white shadow-lg rounded-xl p-8 border border-gray-200" data-recipe>
+    <div class="bg-white shadow-lg rounded-xl p-8 border border-gray-200" data-recipe {{#unless translated}}lang="en"{{/unless}}>
 
       {{!-- Portion buttons and cooking mode (src/recipe-tools.js).
             Hidden until the script runs, so nothing broken shows without it. --}}
-      <div class="recipe-tools" data-recipe-tools {{#if servings}}data-servings="{{servings}}"{{/if}} hidden>
-        <div class="recipe-tools__amount" role="group" aria-label="Amount">
-          <span class="pixel-label recipe-tools__label">Amount</span>
+      <div class="recipe-tools" data-recipe-tools {{#if servings}}data-servings="{{servings}}"{{/if}} hidden
+           data-text-servings="{{t en="{n} servings" nl="{n} porties" sv="{n} portioner"}}"
+           data-text-amount-note="{{t en="Baking times and pan sizes stay the same, so keep an eye on them." nl="Baktijden en de grootte van de vorm blijven hetzelfde, dus houd ze goed in de gaten." sv="Ugnstider och formstorlek ändras inte, så håll ett öga på dem."}}"
+           data-text-cook-start="{{t en="Cooking mode" nl="Kookmodus" sv="Matlagningsläge"}}"
+           data-text-cook-stop="{{t en="Stop cooking mode" nl="Stop kookmodus" sv="Avsluta matlagningsläge"}}"
+           data-text-cook-on="{{t en="Tap what you have done. Your screen stays on." nl="Tik aan wat je gedaan hebt. Je scherm blijft aan." sv="Tryck på det du har gjort. Skärmen håller sig tänd."}}"
+           data-text-cook-no-lock="{{t en="Tap what you have done. (This browser cannot keep the screen on.)" nl="Tik aan wat je gedaan hebt. (Deze browser kan het scherm niet aan houden.)" sv="Tryck på det du har gjort. (Den här webbläsaren kan inte hålla skärmen tänd.)"}}">
+        <div class="recipe-tools__amount" role="group" aria-label="{{t en="Amount" nl="Hoeveelheid" sv="Mängd"}}">
+          <span class="pixel-label recipe-tools__label">{{t en="Amount" nl="Hoeveelheid" sv="Mängd"}}</span>
           <button type="button" class="recipe-tools__chip" data-scale="0.5">½×</button>
           <button type="button" class="recipe-tools__chip" data-scale="1" aria-pressed="true">1×</button>
           <button type="button" class="recipe-tools__chip" data-scale="2">2×</button>
@@ -67,7 +81,7 @@
         </div>
         <button type="button" class="recipe-tools__cook" data-cook-toggle aria-pressed="false">
           <span class="recipe-tools__cook-icon" aria-hidden="true"></span>
-          <span data-cook-text>Cooking mode</span>
+          <span data-cook-text>{{t en="Cooking mode" nl="Kookmodus" sv="Matlagningsläge"}}</span>
         </button>
         <p class="recipe-tools__note" data-tools-note aria-live="polite" hidden></p>
       </div>
@@ -75,7 +89,7 @@
       {{!-- SIMPLE RECIPE: has top-level ingredients/steps --}}
       {{#if ingredients}}
 
-        <h2 class="text-lg font-bold text-green-700 mb-3">Ingredients</h2>
+        <h2 class="text-lg font-bold text-green-700 mb-3">{{t en="Ingredients" nl="Ingrediënten" sv="Ingredienser"}}</h2>
         <ul class="list-disc list-inside mb-6 space-y-1 text-gray-800">
           {{#each ingredients}}
           <li data-ingredient>{{this}}</li>
@@ -91,7 +105,7 @@
         </ul>
         {{/if}}
 
-        <h2 class="text-lg font-bold text-green-700 mb-3">Process</h2>
+        <h2 class="text-lg font-bold text-green-700 mb-3">{{t en="Process" nl="Bereiding" sv="Gör så här"}}</h2>
         <ol class="list-decimal list-inside mb-6 space-y-2 text-gray-800">
           {{#each steps}}
           <li data-step>{{this}}</li>
@@ -111,7 +125,7 @@
           </h2>
 
           {{#if ingredients}}
-          <h3 class="text-sm font-semibold text-gray-500 mb-2">Ingredients</h3>
+          <h3 class="text-sm font-semibold text-gray-500 mb-2">{{t en="Ingredients" nl="Ingrediënten" sv="Ingredienser"}}</h3>
           <ul class="list-disc list-inside mb-4 space-y-1 text-gray-800">
             {{#each ingredients}}
             <li data-ingredient>{{this}}</li>
@@ -120,7 +134,7 @@
           {{/if}}
 
           {{#if steps}}
-          <h3 class="text-sm font-semibold text-gray-500 mb-2">Process</h3>
+          <h3 class="text-sm font-semibold text-gray-500 mb-2">{{t en="Process" nl="Bereiding" sv="Gör så här"}}</h3>
           <ol class="list-decimal list-inside space-y-2 text-gray-800">
             {{#each steps}}
             <li data-step>{{this}}</li>
@@ -134,12 +148,12 @@
       {{/if}}
 
       {{#if output}}
-      <h3 class="text-md font-bold text-green-700 mb-2">Result</h3>
+      <h3 class="text-md font-bold text-green-700 mb-2">{{t en="Result" nl="Resultaat" sv="Resultat"}}</h3>
       <p class="text-gray-700 mb-4">{{output}}</p>
       {{/if}}
 
       {{#if storage}}
-      <h3 class="text-md font-bold text-green-700 mb-2">Storage</h3>
+      <h3 class="text-md font-bold text-green-700 mb-2">{{t en="Storage" nl="Bewaren" sv="Förvaring"}}</h3>
       <ul class="list-disc list-inside mb-4 space-y-1 text-gray-800">
         {{#each storage}}
         <li>{{this}}</li>
@@ -148,7 +162,7 @@
       {{/if}}
 
       {{#if tip}}
-      <h3 class="text-md font-bold text-green-700 mb-2">Tip</h3>
+      <h3 class="text-md font-bold text-green-700 mb-2">{{t en="Tip" nl="Tip" sv="Tips"}}</h3>
       <p class="text-gray-700 italic">{{tip}}</p>
       {{/if}}
 

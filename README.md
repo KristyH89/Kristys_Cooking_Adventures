@@ -61,7 +61,8 @@ This document contains the different steps, improvements, and lessons learned wh
 ```bash
 npm install
 npm run dev       # generates the recipe pages and starts a local server
-npm run build     # generates the recipe pages and builds the site into dist/
+npm run check     # checks that every language is complete (also part of build)
+npm run build     # checks translations, generates the pages and builds the site into dist/
 npm run preview   # serves the built site from dist/
 ```
 
@@ -78,12 +79,49 @@ npm run preview   # serves the built site from dist/
 | `digital/` | Digital Adventures sub-pages (Examples, What I do) |
 | `categories.json` | All recipe categories |
 | `templates/` | Templates for a recipe page and a category page |
-| `scripts/generate-recipes.js` | Builds `recipe/*.html`, `categories/*.html`, `public/sitemap.xml` and `public/robots.txt` from the JSON files |
-| `site.config.js` | The site address (sitemap, link previews) and the menu items |
+| `scripts/generate-recipes.js` | Builds `recipe/*.html`, `categories/*.html` (in every language), `public/sitemap.xml` and `public/robots.txt` from the JSON files |
+| `scripts/generate-pages.js` | Copies the pages into `nl/` and `sv/` for the Dutch and Swedish site |
+| `scripts/i18n.js` | Languages: loads the translations and the `{{t}}`, `{{#en}}`, `{{route}}` helpers |
+| `scripts/check-translations.js` | Checks that every language is complete (`npm run check`) |
+| `locales/nl/`, `locales/sv/` | Dutch and Swedish translations of the JSON files (recipes, categories, projects, timeline, place names) |
+| `site.config.js` | The site address (sitemap, link previews), the languages, the pages and the menu items |
 | `public/images/` | Photos and site images, copied as-is |
 | `src/` | JavaScript and CSS |
 
-`recipe/`, `categories/`, `public/sitemap.xml` and `public/robots.txt` are generated on every build and are not stored in Git. Don't edit them by hand.
+`recipe/`, `categories/`, `nl/`, `sv/`, `public/sitemap.xml` and `public/robots.txt` are generated on every build and are not stored in Git. Don't edit them by hand.
+
+---
+
+## 🌍 Languages
+
+The site is in English, Dutch and Swedish. English is at the root (`/food.html`), Dutch in `/nl/` (`/nl/food.html`) and Swedish in `/sv/` (`/sv/food.html`). Every page has a language switcher (EN · NL · SV) in the top right corner, which goes to the same page in the other language.
+
+**Text on the pages** (`index.html`, `about.html`, `templates/`, `partials/` …) sits right next to the English, so all three are changed together:
+
+```hbs
+<h2>{{t en="Latest recipes" nl="Nieuwste recepten" sv="Senaste recepten"}}</h2>
+
+{{#en}}<p>A longer text, <a href="…">with a link</a>.</p>{{/en}}
+{{#nl}}<p>Een langere tekst, <a href="…">met een link</a>.</p>{{/nl}}
+{{#sv}}<p>En längre text, <a href="…">med en länk</a>.</p>{{/sv}}
+```
+
+- `{{t …}}` is for short text, also inside attributes (`alt="{{t en=… nl=… sv=…}}"`). A number can go in with `{n}`: `{{t en="{n} recipes" nl="{n} recepten" sv="{n} recept" n=recipeCount}}`.
+- If a language is missing in `{{t …}}`, the build stops with a message, so a half translated page never goes online.
+- Use `{{route 'food.html'}}` for links between pages: it adds `/nl/` or `/sv/` automatically.
+- Only edit the pages in the root. `nl/` and `sv/` are copies made on every build.
+
+**Recipes, categories, projects and the timeline** stay in English in their JSON file. The translations are in `locales/nl/` and `locales/sv/`, in a file with the same name, per `slug` (timeline: per `id`). Only the text fields are in there; a field in the translation replaces the English one. For example `locales/sv/categories.json`:
+
+```json
+{ "easy": { "title": "Enkla recept", "description": "…" } }
+```
+
+- A recipe without a translation is still shown on the Dutch and Swedish site, in English, with a short note. `npm run check` (and the build) list what still needs translating.
+- The lists in a translated recipe (ingredients, steps, sections) must have as many lines as in English, otherwise the check stops the build.
+- Place and country names on the travel map are in `locales/<language>/places.json`, only where the name is different (Köln, Göteborg).
+
+**For Google**: every page has `<link rel="alternate" hreflang>` tags to its other languages, and `sitemap.xml` lists every page in all three languages, so Google can show Swedish visitors the Swedish page.
 
 ---
 
@@ -106,7 +144,7 @@ Plus a cream base (`#FFFBF5`) and ink for text (`#2B2A28`).
 
 ## 🧭 Navigation
 
-- Menu items are listed in `NAV_ITEMS` in `site.config.js`; the navbar and footer both use that list.
+- Menu items are listed in `NAV_ITEMS` in `site.config.js`, with a label per language; the navbar and footer both use that list.
 - A page marks its own menu item with `{{> navbar active="food"}}` (the `key` from `NAV_ITEMS`).
 - On small screens the menu collapses behind a Menu button (`src/navigation.js`).
 
@@ -160,7 +198,8 @@ The coastlines come from [Natural Earth](https://www.naturalearthdata.com/) (pub
 
 1. Put the photo in `public/images/recipe-photos/`.
 2. Add an entry to `recipes.json`. The `slug` becomes the address: `"slug": "pancakes"` gives `/recipe/pancakes.html`. Use one or more category slugs from `categories.json` in `"category"`.
-3. Run `npm run dev` to check it, then commit and push. Vercel builds and publishes it automatically.
+3. Add the Dutch and Swedish text under the same slug in `locales/nl/recipes.json` and `locales/sv/recipes.json` (see "Languages"). Write the quantity first in every language (`"250 g bloem"`, `"1 tsk salt"`), so the amount buttons still work.
+4. Run `npm run dev` to check it, then commit and push. Vercel builds and publishes it automatically.
 
 A recipe can either have `ingredients` + `steps`, or a `sections` list (for example dough, filling, topping), each with its own `ingredients` and `steps`. Optional fields: `optional`, `storage`, `tip`, `output`. Look at an existing recipe in `recipes.json` for an example of each.
 
@@ -187,7 +226,7 @@ The website was tested on different screen sizes and includes responsive CSS usi
 
 ## Editing the timeline ("My path")
 
-The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item has `when`, `title`, `text` and `kind` (`digital` puts it on the pink track, `life` on the orange track). Items are shown in the order of the file, oldest first; the last item is where the two tracks join. Run `npm run dev` and the page updates.
+The timeline on `digital/what-i-do.html` comes from `timeline.json`. Each item has an `id` (a short unique name, used for the translations in `locales/<language>/timeline.json`), `when`, `title`, `text` and `kind` (`digital` puts it on the pink track, `life` on the orange track). Items are shown in the order of the file, oldest first; the last item is where the two tracks join. Run `npm run dev` and the page updates.
 
 ## Adding a website project
 
@@ -195,3 +234,4 @@ Website projects on `digital/examples.html` come from `projects.json`. Add an
 object to `projects` with `sector`, `region`, `title`, `summary`, `look`,
 `did` (list), `highlight`, `palette` (hex colours), `fonts` and `tags`.
 Never put client names or links in it. Set `"public": true` to show it.
+Add the Dutch and Swedish text under the same `slug` in `locales/nl/projects.json` and `locales/sv/projects.json`.

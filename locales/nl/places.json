@@ -1,0 +1,30 @@
+{
+  "_comment": "Dutch names for places.json. Only names that are spelled differently in Dutch are listed; the rest stay as in places.json.",
+  "roadTripTitle": "Een maand onderweg door het westen van Amerika",
+  "countries": {
+    "Austria": "Oostenrijk",
+    "Belgium": "België",
+    "Cape Verde": "Kaapverdië",
+    "Denmark": "Denemarken",
+    "Germany": "Duitsland",
+    "Greece": "Griekenland",
+    "Hungary": "Hongarije",
+    "Italy": "Italië",
+    "North Macedonia": "Noord-Macedonië",
+    "Slovenia": "Slovenië",
+    "Spain": "Spanje",
+    "Sweden": "Zweden",
+    "Switzerland": "Zwitserland",
+    "Turkey": "Turkije",
+    "United States": "Verenigde Staten"
+  },
+  "names": {
+    "Zurich": "Zürich",
+    "Vienna": "Wenen",
+    "Cologne": "Keulen",
+    "Copenhagen": "Kopenhagen",
+    "Gothenburg": "Göteborg",
+    "Antwerp": "Antwerpen",
+    "Izmir": "İzmir"
+  }
+}

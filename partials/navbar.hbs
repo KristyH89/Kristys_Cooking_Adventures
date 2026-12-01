@@ -1,15 +1,33 @@
 {{!--
-  Site header: logo + main navigation.
+  Site header: logo, language switcher and main navigation.
   Usage: {{> navbar active="food"}}  (key from NAV_ITEMS in site.config.js)
+  The language switcher links to this same page in the other languages
+  ("alternates", made in scripts/i18n.js).
   Colours come from the page theme (data-theme on <body>), see src/style.css.
   On small screens the menu collapses behind a toggle button (src/navigation.js).
 --}}
 <header>
-  <div class="w-full bg-white py-6 px-4 flex justify-center">
+  <div class="site-brand">
+    <nav class="lang-switch" aria-label="{{t en="Language" nl="Taal" sv="Språk"}}">
+      <ul class="lang-switch__list">
+        {{#each @root.alternates}}
+        <li>
+          <a
+            href="{{path}}"
+            class="lang-switch__link"
+            hreflang="{{code}}"
+            lang="{{code}}"
+            title="{{name}}"
+            {{#if current}}aria-current="true"{{/if}}
+          ><span aria-hidden="true">{{label}}</span><span class="sr-only">{{name}}</span></a>
+        </li>
+        {{/each}}
+      </ul>
+    </nav>
     <a href="{{route 'index.html'}}" class="block max-w-3xl w-full">
       <img
         src="/images/site/logo-creative-adventures.png"
-        alt="Kristy's Creative Adventures – home"
+        alt="{{t en="Kristy's Creative Adventures – home" nl="Kristy's Creative Adventures – home" sv="Kristy's Creative Adventures – startsida"}}"
         width="1027"
         height="136"
         class="w-full h-auto"
@@ -17,7 +35,7 @@
     </a>
   </div>
 
-  <nav class="site-nav" aria-label="Main">
+  <nav class="site-nav" aria-label="{{t en="Main" nl="Hoofdmenu" sv="Huvudmeny"}}">
     <button
       type="button"
       class="site-nav__toggle"
@@ -25,7 +43,7 @@
       aria-controls="site-nav-menu"
     >
       <span class="site-nav__icon" aria-hidden="true"><span></span></span>
-      Menu
+      {{t en="Menu" nl="Menu" sv="Meny"}}
     </button>
 
     <ul id="site-nav-menu" class="site-nav__menu">
@@ -45,7 +63,7 @@
           class="site-nav__sub-toggle"
           aria-expanded="false"
           aria-controls="site-nav-sub-{{key}}"
-          aria-label="Show {{label}} categories"
+          aria-label="{{t en="Show {label} categories" nl="Toon categorieën van {label}" sv="Visa kategorier under {label}" label=label}}"
         >
           <svg class="site-nav__arrow" viewBox="0 0 5 3" width="15" height="9" aria-hidden="true" shape-rendering="crispEdges">
             <path d="M0 0h1v1H0zM4 0h1v1H4zM1 1h1v1H1zM3 1h1v1H3zM2 2h1v1H2z" fill="currentColor"/>

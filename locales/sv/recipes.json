@@ -1,0 +1,961 @@
+{
+  "_comment": "Swedish translations of recipes.json, per recipe slug. Only text fields; a field here replaces the English one. Lists must have the same number of items as in recipes.json (checked by scripts/check-translations.js).",
+  "rhubarb-cake": {
+    "title": "Kaka med grekisk yoghurt och rabarber (eller äppelvariant)",
+    "imageAlt": "Rabarberkaka",
+    "ingredients": [
+      "250 g grekisk yoghurt",
+      "75 g olivolja",
+      "2 ägg",
+      "Rivet skal av 1 citron",
+      "1 tsk vaniljextrakt",
+      "250 g strösocker",
+      "225 g vetemjöl",
+      "2 tsk bakpulver",
+      "En nypa salt",
+      "300 g rabarber (eller äpplen)",
+      "1 msk rörsocker"
+    ],
+    "optional": {
+      "label": "VALFRITT: ÄPPELVARIANT",
+      "items": [
+        "1–2 äpplen, skalade och skivade"
+      ]
+    },
+    "steps": [
+      "Sätt ugnen på 175°C.",
+      "Klä eller smörj en avlång form.",
+      "Blanda yoghurt + olivolja + ägg + citronskal + vanilj + socker TILLS smeten är slät.",
+      "Blanda i en separat skål: mjöl + bakpulver + salt.",
+      "Tillsätt de torra ingredienserna i den blöta smeten. Rör TILLS allt är väl blandat.",
+      "Förbered rabarbern/äpplena.",
+      "Varva smet och frukt i 3 lager och avsluta med frukt överst.",
+      "Strö rörsocker över.",
+      "Grädda 55–60 minuter TILLS en provsticka kommer ut torr.",
+      "Låt svalna en stund i formen. Flytta sedan till ett galler och låt svalna helt.",
+      "Pudra över florsocker innan servering."
+    ],
+    "output": "En saftig kaka med grekisk yoghurt och syrlig rabarber eller söt äppel, lätt karamelliserad på ytan och perfekt till kaffe eller te.",
+    "tip": "Byt frukt efter säsong: rabarber på våren, bär på sommaren, äpple/päron med kanel på hösten."
+  },
+  "noodles": {
+    "title": "Enkla & snabba nudlar",
+    "imageAlt": "Enkla snabba nudlar",
+    "ingredients": [
+      "Frysta köttbullar (eller annat protein du gillar: äggröra, stekt ägg, kokt ägg)",
+      "500 g fryst grönsaksblandning (för 2 personer)",
+      "Kryddor efter smak: paprikapulver, vitlökspulver, lökpulver, ingefärspulver, curry",
+      "Sweet chilisås",
+      "Ketjap manis (eller andra flytande kryddor/såser du gillar)",
+      "Nudlar (mängd efter hunger)",
+      "Matolja"
+    ],
+    "optional": {
+      "label": "VALFRITT",
+      "items": [
+        "Toppa med sesamfrön för extra smak och krispighet."
+      ]
+    },
+    "steps": [
+      "Hetta upp lite olja i en stekpanna.",
+      "Lägg i de frysta köttbullarna och grönsaksblandningen.",
+      "Stek tills allt är genomvarmt och lätt brynt.",
+      "Krydda med det du gillar: paprika, vitlök, lök, ingefära, curry och så vidare.",
+      "Lägg önskad mängd nudlar i en stor skål.",
+      "Koka upp vatten och häll det över nudlarna. Låt stå några minuter (beroende på sort). Låt rinna av ordentligt.",
+      "Tillsätt sweet chilisås och ketjap manis till grönsakerna och köttbullarna. Blanda väl.",
+      "Blanda nudlarna med grönsaksblandningen. Rör om ordentligt tills allt är täckt."
+    ],
+    "output": "En snabb och flexibel nudelrätt full av grönsaker och smak, perfekt en stressig dag och lätt att anpassa efter det du har hemma."
+  },
+  "Gevulde-speculaas": {
+    "title": "Gevulde speculaas (holländsk kryddkaka med mandelfyllning)",
+    "imageAlt": "Gevulde speculaas",
+    "ingredients": [
+      "250 g vetemjöl",
+      "150 g ljust farinsocker",
+      "125 g osaltat smör",
+      "10 g speculaaskrydda",
+      "1 tsk bakpulver",
+      "En nypa salt",
+      "25 ml mjölk",
+      "125 g mandlar",
+      "125 g strösocker",
+      "Rivet skal av ½ ekologisk citron",
+      "1 äggvita",
+      "20–25 hela mandlar",
+      "1 äggula",
+      "1 msk mjölk eller vispgrädde"
+    ],
+    "optional": {
+      "label": "VALFRITT: hemgjord speculaaskrydda",
+      "items": [
+        "8 msk kanel",
+        "2 msk muskot",
+        "2 msk malen kryddnejlika",
+        "1 msk ingefära",
+        "2 tsk muskotblomma",
+        "2 tsk kardemumma"
+      ]
+    },
+    "steps": [
+      "Blanda mjöl + socker + smör + kryddor + bakpulver + salt + mjölk. Arbeta ihop TILLS degen håller ihop. Låt vila i kylen ≥ 30 minuter.",
+      "Mixa mandlarna fint. Tillsätt socker + citronskal + äggvita. Mixa TILLS det blir en mandelmassa.",
+      "Sätt ugnen på 180°C. Smörj en form.",
+      "Dela degen i 2 lika stora delar. Kavla ut den första och lägg den som botten.",
+      "Bred ut mandelmassan jämnt.",
+      "Kavla ut den andra delen. Lägg den över fyllningen. Tryck ihop kanterna.",
+      "Vispa ihop äggula + mjölk. Pensla ytan. Lägg på de hela mandlarna. Pensla igen.",
+      "Grädda 40 minuter i 180°C. Låt svalna helt innan du skär upp den."
+    ],
+    "output": "En gyllenbrun kryddkaka med mjuk mandelfyllning. Godast när den har svalnat helt innan den skärs."
+  },
+  "healthier-mac-and-cheese": {
+    "title": "Nyttigare mac and cheese",
+    "imageAlt": "Nyttigare mac and cheese",
+    "ingredients": [
+      "250 g fullkornspasta (eller vanlig pasta)",
+      "30 g osaltat smör",
+      "30 g vetemjöl",
+      "500 ml mjölk",
+      "150 g riven cheddar",
+      "100 g färskost med örter",
+      "Salt och svartpeppar efter smak",
+      "1 röd paprika, tärnad",
+      "2 morötter, rivna eller finhackade",
+      "150 g champinjoner, skivade",
+      "100 g spenat, hackad, eller fryst spenat",
+      "1 zucchini, tärnad"
+    ],
+    "optional": {
+      "label": "VALFRITT",
+      "items": [
+        "Extra riven ost att strö över",
+        "Färsk persilja till garnering"
+      ]
+    },
+    "steps": [
+      "Koka upp en stor kastrull saltat vatten. Koka pastan enligt förpackningen. Häll av och ställ åt sidan.",
+      "Hetta upp en stor stekpanna på medelvärme. Lägg i paprika + morötter + champinjoner + zucchini. Stek TILLS grönsakerna är mjuka och lätt brynta.",
+      "Tillsätt spenaten. Låt den sjunka ihop. Ställ grönsakerna åt sidan.",
+      "Smält smöret i en kastrull. Tillsätt mjölet. Vispa hela tiden i 1–2 minuter.",
+      "Tillsätt mjölken lite i taget under vispning. Låt koka TILLS såsen tjocknar.",
+      "Tillsätt cheddar + örtfärskost. Rör TILLS såsen är slät och krämig.",
+      "Smaka av med salt och svartpeppar.",
+      "Blanda pasta + grönsaker + ostsås. Rör TILLS allt är jämnt täckt.",
+      "VALFRITT: Häll blandningen i en ugnsform. Strö över extra riven ost. Gratinera 15–20 minuter i 200°C TILLS ytan är gyllene.",
+      "Garnera med färsk persilja innan servering."
+    ],
+    "output": "Krämig mac and cheese full av grönsaker. En nyttigare variant av husmanskost med extra smak, fibrer och näring."
+  },
+  "homemade-kebab-and-pita": {
+    "title": "Hemgjord älgkebab (krispiga kebabstrimlor i ugn)",
+    "imageAlt": "Hemgjord älgkebab",
+    "ingredients": [
+      "500 g älgfärs (eller nötfärs som alternativ)",
+      "1 msk paprikapulver",
+      "1 msk lökpulver",
+      "1 msk vitlökspulver",
+      "1 tsk svartpeppar",
+      "1 tsk salt",
+      "1 tsk spiskummin",
+      "1 tsk oregano",
+      "1/2 tsk chilipulver (valfritt)"
+    ],
+    "optional": {
+      "label": "VALFRIA TILLÄGG",
+      "items": [
+        "Tillsätt 1 msk yoghurt för mjukare konsistens.",
+        "Tillsätt 1 msk olja för fylligare smak.",
+        "Använd lammfärs för kebab i dönerstil."
+      ]
+    },
+    "steps": [
+      "Sätt ugnen på 175°C.",
+      "Lägg älgfärsen (eller nötfärsen) i en skål. Tillsätt alla kryddor. Blanda TILLS allt är jämnt och slätt.",
+      "Forma smeten TILL en fast, kompakt limpa. Lägg limpan på en plåt.",
+      "Grädda 25 minuter i 175°C. Ta ut ur ugnen. Låt vila 10 minuter.",
+      "Skär limpan i mycket tunna strimlor. Höj ugnen till 225°C.",
+      "Bred ut strimlorna på en plåt. Grädda 5–10 minuter TILLS de är krispiga och brynta."
+    ],
+    "output": "Krispiga, smakrika hemgjorda kebabstrimlor, perfekta till wraps, pitabröd, bowls eller pizza.",
+    "tip": "Servera i pitabröd eller tunnbröd med sallad, tomat, gurka, lök, vitlökssås, kebabsås eller chilisås."
+  },
+  "homemade-quarkpizza": {
+    "title": "Pizzadeg med kvarg (proteinrik deg med 2 huvudingredienser)",
+    "imageAlt": "Pizzadeg med kvarg",
+    "ingredients": [
+      "250 g kvarg",
+      "250 g vetemjöl",
+      "1 tsk bakpulver",
+      "1/2 tsk salt"
+    ],
+    "optional": {
+      "label": "VALFRIA TILLÄGG",
+      "items": [
+        "Tillsätt vitlökspulver eller italienska örter i degen.",
+        "Använd fullkornsmjöl för mer fibrer.",
+        "Gör minipizzor eller calzone."
+      ]
+    },
+    "steps": [
+      "Blanda kvarg + mjöl + bakpulver + salt. Arbeta ihop TILLS det blir en deg. Knåda kort TILLS den är slät.",
+      "Kavla ut degen till en pizzabotten. Lägg på sås + valfri topping.",
+      "Grädda i 200°C i 15–20 minuter TILLS kanten är gyllene och toppingen är klar."
+    ],
+    "output": "En mjuk, proteinrik pizzadeg som görs på några minuter: ingen jäst, ingen jästid, perfekt till en snabb middag."
+  },
+  "kanelbullar": {
+    "title": "Kanelbullar",
+    "imageAlt": "Kanelbullar",
+    "sections": [
+      {
+        "title": "Deg",
+        "ingredients": [
+          "500 g vetemjöl",
+          "75 g socker",
+          "1/2 tsk salt",
+          "1 tsk kardemumma",
+          "25 g färsk jäst (eller 7 g torrjäst)",
+          "250 ml mjölk",
+          "75 g smör, rumsvarmt"
+        ],
+        "steps": [
+          "Värm mjölken försiktigt (inte för varm). Lös upp jästen i den ljumma mjölken.",
+          "Tillsätt mjöl + socker + salt + kardemumma. Arbeta ihop TILLS det blir en deg.",
+          "Tillsätt det mjuka smöret. Knåda 8–10 minuter TILLS degen är slät och elastisk.",
+          "Täck över skålen. Låt jäsa 45–60 minuter TILLS degen har dubblats."
+        ]
+      },
+      {
+        "title": "Fyllning",
+        "ingredients": [
+          "75 g smör, rumsvarmt",
+          "50 g socker",
+          "2 msk kanel"
+        ],
+        "steps": [
+          "Rör ihop smör + socker + kanel TILL en slät smet."
+        ]
+      },
+      {
+        "title": "Forma",
+        "steps": [
+          "Kavla ut degen TILL en rektangel. Bred ut kanelfyllningen jämnt.",
+          "Vik degen i tre delar (som ett brev). Kavla lätt.",
+          "Skär den i remsor. Vrid varje remsa TILL en knut.",
+          "Lägg dem på en plåt. Täck över och låt jäsa 30 minuter."
+        ]
+      },
+      {
+        "title": "Grädda",
+        "ingredients": [
+          "1 ägg (till pensling)",
+          "Pärlsocker (valfritt)"
+        ],
+        "steps": [
+          "Sätt ugnen på 225°C.",
+          "Pensla bullarna med uppvispat ägg. Strö över pärlsocker.",
+          "Grädda 8–10 minuter TILLS de är gyllenbruna."
+        ]
+      }
+    ],
+    "output": "Mjuka, fluffiga kanelbullar med smörig kanelfyllning och en gyllene, blank yta. Perfekta till kaffet."
+  },
+  "mediterranean-sweet-potato-salad": {
+    "title": "Sallad med rostad sötpotatis och kikärtor",
+    "imageAlt": "Sallad med rostad sötpotatis och kikärtor",
+    "sections": [
+      {
+        "title": "Rostade grönsaker",
+        "ingredients": [
+          "2 sötpotatisar, tärnade",
+          "1 burk kikärtor, avrunna och sköljda",
+          "1 lök, skivad",
+          "2 msk olivolja",
+          "1 tsk paprikapulver",
+          "1 tsk malen spiskummin",
+          "Salt",
+          "Svartpeppar"
+        ],
+        "steps": [
+          "Sätt ugnen på 200°C.",
+          "Lägg sötpotatis, kikärtor och lök på en plåt. Ringla över olivolja. Krydda med paprika, spiskummin, salt och svartpeppar.",
+          "Blanda väl så att allt blir täckt. Rosta 30–40 minuter och rör om halvvägs, TILLS sötpotatisen är mjuk och lätt karamelliserad."
+        ]
+      },
+      {
+        "title": "Sallad",
+        "ingredients": [
+          "Isbergssallad",
+          "1 paprika, tärnad",
+          "2 tomater, tärnade",
+          "150 g fetaost, smulad"
+        ],
+        "steps": [
+          "Skölj och hacka salladen. Tärna paprika och tomater.",
+          "Lägg allt i en stor serveringsskål."
+        ]
+      },
+      {
+        "title": "Yoghurtdressing",
+        "ingredients": [
+          "200 g naturell yoghurt",
+          "1 vitlöksklyfta, finhackad, eller vitlökspulver",
+          "1 msk citronsaft",
+          "1 tsk honung (valfritt)",
+          "Salt",
+          "Svartpeppar"
+        ],
+        "steps": [
+          "Blanda alla ingredienser TILLS dressingen är slät och krämig."
+        ]
+      },
+      {
+        "title": "Servering",
+        "steps": [
+          "Lägg de varma rostade grönsakerna på salladen.",
+          "Strö över den smulade fetaosten.",
+          "Ringla över yoghurtdressingen eller servera den vid sidan av."
+        ]
+      }
+    ],
+    "output": "En färgglad och nyttig sallad med rostad sötpotatis, krispiga kikärtor, färska grönsaker, krämig fetaost och en fräsch yoghurtdressing. Perfekt som en lätt middag eller lunch."
+  },
+  "nobake-midsommar-tarta": {
+    "title": "Midsommartårta utan bakning",
+    "imageAlt": "Midsommartårta",
+    "ingredients": [
+      "300 g färskost (Philadelphia)",
+      "300 g kall vispgrädde",
+      "100 g florsocker",
+      "1½ tsk vaniljextrakt",
+      "±300 g kex",
+      "Standardmjölk (att doppa i)",
+      "Strössel (till dekoration)"
+    ],
+    "optional": {
+      "label": "VALFRITT TILLÄGG",
+      "items": [
+        "Bred ett tunt lager (jordgubbs)sylt mellan kexlagren.",
+        "Ändra storleken på tårtan genom att ändra antalet kex per lager."
+      ]
+    },
+    "steps": [
+      "Blanda i en stor skål: färskost + florsocker + vaniljextrakt + vispgrädde. Vispa TILLS det blir fast. Sluta vispa när krämen håller formen.",
+      "Ta fram ett serveringsfat eller en tårtbricka.",
+      "För varje kexlager (4 lager totalt): doppa varje kex i mjölk (≈5 sekunder), lägg kexen som ett bottenlager och bred ut ett jämnt lager cheesecakekräm.",
+      "Täck tårtan: bred den resterande krämen över hela ovansidan och sidorna.",
+      "Ställ i kylen: minst ≥ 4 timmar (helst över natten). Strö INTE på strösslet än.",
+      "Innan servering: ta ut tårtan ur kylen 30 minuter innan, dekorera med strössel, skär upp och servera."
+    ],
+    "output": "En mjuk kextårta i lager utan bakning, med krämig konsistens och kexlager som mjukats upp av mjölken.",
+    "storage": [
+      "Förvara täckt i kylskåp.",
+      "Håller: 5–7 dagar."
+    ]
+  },
+  "pasta-carbonara": {
+    "title": "Spaghetti carbonara",
+    "imageAlt": "Spaghetti carbonara",
+    "ingredients": [
+      "350 g spaghetti",
+      "150 g pancetta eller guanciale, tärnad",
+      "3 stora ägg",
+      "80 g pecorino romano, riven",
+      "80 g parmesan, riven",
+      "Salt och svartpeppar"
+    ],
+    "steps": [
+      "Koka upp en stor kastrull saltat vatten. Koka spaghettin TILLS den är al dente.",
+      "Stek under tiden pancettan/guancialen i en panna TILLS den är krispig. Häll INTE av fettet, det är där smaken sitter.",
+      "Vispa ihop i en skål: ägg + pecorino + parmesan. Peppra generöst med svartpeppar.",
+      "Häll av pastan och spara lite av kokvattnet. Lägg pastan i pannan med pancettan. Ta pannan från värmen.",
+      "Rör snabbt ner ägg- och ostblandningen. Tillsätt en skvätt pastavatten TILLS det blir krämigt. Låt INTE äggen stelna.",
+      "Smaka av med extra peppar. Servera direkt med extra ost."
+    ],
+    "output": "En fyllig, krämig carbonara utan grädde: bara ägg, ost, pastavatten och krispig pancetta."
+  },
+  "patrch": {
+    "title": "Patrch (arabisk rätt med grillad aubergine och kryddig färs)",
+    "imageAlt": "Patrch (arabisk rätt med grillad aubergine och kryddig färs)",
+    "sections": [
+      {
+        "title": "Auberginebas",
+        "ingredients": [
+          "2 stora auberginer",
+          "1–2 msk citronsaft",
+          "2 vitlöksklyftor, finhackade",
+          "2–3 msk tjock grekisk yoghurt",
+          "1–2 msk tahini",
+          "Salt efter smak"
+        ]
+      },
+      {
+        "title": "Köttlager",
+        "ingredients": [
+          "400–500 g lamm- eller nötfärs",
+          "1–2 msk smör eller ghee",
+          "2–3 msk tomatpuré",
+          "Salt och svartpeppar efter smak",
+          "Kryddor (spiskummin, paprika, kanel eller arabisk kryddblandning)"
+        ]
+      },
+      {
+        "title": "Topping",
+        "ingredients": [
+          "En näve mandlar, rostade eller stekta",
+          "Färsk persilja, hackad"
+        ]
+      },
+      {
+        "title": "Till servering",
+        "ingredients": [
+          "Tunnbröd (eller arabiskt bröd)",
+          "Färska grönsaker (tomat, paprika, gurka)"
+        ]
+      },
+      {
+        "title": "Gör så här",
+        "steps": [
+          "Grilla auberginerna tills skalet är svart och fruktköttet mjukt. Ta bort skalet och låt svalna helt.",
+          "Stek färsen i smör eller ghee. Tillsätt tomatpuré, salt, peppar och kryddor. Låt puttra tills det är tjockt och smakrikt.",
+          "Mosa eller hacka auberginen. Blanda med citronsaft, vitlök, tahini, yoghurt och salt.",
+          "Bred ut auberginemoset på ett serveringsfat. Lägg den varma kryddiga färsen ovanpå. Toppa med mandlar och persilja.",
+          "Servera med tunnbröd och färska grönsaker."
+        ]
+      }
+    ],
+    "output": "En rökig, krämig rätt i arabisk stil med grillad aubergine, kryddig färs, tahini- och yoghurtkräm och krispiga mandlar."
+  },
+  "potatogratin": {
+    "title": "Enkel potatisgratäng i ugn",
+    "imageAlt": "Potatisgratäng i ugn",
+    "ingredients": [
+      "~800 g färdig potatisgratäng (2 portioner)",
+      "150 g baconbitar (eller något annat du föredrar)",
+      "Fryst grönsaksblandning (eller färska grönsaker du gillar; frysta behöver inte skäras)",
+      "Riven ost",
+      "Ugnsfast form"
+    ],
+    "steps": [
+      "Sätt ugnen på 220°C.",
+      "Lägg den frysta grönsaksblandningen i formen.",
+      "Fördela baconbitarna jämnt ovanpå.",
+      "Lägg potatisgratängen över baconet och grönsakerna.",
+      "Avsluta med ett generöst lager riven ost.",
+      "Grädda i ungefär 40 minuter, eller tills ytan är gyllene och gratängen bubblar."
+    ],
+    "output": "En enkel och tröstande ugnsrätt som nästan inte kräver någon insats: lägg allt i en form och låt ugnen göra jobbet."
+  },
+  "pulled-vildsvin": {
+    "title": "Pulled vildsvin (eller pulled pork)",
+    "imageAlt": "Pulled vildsvin",
+    "sections": [
+      {
+        "title": "Kött",
+        "ingredients": [
+          "1,5 kg bog eller karré av vildsvin (eller fläskbog)"
+        ]
+      },
+      {
+        "title": "Torr kryddning (rub)",
+        "ingredients": [
+          "1 msk farinsocker",
+          "1 msk rökt paprikapulver",
+          "1 msk lökpulver",
+          "1 tsk vitlökspulver",
+          "1 tsk salt",
+          "1/2 tsk svartpeppar"
+        ]
+      },
+      {
+        "title": "Vätska",
+        "ingredients": [
+          "150 ml köttbuljong",
+          "50 ml ättika (ljus)",
+          "1/2 msk soja",
+          "1/2 msk ketjap manis"
+        ]
+      },
+      {
+        "title": "Gör så här",
+        "steps": [
+          "Sätt ugnen på 150°C.",
+          "Skär köttet i 3–4 stora bitar. Blanda kryddorna och gnid in köttet ordentligt.",
+          "Hetta upp olja eller smör i en gjutjärnsgryta. Bryn köttet runt om.",
+          "Blanda buljong + ättika + soja + ketjap. Häll det i grytan med köttet.",
+          "Täck väl med lock eller folie. Låt tillagas 3,5–4 timmar.",
+          "Känn efter om köttet är mört efter 3,5 timmar. Faller det lätt isär, ta ut det. Om inte, låt det stå 30 minuter till.",
+          "Dra isär köttet med två gafflar. Blanda det strimlade köttet med lite av skyn."
+        ]
+      }
+    ],
+    "output": "Mört, långkokt pulled vildsvin med rökig sötma och fyllig umami från soja och ketjap manis.",
+    "tip": "Servera i hembakat pitabröd med färska grönsaker."
+  },
+  "quark-pancakes": {
+    "title": "Vaniljkvargpannkakor",
+    "imageAlt": "Vaniljkvargpannkakor",
+    "ingredients": [
+      "200 g (vanilj)kvarg",
+      "50 g vetemjöl",
+      "4 ägg",
+      "Smör eller olja till stekning"
+    ],
+    "optional": {
+      "label": "VALFRI TOPPING",
+      "items": [
+        "1–2 äpplen, skivade",
+        "1 tsk kanel",
+        "Smör till stekning"
+      ]
+    },
+    "steps": [
+      "Lägg kvarg, mjöl och ägg i en skål. Vispa TILLS smeten är slät och utan klumpar.",
+      "Hetta upp smör eller olja i en panna. Klicka ut små portioner smet till minipannkakor. Stek 2–3 minuter per sida TILLS de är gyllene.",
+      "Till toppingen: smält smör i en panna. Lägg i äpplen + kanel. Stek TILLS de är mjuka och lätt karamelliserade.",
+      "Servera pannkakorna varma med kanelstekta äpplen."
+    ],
+    "output": "Lätta, fluffiga vaniljkvargpannkakor med varma kaneläpplen."
+  },
+  "tiramisu": {
+    "title": "Tiramisu",
+    "imageAlt": "Tiramisu",
+    "ingredients": [
+      "1 förpackning mascarpone",
+      "1 förpackning vispgrädde",
+      "±120 g socker",
+      "1–2 tsk mandelextrakt",
+      "1 förpackning savoiardikex",
+      "1–2 koppar bryggt kaffe",
+      "Kakao (att pudra över)"
+    ],
+    "optional": {
+      "label": "VALFRIA TILLÄGG",
+      "items": [
+        "Byt ut mandelextraktet MOT amaretto.",
+        "Minska sockret efter smak.",
+        "Lägg till ett lager jordgubbssylt.",
+        "Toppa med färska jordgubbar."
+      ]
+    },
+    "steps": [
+      "Brygg kaffe.",
+      "Häll kaffet i en skål att doppa i.",
+      "Tillsätt mandelextraktet.",
+      "Vispa mascarpone + grädde + socker TILLS krämen är fast och krämig.",
+      "Ta fram en djup serveringsform.",
+      "Bred ut ett lager mascarponekräm (bottenlager).",
+      "För varje lager kex: doppa kexen i kaffet (2–3 sekunder), lägg dem på mascarponelagret och bred ut ett nytt lager mascarpone.",
+      "Avsluta med ett lager mascarpone överst.",
+      "Täck formen.",
+      "Ställ i kylen ≥ 4 timmar.",
+      "Innan servering: pudra över kakao."
+    ],
+    "output": "Kall tiramisu i lager, redo att serveras."
+  },
+  "vildsvin-stamppot-wortels": {
+    "title": "Vildsvinsbiff med morotsmos, glaserade morötter och rostad pumpa",
+    "imageAlt": "Vildsvinsbiff med morotsmos",
+    "sections": [
+      {
+        "title": "Morotsmos",
+        "ingredients": [
+          "1,5 kg potatis, skalad",
+          "500 g morötter, skalade och skivade",
+          "Smör efter smak",
+          "Varm mjölk",
+          "Salt och svartpeppar"
+        ],
+        "steps": [
+          "Skala och skär potatisen i bitar. Skiva morötterna.",
+          "Koka dem tillsammans i saltat vatten TILLS de är mjuka. Häll av ordentligt.",
+          "Tillsätt smör + varm mjölk. Mosa TILLS moset är slätt och krämigt.",
+          "Smaka av med salt + peppar."
+        ]
+      },
+      {
+        "title": "Vildsvinsbiff",
+        "ingredients": [
+          "4 vildsvinsbiffar",
+          "Smör eller olja",
+          "Salt och svartpeppar",
+          "Timjan eller rosmarin (valfritt)"
+        ],
+        "steps": [
+          "Torka biffarna torra. Krydda generöst.",
+          "Hetta upp smör/olja i en panna. Stek biffarna TILLS de är brynta på båda sidor.",
+          "Lägg i örterna de sista minuterna.",
+          "Låt vila en kort stund innan servering."
+        ]
+      },
+      {
+        "title": "Glaserade morötter",
+        "ingredients": [
+          "3–4 morötter",
+          "1 msk smör",
+          "1 msk honung",
+          "En nypa salt"
+        ],
+        "steps": [
+          "Skala morötterna och skär dem i stavar.",
+          "Förväll dem kort TILLS de är lite mjuka. Häll av.",
+          "Smält smör i en panna. Lägg i morötter + honung + salt.",
+          "Stek TILLS de är blanka och karamelliserade."
+        ]
+      },
+      {
+        "title": "Rostad pumpa",
+        "ingredients": [
+          "500 g pumpa, tärnad",
+          "1 msk olivolja",
+          "Salt och svartpeppar",
+          "50 g riven ost",
+          "2 msk ströbröd",
+          "Paprikapulver eller timjan (valfritt)"
+        ],
+        "steps": [
+          "Sätt ugnen på 200°C.",
+          "Lägg pumpan på en plåt. Ringla över olja. Krydda med salt + peppar + kryddor.",
+          "Strö över ost + ströbröd.",
+          "Rosta 25–30 minuter TILLS pumpan är mjuk och gyllene."
+        ]
+      },
+      {
+        "title": "Serveringsförslag",
+        "steps": [
+          "Lägg upp morotsmoset på varma tallrikar.",
+          "Lägg på vildsvinsbiffen.",
+          "Servera med glaserade morötter + rostad pumpa.",
+          "Avsluta med lite extra smör eller sky."
+        ]
+      }
+    ],
+    "output": "En tröstande höstmåltid med mör vildsvinsbiff, krämigt morotsmos, söta glaserade morötter och krispig rostad pumpa."
+  },
+  "vildsvinrib-red-cabbage": {
+    "title": "Ugnsbakade vildsvinsrevben med bräserad rödkål och potatismos",
+    "imageAlt": "Vildsvinsrevben med rödkål och potatismos",
+    "sections": [
+      {
+        "title": "Vildsvinsrevben",
+        "ingredients": [
+          "1 revbensspjäll av vildsvin (eller fläsk)"
+        ]
+      },
+      {
+        "title": "Torr kryddning (rub)",
+        "ingredients": [
+          "5 msk farinsocker",
+          "1 msk grovt havssalt",
+          "2 tsk mild paprikapulver",
+          "2 tsk vitlökspulver",
+          "2 tsk lökpulver"
+        ]
+      },
+      {
+        "title": "Glaze",
+        "ingredients": [
+          "3 vitlöksklyftor, finhackade",
+          "1 lök, finhackad",
+          "75 ml soja",
+          "100 ml ketjap manis",
+          "5 msk honung",
+          "1 msk olivolja"
+        ]
+      },
+      {
+        "title": "Gör så här (revben)",
+        "steps": [
+          "Blanda kryddorna. Dra bort hinnan från revbenen. Gnid in revbenen generöst.",
+          "Låt marinera ≥ 1 timme (helst över natten).",
+          "Sätt ugnen på 110–115°C. Tillaga revbenen i 3 timmar.",
+          "Slå in revbenen tätt i folie med en skvätt äppeljuice/cola/vatten. Tillaga 2 timmar till.",
+          "Gör glazen: fräs vitlök + lök i olivolja. Tillsätt soja + ketjap + honung.",
+          "Veckla upp revbenen. Pensla med glaze. Tillaga 1 timme och pensla flera gånger, TILLS de är kladdiga och karamelliserade."
+        ]
+      },
+      {
+        "title": "Bräserad rödkål",
+        "ingredients": [
+          "1 liten rödkål (~800 g), strimlad",
+          "50 g smör",
+          "1 lök, skivad",
+          "2 msk äppelcidervinäger",
+          "30 g socker",
+          "2 kanelstänger",
+          "3 kryddnejlikor",
+          "1 lagerblad",
+          "100 ml äppeljuice",
+          "2 äpplen, tärnade",
+          "Salt + peppar"
+        ],
+        "steps": [
+          "Smält smöret. Fräs löken TILLS den är mjuk.",
+          "Tillsätt kål + vinäger + socker + kryddor.",
+          "Häll i äppeljuicen. Låt sjuda 45–60 minuter.",
+          "Lägg i äpplena de sista 10–15 minuterna.",
+          "Ta bort kryddorna innan servering."
+        ]
+      },
+      {
+        "title": "Potatismos",
+        "ingredients": [
+          "1,5–2 kg potatis",
+          "Smör",
+          "Varm mjölk (eller kokvatten)",
+          "Salt"
+        ],
+        "steps": [
+          "Koka potatisen TILLS den är mjuk. Häll av.",
+          "Tillsätt smör + varm mjölk. Mosa TILLS moset är slätt.",
+          "Smaka av med salt."
+        ]
+      },
+      {
+        "title": "Serveringsförslag",
+        "steps": [
+          "Servera revbenen med bräserad rödkål och potatismos.",
+          "Pensla extra glaze över revbenen."
+        ]
+      }
+    ],
+    "output": "Möra, glaserade vildsvinsrevben med söt bräserad rödkål och krämigt potatismos."
+  },
+  "wrap-pizza": {
+    "title": "Enkel wrappizza",
+    "imageAlt": "Wrappizza",
+    "ingredients": [
+      "1 stor tortillawrap",
+      "1 msk ketchup",
+      "1 msk tomatpuré",
+      "1/2 tsk torkad oregano",
+      "1/2 tsk torkad basilika",
+      "1/2 paprika, strimlad",
+      "1/4 lök, tunt skivad (valfritt)",
+      "Salamiskivor (valfritt)",
+      "Riven ost",
+      "Färsk salladslök",
+      "Färska basilikablad"
+    ],
+    "steps": [
+      "Sätt ugnen på 200°C.",
+      "Blanda ketchup + tomatpuré + oregano + basilika.",
+      "Lägg wrapen på en plåt. Bred ut såsen jämnt.",
+      "Toppa med paprika, lök, salami och ost.",
+      "Grädda ~7 minuter TILLS osten har smält och kanterna är krispiga.",
+      "Ta ut ur ugnen. Avsluta med salladslök + färsk basilika."
+    ],
+    "output": "En snabb, krispig hemgjord wrappizza med enkel tomatsås och dina favorittoppingar: perfekt till en snabb lunch eller en enkel middag.",
+    "tip": "Lätt att variera: använd vilka toppingar du vill, som skinka, kyckling, champinjoner, oliver, majs, spenat, ananas, andra ostar eller extra grönsaker."
+  },
+  "orzo-smoked-salmon-vegetables": {
+    "title": "Orzo med varmrökt lax och grönsaker",
+    "imageAlt": "Orzo med varmrökt lax och grönsaker",
+    "ingredients": [
+      "500 g orzo",
+      "400 g varmrökt lax (eller annat protein du föredrar)",
+      "Valfria grönsaker (färska eller frysta)",
+      "1 lök, hackad",
+      "2 vitlöksklyftor, finhackade",
+      "1–2 morötter, skivade",
+      "1 zucchini, tärnad",
+      "1 paprika, tärnad",
+      "Matolja",
+      "1 paket färskost med vitlök och örter",
+      "Matlagningsgrädde (valfritt)",
+      "Italienska örter",
+      "Paprikapulver",
+      "Svartpeppar"
+    ],
+    "steps": [
+      "Hacka lök, vitlök, morötter, zucchini och paprika fint. Skär laxen I lagom stora bitar.",
+      "Hetta upp lite olja i en panna. Fräs lök + vitlök TILLS det doftar.",
+      "Tillsätt morötterna. Fräs några minuter TILLS de börjar mjukna.",
+      "Tillsätt paprika + zucchini. Fräs TILLS grönsakerna är mjuka.",
+      "Koka under tiden orzon i en separat kastrull enligt förpackningen.",
+      "Krydda grönsakerna med italienska örter, paprikapulver och svartpeppar.",
+      "Tillsätt vitlöks- och örtfärskosten. Rör TILLS den har smält och blivit krämig. VALFRITT: tillsätt matlagningsgrädde för en fylligare sås.",
+      "Låt blandningen sjuda några minuter TILLS smakerna har gått ihop.",
+      "Tillsätt laxen. Värm kort TILLS den är genomvarm (låt den INTE bli överkokt).",
+      "Häll av orzon. Tillsätt vid behov en skvätt pastavatten i grönsakspannan.",
+      "Blanda orzon med grönsaks- och laxblandningen. Rör TILLS allt är jämnt täckt.",
+      "VALFRITT: Strö över riven ost innan servering."
+    ],
+    "output": "En krämig, smakrik orzorätt med varmrökt lax och färgglada grönsaker: enkel, tröstande och perfekt en stressig kväll.",
+    "tip": "Använd frysta grönsaker för att spara tid, då behöver du inte hacka något. Du kan också byta laxen mot kyckling eller färs; stek dem i så fall tidigare."
+  },
+  "gnocchi-bacon-vegetables": {
+    "title": "Gnocchi med bacon och grönsaker",
+    "imageAlt": "Gnocchi med bacon och grönsaker",
+    "ingredients": [
+      "500 g gnocchi",
+      "150 g baconbitar",
+      "Valfria grönsaker (färska eller frysta)",
+      "1 lök, hackad",
+      "2 vitlöksklyftor, finhackade",
+      "1–2 morötter, skivade",
+      "1 paprika, tärnad",
+      "100 g ärtor",
+      "Matlagningsgrädde (valfritt) eller annan sås du gillar"
+    ],
+    "steps": [
+      "Hetta upp en stekpanna.",
+      "Lägg i baconbitarna och stek TILLS de är lätt krispiga.",
+      "Lägg i gnocchin och stek några minuter TILLS den är gyllene.",
+      "Förbered grönsakerna: hacka lök, vitlök, morötter och paprika. Lägg dem i pannan.",
+      "Tillsätt ärtorna (eller använd en fryst grönsaksblandning för att slippa hacka).",
+      "Krydda med paprikapulver, italienska örter och svartpeppar.",
+      "VALFRITT: Tillsätt matlagningsgrädde eller annan sås för en fylligare rätt.",
+      "Låt allt puttra några minuter TILLS grönsakerna är mjuka och smakerna har gått ihop.",
+      "Smaka av och justera kryddningen. Servera varm."
+    ],
+    "output": "En enkel, tröstande gnocchirätt med krispigt bacon och färgglada grönsaker. Lätt att variera och perfekt en stressig dag.",
+    "tip": "Använd frysta grönsaker för att spara tid. Inget hackande och lika gott."
+  },
+  "easy-healthy-ice-cream": {
+    "title": "Enkel nyttig glass",
+    "imageAlt": "Enkel nyttig glass",
+    "ingredients": [
+      "4 bananer, skivade och frysta (förbered dagen innan)",
+      "150–200 g frysta jordgubbar",
+      "25 ml vispgrädde (eller kokosmjölk)",
+      "En skvätt vaniljextrakt"
+    ],
+    "steps": [
+      "Skiva 4 bananer och frys dem minst en dag i förväg.",
+      "Lägg de frysta bananskivorna, frysta jordgubbarna, grädden (eller kokosmjölken) och en skvätt vaniljextrakt I en mixer.",
+      "Mixa TILLS det är slätt, krämigt och glassliknande.",
+      "Servera direkt för en mjukglasskonsistens."
+    ],
+    "output": "En snabb, krämig och naturligt söt glass gjord på fryst frukt: nyttig, uppfriskande och klar på några minuter.",
+    "tip": "Använd fryst frukt för att slippa förberedelser. Du kan också byta jordgubbarna mot mango, blåbär eller blandade bär."
+  },
+  "kruidennoten": {
+    "title": "Kruidnoten (holländska små kryddkakor)",
+    "imageAlt": "Kruidnoten",
+    "ingredients": [
+      "250 g vetemjöl",
+      "2 tsk bakpulver",
+      "125 g farinsocker",
+      "1½ msk speculaaskrydda",
+      "125 g smör, rumsvarmt",
+      "1/4 tsk salt",
+      "2–3 msk mjölk"
+    ],
+    "optional": {
+      "label": "HEMGJORD SPECULAASKRYDDA",
+      "items": [
+        "8 tsk malen kanel",
+        "2 tsk malen kryddnejlika",
+        "2 tsk malen muskot",
+        "1 tsk malet korianderfrö",
+        "1 tsk malen anis",
+        "1 tsk ingefärspulver",
+        "3/4 tsk malen kardemumma"
+      ]
+    },
+    "steps": [
+      "Lägg mjöl, bakpulver, farinsocker, speculaaskrydda, smör och salt I en skål.",
+      "Knåda TILLS det blir en deg. Tillsätt mjölk vid behov (oftast 2 msk) TILLS degen håller ihop.",
+      "Knåda INTE för länge. Forma degen TILL en boll, slå in i plastfolie och låt vila i kylen ≥ 30 minuter.",
+      "Sätt ugnen på 180°C. Klä en plåt med bakplåtspapper.",
+      "Rulla små kulor av degen (stora som en kula) och lägg på plåten. Tryck till dem lätt.",
+      "Grädda 15–20 minuter TILLS de är gyllene och krispiga.",
+      "Låt svalna helt på galler."
+    ],
+    "output": "Små, krispiga holländska kryddkakor med varm smak av speculaas, perfekta till Sinterklaas eller som mysigt fika.",
+    "tip": "Använd hemgjord speculaaskrydda för djupare smak. För en enklare variant kan du använda färdig kryddblandning och göra degen i förväg."
+  },
+  "kruidnoten-cheesecake": {
+    "title": "Kruidnotencheesecake",
+    "imageAlt": "Kruidnotencheesecake",
+    "ingredients": [
+      "240 g kruidnoten (eller speculaaskakor)",
+      "100 g osaltat smör",
+      "600 g färskost (Philadelphia)",
+      "180 g strösocker",
+      "4 medelstora ägg",
+      "125 g gräddfil",
+      "1 tsk vaniljextrakt",
+      "20 g vetemjöl",
+      "4 tsk speculaaskrydda",
+      "175 g kruidnoten (att vända ner i smeten)",
+      "Extra kruidnoten (till toppingen)",
+      "Rostade mandelflarn (valfritt)"
+    ],
+    "optional": {
+      "label": "HEMGJORD SPECULAASKRYDDA",
+      "items": [
+        "8 tsk malen kanel",
+        "2 tsk malen kryddnejlika",
+        "2 tsk malen muskot",
+        "1 tsk malet korianderfrö",
+        "1 tsk malen anis",
+        "1 tsk ingefärspulver",
+        "3/4 tsk malen kardemumma"
+      ]
+    },
+    "steps": [
+      "Se till att alla ingredienser är rumstempererade innan du börjar, det ger en bättre konsistens.",
+      "Gör botten: mixa kruidnoten fint och smält smöret. Blanda TILLS det blir en smulig, kladdig massa.",
+      "Tryck ut massan ordentligt I en springform på 24 cm, klädd med bakplåtspapper.",
+      "Gör cheesecakesmeten: vispa färskost + socker TILLS smeten är slät och krämig.",
+      "Tillsätt äggen ett i taget och blanda TILLS de har arbetats in.",
+      "Tillsätt gräddfil + vaniljextrakt. Blanda TILLS smeten är slät.",
+      "Vänd ner mjöl + speculaaskrydda I smeten.",
+      "Vänd ner 175 g kruidnoten I smeten.",
+      "Häll smeten över botten och jämna till ytan.",
+      "Grädda i 150°C i 60 minuter (över- och undervärme).",
+      "Stäng av ugnen, låt luckan stå på glänt och låt cheesecaken svalna långsamt.",
+      "När den bara är lite ljummen, täck med folie och låt stelna i kylen över natten.",
+      "Toppa precis innan servering med kruidnoten och eventuellt rostade mandelflarn. Lägg på toppingen först vid servering så att den inte blir mjuk."
+    ],
+    "output": "En krämig, kryddig cheesecake med en krispig botten av kruidnoten och varm smak av speculaas, perfekt till festliga tillfällen.",
+    "tip": "För bästa konsistens: låt alla ingredienser bli rumstempererade innan du blandar. Lägg på kruidnoten först vid servering så håller de sig krispiga. Obs: till toppingen på bilden använde jag chokladkruidnoten som jag köpte i Nederländerna. Du kan alltid prova att göra dem själv med hjälp av receptet 'Kruidnoten'.",
+    "storage": [
+      "Håller 3–4 dagar i kylskåp.",
+      "Toppingen kan bli mjuk med tiden; lägg på den precis innan servering.",
+      "Kan frysas (utan topping) i upp till 3 månader."
+    ]
+  },
+  "strawberry-cheesecake": {
+    "title": "Jordgubbscheesecake",
+    "imageAlt": "Jordgubbscheesecake",
+    "ingredients": [
+      "300 g Bastognekex (eller liknande kryddkex)",
+      "100 g osaltat smör",
+      "600 g färskost (Philadelphia)",
+      "180 g strösocker",
+      "4 medelstora ägg",
+      "125 g gräddfil",
+      "1 tsk vaniljextrakt",
+      "20 g vetemjöl",
+      "2–3 msk jordgubbssylt (valfritt, att marmorera i smeten)",
+      "Färska jordgubbar (till toppingen)"
+    ],
+    "steps": [
+      "Se till att alla ingredienser är rumstempererade innan du börjar, det ger en bättre konsistens.",
+      "Gör botten: mixa Bastognekexen fint och smält smöret. Blanda TILLS det blir en smulig, kladdig massa.",
+      "Tryck ut massan ordentligt I en springform på 24 cm, klädd med bakplåtspapper.",
+      "Gör cheesecakesmeten: vispa färskost + socker TILLS smeten är slät och krämig.",
+      "Tillsätt äggen ett i taget och blanda TILLS de har arbetats in.",
+      "Tillsätt gräddfil + vaniljextrakt. Blanda TILLS smeten är slät.",
+      "Vänd ner mjölet I smeten.",
+      "VALFRITT: Marmorera 2–3 msk jordgubbssylt I smeten för extra smak.",
+      "Häll smeten över botten och jämna till ytan.",
+      "Grädda i 150°C i 60 minuter (över- och undervärme).",
+      "Stäng av ugnen, låt luckan stå på glänt och låt cheesecaken svalna långsamt.",
+      "När den bara är lite ljummen, täck med folie och låt stelna i kylen över natten.",
+      "Toppa generöst med färska jordgubbar innan servering."
+    ],
+    "output": "En krämig, len cheesecake med botten av Bastognekex och färska jordgubbar på toppen: perfekt till sommarens fester eller som festlig efterrätt.",
+    "tip": "För mer jordgubbssmak, marmorera jordgubbssylt i smeten innan gräddning. Lägg på de färska jordgubbarna först vid servering så att de håller sig fasta.",
+    "storage": [
+      "Håller 3–4 dagar i kylskåp.",
+      "Lägg på de färska jordgubbarna precis innan servering för bästa konsistens.",
+      "Kan frysas (utan topping) i upp till 3 månader."
+    ]
+  }
+}

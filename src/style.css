@@ -123,6 +123,66 @@ html:has(body[data-theme="digital"]) {
 /* ==========================================================================
    Navigation (partials/navbar.hbs)
    ========================================================================== */
+/* ----- Logo bar and language switcher (partials/navbar.hbs) -----
+   The switcher sits in the top right corner of the white logo bar. On
+   phones it goes above the logo, aligned right, so it never covers it. */
+.site-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: #ffffff;
+  padding: 0.75rem 1rem 1.5rem;
+}
+
+.lang-switch {
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-brand { padding-top: 1.5rem; }
+  .lang-switch {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.25rem;
+    margin: 0;
+  }
+}
+
+.lang-switch__list {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang-switch__link {
+  display: block;
+  min-width: 2.5rem;
+  padding: 0.3rem 0.5rem 0.2rem;
+  font-family: var(--font-pixel);
+  font-size: 0.875rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--theme-strong);
+  border: 2px solid transparent;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.lang-switch__link:hover,
+.lang-switch__link:focus-visible {
+  border-color: var(--theme-accent);
+}
+
+.lang-switch__link[aria-current="true"] {
+  background: var(--theme-accent);
+  color: #ffffff;
+}
+
+[data-theme="digital"] .lang-switch__link[aria-current="true"] {
+  color: var(--color-ink);
+}
+
 .site-nav {
   background: var(--theme-nav-bg);
   color: var(--theme-nav-text);
@@ -2582,4 +2642,15 @@ kbd {
 .case__demo + .case__notes,
 .case:nth-child(even) .case__demo + .case__notes {
   margin-top: 1rem;
+}
+
+/* Note on a recipe that has no translation yet (templates/recipe.hbs) */
+.recipe-untranslated {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  background: #ffffff;
+  border: 2px dashed var(--theme-accent);
 }

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home - Kristy's Creative Adventures</title>
+  <title>{{t en="Home" nl="Home" sv="Hem"}} - Kristy's Creative Adventures</title>
 
-  <meta name="description" content="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." />
+  <meta name="description" content="{{t en="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." nl="Zelfgemaakte recepten en digitale avonturen van Kristy: Zweedse, Nederlandse en wildgerechten, plus webdesign-effecten en projecten." sv="Hemlagade recept och digitala äventyr från Kristy: svenska, holländska och viltrecept, plus effekter och projekt inom webbdesign."}}" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Kristy's Creative Adventures" />
-  <meta property="og:description" content="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." />
+  <meta property="og:description" content="{{t en="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." nl="Zelfgemaakte recepten en digitale avonturen van Kristy: Zweedse, Nederlandse en wildgerechten, plus webdesign-effecten en projecten." sv="Hemlagade recept och digitala äventyr från Kristy: svenska, holländska och viltrecept, plus effekter och projekt inom webbdesign."}}" />
   <meta property="og:image" content="{{siteUrl}}/images/site/logo-creative-adventures.png" />
-  <meta property="og:url" content="{{siteUrl}}/index.html" />
+  {{> head-languages}}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kristy's Creative Adventures" />
-  <meta name="twitter:description" content="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." />
+  <meta name="twitter:description" content="{{t en="Homemade recipes and digital adventures from Kristy: Swedish, Dutch and wild game dishes, plus web design effects and projects." nl="Zelfgemaakte recepten en digitale avonturen van Kristy: Zweedse, Nederlandse en wildgerechten, plus webdesign-effecten en projecten." sv="Hemlagade recept och digitala äventyr från Kristy: svenska, holländska och viltrecept, plus effekter och projekt inom webbdesign."}}" />
   <meta name="twitter:image" content="{{siteUrl}}/images/site/logo-creative-adventures.png" />
 
   <script type="module" src="/src/main.js"></script>
@@ -39,14 +39,28 @@
       <p class="pixel-label text-general-strong mb-4">Hoi · Hej · Hi!</p>
 
       <h1 class="text-4xl md:text-5xl font-bold text-ink mb-6 leading-tight">
-        Welcome to Kristy’s Creative Adventures
+        {{t en="Welcome to Kristy’s Creative Adventures" nl="Welkom bij Kristy’s Creative Adventures" sv="Välkommen till Kristy’s Creative Adventures"}}
       </h1>
 
       <p class="text-lg leading-relaxed max-w-2xl mx-auto">
+        {{#en}}
         I’m Kristy, a Dutch home cook and web developer, now living in Sweden.
         This website combines my two biggest passions: cooking and the digital world.
         Here I share my favourite recipes, from Dutch classics to Swedish favourites,
         and my adventures in web design, usability, SEO and creative digital experiments.
+        {{/en}}
+        {{#nl}}
+        Ik ben Kristy, een Nederlandse thuiskok en webdeveloper die nu in Zweden woont.
+        Op deze website komen mijn twee grootste passies samen: koken en de digitale wereld.
+        Hier deel ik mijn favoriete recepten, van Hollandse klassiekers tot Zweedse favorieten,
+        en mijn avonturen in webdesign, gebruiksvriendelijkheid, SEO en creatieve digitale experimenten.
+        {{/nl}}
+        {{#sv}}
+        Jag heter Kristy och är en holländsk hemmakock och webbutvecklare som numera bor i Sverige.
+        Den här webbplatsen förenar mina två största passioner: matlagning och den digitala världen.
+        Här delar jag mina favoritrecept, från holländska klassiker till svenska favoriter,
+        och mina äventyr inom webbdesign, användbarhet, SEO och kreativa digitala experiment.
+        {{/sv}}
       </p>
     </div>
   </section>
@@ -55,33 +69,32 @@
        One wide band, split in two worlds. On wide screens the side you
        hover grows and the other side makes room; on phones the two sides
        are stacked. Each side sets its own data-theme (src/style.css). -->
-  <section class="relative home-doors" aria-label="Choose an adventure">
+  <section class="relative home-doors" aria-label="{{t en="Choose an adventure" nl="Kies een avontuur" sv="Välj ett äventyr"}}">
     <div class="split">
 
       <a href="{{route 'food.html'}}" class="split__side split__side--food" data-theme="food">
         <!-- Filled and rotated by the hero slider in src/main.js -->
-        <img id="hero-image" alt="One of my homemade dishes" class="split__image" />
+        <img id="hero-image" alt="{{t en="One of my homemade dishes" nl="Een van mijn zelfgemaakte gerechten" sv="En av mina hemlagade rätter"}}" class="split__image" />
         <div class="split__content">
-          <p class="pixel-label split__label">01 · Cooking Adventures</p>
-          <h2 class="split__title">Homemade dishes, baking and cooking adventures</h2>
+          <p class="pixel-label split__label">01 · {{t en="Cooking Adventures" nl="Kookavonturen" sv="Matäventyr"}}</p>
+          <h2 class="split__title">{{t en="Homemade dishes, baking and cooking adventures" nl="Zelfgemaakte gerechten, bakken en kookavonturen" sv="Hemlagad mat, bakning och matäventyr"}}</h2>
           <p class="split__text">
-            A mix of easy meals, sweet treats, oven dishes and family favourites.
-            {{recipeCount}} recipes in {{categoryCount}} categories.
+            {{t en="A mix of easy meals, sweet treats, oven dishes and family favourites." nl="Een mix van makkelijke maaltijden, zoete lekkernijen, ovenschotels en familiefavorieten." sv="En blandning av enkla måltider, sötsaker, ugnsrätter och familjefavoriter."}}
+            {{t en="{r} recipes in {c} categories." nl="{r} recepten in {c} categorieën." sv="{r} recept i {c} kategorier." r=recipeCount c=categoryCount}}
           </p>
-          <span class="split__cta">Explore recipes <span aria-hidden="true">→</span></span>
+          <span class="split__cta">{{t en="Explore recipes" nl="Bekijk de recepten" sv="Utforska recepten"}} <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
       <a href="{{route 'digital.html'}}" class="split__side split__side--digital" data-theme="digital">
-        <span class="split__or" aria-hidden="true">or</span>
+        <span class="split__or" aria-hidden="true">{{t en="or" nl="of" sv="eller"}}</span>
         <div class="split__content">
-          <p class="pixel-label split__label">02 · Digital Adventures</p>
-          <h2 class="split__title">Websites, web design and creative digital ideas</h2>
+          <p class="pixel-label split__label">02 · {{t en="Digital Adventures" nl="Digitale avonturen" sv="Digitala äventyr"}}</p>
+          <h2 class="split__title">{{t en="Websites, web design and creative digital ideas" nl="Websites, webdesign en creatieve digitale ideeën" sv="Webbplatser, webbdesign och kreativa digitala idéer"}}</h2>
           <p class="split__text">
-            Usability, WordPress and Elementor, SEO and GEO, and small interactive
-            experiments. This part of the site is being built.
+            {{t en="Usability, WordPress and Elementor, SEO and GEO, and small interactive experiments. This part of the site is being built." nl="Gebruiksvriendelijkheid, WordPress en Elementor, SEO en GEO, en kleine interactieve experimenten. Aan dit deel van de site wordt nog gebouwd." sv="Användbarhet, WordPress och Elementor, SEO och GEO, och små interaktiva experiment. Den här delen av webbplatsen byggs fortfarande."}}
           </p>
-          <span class="split__cta">Take a look <span aria-hidden="true">→</span></span>
+          <span class="split__cta">{{t en="Take a look" nl="Neem een kijkje" sv="Ta en titt"}} <span aria-hidden="true">→</span></span>
         </div>
       </a>
 
@@ -96,16 +109,16 @@
   <section class="mt-24" data-theme="food" aria-labelledby="latest-title">
     <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <p class="pixel-label text-food-strong mb-2">Fresh from the kitchen</p>
-        <h2 id="latest-title" class="text-3xl font-bold text-ink">Latest recipes</h2>
+        <p class="pixel-label text-food-strong mb-2">{{t en="Fresh from the kitchen" nl="Vers uit de keuken" sv="Nytt från köket"}}</p>
+        <h2 id="latest-title" class="text-3xl font-bold text-ink">{{t en="Latest recipes" nl="Nieuwste recepten" sv="Senaste recepten"}}</h2>
       </div>
       <div class="flex items-center gap-4">
         <div class="filmstrip__buttons">
-          <button type="button" class="filmstrip__button" data-filmstrip-prev aria-label="Previous recipes">←</button>
-          <button type="button" class="filmstrip__button" data-filmstrip-next aria-label="More recipes">→</button>
+          <button type="button" class="filmstrip__button" data-filmstrip-prev aria-label="{{t en="Previous recipes" nl="Vorige recepten" sv="Föregående recept"}}">←</button>
+          <button type="button" class="filmstrip__button" data-filmstrip-next aria-label="{{t en="More recipes" nl="Meer recepten" sv="Fler recept"}}">→</button>
         </div>
         <a href="{{route 'food.html'}}" class="font-semibold text-food-strong hover:underline">
-          All recipes <span aria-hidden="true">→</span>
+          {{t en="All recipes" nl="Alle recepten" sv="Alla recept"}} <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -124,8 +137,8 @@
       {{/each}}
       <li class="filmstrip__item filmstrip__item--more">
         <a href="{{route 'food.html'}}" class="filmstrip__more">
-          <span class="pixel-label">{{recipeCount}} recipes</span>
-          <span class="filmstrip__title">See all recipes →</span>
+          <span class="pixel-label">{{t en="{n} recipes" nl="{n} recepten" sv="{n} recept" n=recipeCount}}</span>
+          <span class="filmstrip__title">{{t en="See all recipes" nl="Bekijk alle recepten" sv="Se alla recept"}} →</span>
         </a>
       </li>
     </ul>
@@ -135,13 +148,27 @@
   <section class="w-full bg-general-soft py-16 mt-24">
     <div class="max-w-4xl mx-auto text-center px-6">
 
-      <h2 class="text-3xl font-bold text-ink mb-4">From Ingredients to Happiness</h2>
+      <h2 class="text-3xl font-bold text-ink mb-4">{{t en="From Ingredients to Happiness" nl="Van ingrediënten tot geluk" sv="Från ingredienser till lycka"}}</h2>
 
       <p class="leading-relaxed mb-10 max-w-2xl mx-auto">
+        {{#en}}
         Just like learning HTML and CSS, making homemade ice cream takes time.<br>
         First, you prepare the waffles. Then you make the ice cream.<br>
         Step by step, layer by layer, until everything comes together.<br>
         The process may take patience, but the result is worth it.
+        {{/en}}
+        {{#nl}}
+        Net als HTML en CSS leren, kost zelf ijs maken tijd.<br>
+        Eerst bak je de wafels. Daarna maak je het ijs.<br>
+        Stap voor stap, laag voor laag, tot alles samenkomt.<br>
+        Het vraagt wat geduld, maar het resultaat is het waard.
+        {{/nl}}
+        {{#sv}}
+        Precis som att lära sig HTML och CSS tar det tid att göra egen glass.<br>
+        Först gräddar du våfflorna. Sedan gör du glassen.<br>
+        Steg för steg, lager för lager, tills allt faller på plats.<br>
+        Det kräver lite tålamod, men resultatet är värt det.
+        {{/sv}}
       </p>
 
       <div class="flex flex-col md:flex-row justify-center items-center gap-10">
@@ -149,22 +176,22 @@
         <div class="text-center">
           <img src="/images/recipe-photos/homemade-cones.jpeg"
                class="w-[220px] rounded-lg shadow-md mx-auto"
-               alt="Homemade waffles" loading="lazy">
-          <p class="mt-2 font-medium">Step 1: Baking the waffles</p>
+               alt="{{t en="Homemade waffles" nl="Zelfgebakken wafels" sv="Hemgräddade våfflor"}}" loading="lazy">
+          <p class="mt-2 font-medium">{{t en="Step 1: Baking the waffles" nl="Stap 1: De wafels bakken" sv="Steg 1: Grädda våfflorna"}}</p>
         </div>
 
         <div class="text-center">
           <img src="/images/recipe-photos/icecream-made-in-snow.jpeg"
                class="w-[220px] rounded-lg shadow-md mx-auto"
-               alt="Homemade ice cream" loading="lazy">
-          <p class="mt-2 font-medium">Step 2: Making the ice cream</p>
+               alt="{{t en="Homemade ice cream" nl="Zelfgemaakt ijs" sv="Hemgjord glass"}}" loading="lazy">
+          <p class="mt-2 font-medium">{{t en="Step 2: Making the ice cream" nl="Stap 2: Het ijs maken" sv="Steg 2: Gör glassen"}}</p>
         </div>
 
         <div class="text-center">
           <img src="/images/recipe-photos/icecream-in-cone2.jpeg"
                class="w-[220px] rounded-lg shadow-md mx-auto"
-               alt="Final result" loading="lazy">
-          <p class="mt-2 font-medium">Step 3: The final output</p>
+               alt="{{t en="Final result" nl="Het eindresultaat" sv="Slutresultatet"}}" loading="lazy">
+          <p class="mt-2 font-medium">{{t en="Step 3: The final output" nl="Stap 3: Het eindresultaat" sv="Steg 3: Slutresultatet"}}</p>
         </div>
 
       </div>

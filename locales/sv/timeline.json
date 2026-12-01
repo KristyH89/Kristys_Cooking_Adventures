@@ -1,0 +1,59 @@
+{
+  "cu2": {
+    "title": "Min första sida på CU2",
+    "text": "När jag var runt tio hade jag en sida på CU2, ett tidigt slags socialt nätverk där man fick lägga in koden själv. Jag lade upp ett frågeformulär, och om jag ville ha bilder fick jag placera dem med CSS."
+  },
+  "own-website": {
+    "title": "Min egen webbplats",
+    "text": "Några år senare föll polletten ner: kan jag göra det här, kan jag bygga något helt själv. Runt femton gjorde jag min egen webbplats med HTML och CSS."
+  },
+  "social-work": {
+    "title": "Socialt arbete",
+    "text": "Började på kandidatutbildningen i socialt arbete (Maatschappelijk Werk en Dienstverlening)."
+  },
+  "graduated": {
+    "title": "Examen",
+    "text": "Kandidatexamen i socialt arbete."
+  },
+  "langhenkel": {
+    "title": "Langhenkel",
+    "text": "Intern utbildning till biståndshandläggare: att ta reda på vilken hjälp människor behöver för att kunna fortsätta bo självständigt hemma."
+  },
+  "zwartewaterland": {
+    "title": "Zwartewaterlands kommun",
+    "text": "Biståndshandläggare från juli 2017 till oktober 2024, med ansvar för hemtjänst, hjälpmedel som rullstolar och elscootrar, bostadsanpassningar samt boendestöd och daglig verksamhet för personer med psykisk ohälsa."
+  },
+  "key-user": {
+    "title": "Superanvändare i Centric",
+    "text": "Kartlade våra processer, testade ny funktionalitet, skrev arbetsinstruktioner och visade kollegorna hur allt fungerar."
+  },
+  "centric-training": {
+    "title": "Centric-utbildning",
+    "text": "Fördjupad utbildning i Centric-systemet, med administratörsbehörighet i testmiljön och ett certifikat."
+  },
+  "sweden": {
+    "when": "aug 2024",
+    "title": "Flytten till Sverige",
+    "text": "Den 2 augusti 2024 flyttade vi till Småland."
+  },
+  "swedish": {
+    "when": "nov 2024",
+    "title": "Lära mig svenska",
+    "text": "Började på SFI (svenska för invandrare) och blev klar med kurs D i november 2025."
+  },
+  "full-stack": {
+    "when": "jan 2026",
+    "title": "Full Stack Developer",
+    "text": "Började på utbildningen Full Stack Developer hos Lexicon."
+  },
+  "internship": {
+    "when": "sep 2026",
+    "title": "Praktik",
+    "text": "Praktik som webbutvecklare på POZ Ai, från 14 september till 4 december 2026. En fantastisk lärorik period: genom att bygga webbplatser åt en begravningsbyrå, ett företag inom industrigolv och tekniska företag lärde jag mig om branscher jag annars aldrig hade kommit i kontakt med."
+  },
+  "now": {
+    "when": "Nu",
+    "title": "Webbutveckling",
+    "text": "Bygger webbplatser, lär mig något nytt varje dag och skapar den här webbplatsen."
+  }
+}

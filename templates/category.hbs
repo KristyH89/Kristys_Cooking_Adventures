@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{{categoryTitle}} – Kristy's Creative Adventures" />
   <meta property="og:description" content="{{categoryDescription}}" />
-  <meta property="og:url" content="{{siteUrl}}/categories/{{categorySlug}}.html" />
+  {{> head-languages}}
 
   <script type="module" src="/src/main.js"></script>
   <link rel="icon" type="image/png" href="/images/site/fork-knife.png" />

@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Me – Kristy's Creative Adventures</title>
-  <meta name="description" content="Hi, I'm Kristy: Dutch, living in Småland, Sweden. A little about my life, cooking, travels and my way into web design." />
-
-  <!-- Kept out of search results until Kristy has approved the final text.
-       Then remove this tag and add the page to staticPages in
-       scripts/generate-recipes.js. -->
+  <title>{{t en="About Me" nl="Over mij" sv="Om mig"}} – Kristy's Creative Adventures</title>
+  <meta name="description" content="{{t en="Hi, I'm Kristy: Dutch, living in Småland, Sweden. A little about my life, cooking, travels and my way into web design." nl="Hoi, ik ben Kristy: Nederlands en ik woon in Småland, Zweden. Iets over mijn leven, koken, reizen en mijn weg naar webdesign." sv="Hej, jag heter Kristy: holländska och bosatt i Småland. Lite om mitt liv, matlagning, resor och min väg in i webbdesign."}}" />
+  {{> head-languages}}
 
   {{> fonts}}
   <script type="module" src="/src/main.js"></script>
@@ -24,8 +21,9 @@
   <!-- Intro -->
   <section class="home-intro">
     <div class="max-w-3xl mx-auto px-6">
-      <p class="pixel-label text-general-strong mb-3">About me</p>
-      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Hi! I'm Kristy.</h1>
+      <p class="pixel-label text-general-strong mb-3">{{t en="About me" nl="Over mij" sv="Om mig"}}</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">{{t en="Hi! I'm Kristy." nl="Hoi! Ik ben Kristy." sv="Hej! Jag heter Kristy."}}</h1>
+      {{#en}}
       <p class="text-lg leading-relaxed mb-4">
         I grew up in a small village in the Netherlands, but these days you'll find me in
         Småland, Sweden, where I live with my husband and our two boys.
@@ -40,6 +38,38 @@
         have with our neighbours and how quickly we made new friends. I haven't regretted the move
         for a single second.
       </p>
+      {{/en}}
+      {{#nl}}
+      <p class="text-lg leading-relaxed mb-4">
+        Ik ben opgegroeid in een klein dorp in Nederland, maar tegenwoordig woon ik in
+        Småland, Zweden, samen met mijn man en onze twee jongens.
+      </p>
+      <p class="text-lg leading-relaxed mb-4">
+        Een paar jaar geleden besloten we het roer om te gooien. We zochten meer rust, stilte
+        en ruimte, en Zweden had alle drie. Mijn oudste zus woonde hier al ruim twintig jaar,
+        waardoor Zweden een stuk minder ver weg voelde en de stap een stuk minder groot.
+      </p>
+      <p class="text-lg leading-relaxed">
+        Achteraf ben ik ontzettend blij met onze keuze. Ik vind het heerlijk waar we wonen, het contact
+        met onze buren en hoe snel we nieuwe vrienden hebben gemaakt. Ik heb geen seconde spijt
+        gehad van de verhuizing.
+      </p>
+      {{/nl}}
+      {{#sv}}
+      <p class="text-lg leading-relaxed mb-4">
+        Jag växte upp i en liten by i Nederländerna, men numera bor jag i
+        Småland tillsammans med min man och våra två pojkar.
+      </p>
+      <p class="text-lg leading-relaxed mb-4">
+        För några år sedan bestämde vi oss för att göra en stor förändring. Vi längtade efter mer lugn,
+        tystnad och utrymme, och Sverige hade allt det. Min äldsta syster hade redan bott här i över
+        tjugo år, så Sverige kändes inte alls lika långt bort och steget kändes mycket mindre.
+      </p>
+      <p class="text-lg leading-relaxed">
+        I efterhand är jag otroligt glad över vårt beslut. Jag älskar var vi bor, kontakten med
+        grannarna och hur snabbt vi fick nya vänner. Jag har inte ångrat flytten en enda sekund.
+      </p>
+      {{/sv}}
     </div>
   </section>
 
@@ -47,12 +77,13 @@
        Cooking in green (with a photo) and Digital in pink (with pixels).
        Here the text is the content, so both halves stay equally wide and
        nothing fades out (.split--static in src/style.css). -->
-  <section class="mt-12 md:mt-18 mb-20" aria-label="In the kitchen and online">
+  <section class="mt-12 md:mt-18 mb-20" aria-label="{{t en="In the kitchen and online" nl="In de keuken en online" sv="I köket och på nätet"}}">
     <div class="split split--static">
       <article class="split__side split__side--food" data-theme="food">
         <img src="/images/recipe-photos/strawberrycheesecake.jpeg" alt="" class="split__image fade-in" loading="lazy" />
         <div class="split__content">
-          <p class="pixel-label split__label">Life in the kitchen</p>
+          <p class="pixel-label split__label">{{t en="Life in the kitchen" nl="Leven in de keuken" sv="Livet i köket"}}</p>
+        {{#en}}
         <p class="mb-4">
           One thing you'll definitely notice on this website: I love cooking! Since moving to
           Sweden, my collection of kitchen gadgets has grown quite a bit, from a food processor to
@@ -63,14 +94,40 @@
           something delicious. I'm not exactly a sports enthusiast, but I do like going for walks
           and trying to stay active, which helps balance out all that baking.
         </p>
-          <a href="{{route 'food.html'}}" class="split__cta">See my recipes →</a>
+        {{/en}}
+        {{#nl}}
+        <p class="mb-4">
+          Eén ding merk je vast op deze website: ik kook ontzettend graag! Sinds we in Zweden wonen,
+          is mijn verzameling keukenapparaten flink gegroeid, van een keukenmachine tot een
+          slowcooker en een broodbakmachine.
+        </p>
+        <p class="mb-6">
+          Ik probeer graag nieuwe recepten, experimenteer met ingrediënten en zoek steeds nieuwe manieren
+          om iets lekkers te maken. Een echte sportfanaat ben ik niet, maar ik wandel graag en probeer
+          actief te blijven. Dat helpt om al dat bakken een beetje te compenseren.
+        </p>
+        {{/nl}}
+        {{#sv}}
+        <p class="mb-4">
+          En sak märker du säkert på den här webbplatsen: jag älskar att laga mat! Sedan vi flyttade
+          till Sverige har min samling köksprylar vuxit rejält, från matberedare till
+          långkokare och bakmaskin.
+        </p>
+        <p class="mb-6">
+          Jag gillar att prova nya recept, experimentera med råvaror och hitta nya sätt att göra
+          något gott. Någon sportfantast är jag inte direkt, men jag tycker om att promenera och
+          försöker hålla mig aktiv, vilket väger upp allt bakande.
+        </p>
+        {{/sv}}
+          <a href="{{route 'food.html'}}" class="split__cta">{{t en="See my recipes" nl="Bekijk mijn recepten" sv="Se mina recept"}} →</a>
         </div>
       </article>
 
       <article class="split__side split__side--digital" data-theme="digital">
         <span class="split__or" aria-hidden="true">&amp;</span>
         <div class="split__content">
-          <p class="pixel-label split__label">Creative in my own way</p>
+          <p class="pixel-label split__label">{{t en="Creative in my own way" nl="Creatief op mijn eigen manier" sv="Kreativ på mitt eget sätt"}}</p>
+        {{#en}}
         <p class="mb-4">
           I've never been the artistic type when it comes to painting or drawing, but creativity
           comes in many forms. I've always been interested in computers and in finding clever ways
@@ -82,7 +139,35 @@
           grown since. These days, I'm especially interested in web design, usability, content
           management systems and all the little details that make a website work well and look good.
         </p>
-          <a href="{{route 'digital.html'}}" class="split__cta">Visit Digital Adventures →</a>
+        {{/en}}
+        {{#nl}}
+        <p class="mb-4">
+          Ik ben nooit het artistieke type geweest als het gaat om schilderen of tekenen, maar creativiteit
+          heeft veel vormen. Ik ben altijd geïnteresseerd geweest in computers en in slimme manieren
+          om dingen makkelijker te maken. Als tiener zocht ik al naar sneltoetsen. Waarom kopiëren en plakken
+          met de muis als je gewoon op <kbd>Ctrl</kbd>+<kbd>C</kbd> en <kbd>Ctrl</kbd>+<kbd>V</kbd> kunt drukken?
+        </p>
+        <p class="mb-6">
+          Toen ik een jaar of vijftien was, bouwde ik mijn eigen website met HTML en CSS. Die interesse is
+          sindsdien alleen maar gegroeid. Tegenwoordig vind ik vooral webdesign, gebruiksvriendelijkheid,
+          contentmanagementsystemen en alle kleine details die een website goed laten werken en er mooi
+          uit laten zien interessant.
+        </p>
+        {{/nl}}
+        {{#sv}}
+        <p class="mb-4">
+          Jag har aldrig varit den konstnärliga typen när det gäller att måla eller teckna, men kreativitet
+          finns i många former. Jag har alltid varit intresserad av datorer och av smarta sätt att göra
+          saker enklare. Redan som tonåring letade jag efter genvägar. Varför kopiera och klistra in
+          med musen när man bara kan trycka <kbd>Ctrl</kbd>+<kbd>C</kbd> och <kbd>Ctrl</kbd>+<kbd>V</kbd>?
+        </p>
+        <p class="mb-6">
+          När jag var runt femton byggde jag min egen webbplats med HTML och CSS. Det intresset har bara
+          vuxit sedan dess. Idag är jag särskilt intresserad av webbdesign, användbarhet,
+          publiceringssystem och alla små detaljer som gör att en webbplats fungerar bra och ser bra ut.
+        </p>
+        {{/sv}}
+          <a href="{{route 'digital.html'}}" class="split__cta">{{t en="Visit Digital Adventures" nl="Naar Digitale avonturen" sv="Till Digitala äventyr"}} →</a>
         </div>
       </article>
     </div>
@@ -92,22 +177,34 @@
   <section class="bg-general-soft py-20" aria-labelledby="travel-title">
     <div class="max-w-5xl mx-auto px-6">
       <div class="max-w-3xl">
-        <p class="pixel-label text-general-strong mb-3">Exploring new places</p>
-        <h2 id="travel-title" class="text-3xl font-bold mb-6">Where I've been</h2>
+        <p class="pixel-label text-general-strong mb-3">{{t en="Exploring new places" nl="Nieuwe plekken ontdekken" sv="Upptäcka nya platser"}}</p>
+        <h2 id="travel-title" class="text-3xl font-bold mb-6">{{t en="Where I've been" nl="Waar ik ben geweest" sv="Där jag har varit"}}</h2>
         <p class="text-lg leading-relaxed mb-10">
+          {{#en}}
           I also love to travel. Discovering new surroundings and trying food I've never had before
           is one of my favourite things to do. On the map below you can see some of the places I've
           been so far: {{placeCount}} places in {{countryCount}} countries.
+          {{/en}}
+          {{#nl}}
+          Ik reis ook heel graag. Een nieuwe omgeving ontdekken en eten proeven dat ik nog nooit heb gehad,
+          vind ik een van de leukste dingen die er zijn. Op de kaart hieronder zie je een aantal plekken
+          waar ik tot nu toe ben geweest: {{placeCount}} plaatsen in {{countryCount}} landen.
+          {{/nl}}
+          {{#sv}}
+          Jag älskar också att resa. Att upptäcka nya miljöer och smaka mat jag aldrig har ätit förut
+          är bland det roligaste jag vet. På kartan nedan ser du några av platserna jag har besökt
+          hittills: {{placeCount}} platser i {{countryCount}} länder.
+          {{/sv}}
         </p>
       </div>
 
       <figure class="map-card">
         {{> map-world}}
-        <figcaption class="map-card__caption">Tap or hover over a dot to see the place.</figcaption>
+        <figcaption class="map-card__caption">{{t en="Tap or hover over a dot to see the place." nl="Tik op een stip of ga er met je muis overheen om de plek te zien." sv="Tryck på en prick eller håll muspekaren över den för att se platsen."}}</figcaption>
       </figure>
 
       <details class="place-list">
-        <summary>Show all places as a list</summary>
+        <summary>{{t en="Show all places as a list" nl="Toon alle plekken als lijst" sv="Visa alla platser som en lista"}}</summary>
         <dl class="place-list__grid">
           {{#each placesByCountry}}
             <div>
@@ -120,16 +217,14 @@
 
       <div class="roadtrip">
         <div class="roadtrip__text">
-          <p class="pixel-label text-general-strong mb-3">Road trip</p>
+          <p class="pixel-label text-general-strong mb-3">{{t en="Road trip" nl="Roadtrip" sv="Bilresa"}}</p>
           <h3 class="text-2xl font-bold mb-4">{{roadTrip.title}}</h3>
           <p class="leading-relaxed mb-6">
-            One of our biggest adventures was a month-long road trip through the United States,
-            from San Francisco to Las Vegas and the Grand Canyon, up to Yellowstone and Glacier,
-            and back down along the coast.
+            {{t en="One of our biggest adventures was a month-long road trip through the United States, from San Francisco to Las Vegas and the Grand Canyon, up to Yellowstone and Glacier, and back down along the coast." nl="Een van onze grootste avonturen was een roadtrip van een maand door de Verenigde Staten: van San Francisco naar Las Vegas en de Grand Canyon, omhoog naar Yellowstone en Glacier, en langs de kust weer terug." sv="Ett av våra största äventyr var en månadslång bilresa genom USA: från San Francisco till Las Vegas och Grand Canyon, upp till Yellowstone och Glacier, och sedan tillbaka längs kusten."}}
           </p>
           <p class="roadtrip__legend">
-            <span class="roadtrip__key roadtrip__key--stop"></span> Stop along the route
-            <span class="roadtrip__key roadtrip__key--sight"></span> Sight along the way
+            <span class="roadtrip__key roadtrip__key--stop"></span> {{t en="Stop along the route" nl="Stop op de route" sv="Stopp längs vägen"}}
+            <span class="roadtrip__key roadtrip__key--sight"></span> {{t en="Sight along the way" nl="Bezienswaardigheid onderweg" sv="Sevärdhet på vägen"}}
           </p>
           <ol class="roadtrip__stops">
             {{#each roadTrip.stops}}<li>{{this}}</li>{{/each}}
@@ -144,8 +239,9 @@
 
   <!-- Professional background -->
   <section class="max-w-3xl mx-auto px-6 py-20">
-    <p class="pixel-label text-general-strong mb-3">My professional background</p>
-    <h2 class="text-3xl font-bold mb-6">From social work to web design</h2>
+    <p class="pixel-label text-general-strong mb-3">{{t en="My professional background" nl="Mijn werkervaring" sv="Min yrkesbakgrund"}}</p>
+    <h2 class="text-3xl font-bold mb-6">{{t en="From social work to web design" nl="Van maatschappelijk werk naar webdesign" sv="Från socialt arbete till webbdesign"}}</h2>
+    {{#en}}
     <p class="text-lg leading-relaxed mb-4">
       After studying Social Work in the Netherlands, I worked for around ten years as a Social
       Support Advisor (in Dutch: Wmo consultant) for Dutch municipalities, helping residents get
@@ -171,21 +267,87 @@
       You can read more about my digital interests and projects in
       <a href="{{route 'digital.html'}}" class="font-semibold text-general-strong underline underline-offset-4">Digital Adventures</a>.
     </p>
+    {{/en}}
+    {{#nl}}
+    <p class="text-lg leading-relaxed mb-4">
+      Na mijn studie Maatschappelijk Werk en Dienstverlening heb ik ongeveer tien jaar als
+      Wmo-consulent gewerkt voor Nederlandse gemeenten. Ik hielp inwoners aan ondersteuning
+      vanuit de Wet maatschappelijke ondersteuning.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Ik ging bij mensen thuis langs om hun situatie te begrijpen en te bepalen of ze in aanmerking
+      kwamen voor praktische of psychosociale ondersteuning. Het was mooi werk, en ik vond het echt
+      fijn om mensen te helpen de ondersteuning te vinden die ze nodig hadden.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Tegelijk voelde ik me steeds meer aangetrokken tot de wereld van IT. Toen ik nog in Nederland
+      woonde, volgde ik bij Centric een cursus systeembeheer als eerste stap richting een
+      baan in de IT.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Toen nam het leven een andere afslag en verhuisden we naar Zweden! Mijn loopbaan maakte een
+      onverwachte omweg, maar mijn interesse in techniek en digitale creativiteit is nooit verdwenen.
+      Op dit moment rond ik een stage af als webdesigner en webdeveloper, en ik ben op zoek naar een
+      leuke nieuwe uitdaging waarin ik die interesse kwijt kan.
+    </p>
+    <p class="text-lg leading-relaxed">
+      Meer over mijn digitale interesses en projecten lees je bij
+      <a href="{{route 'digital.html'}}" class="font-semibold text-general-strong underline underline-offset-4">Digitale avonturen</a>.
+    </p>
+    {{/nl}}
+    {{#sv}}
+    <p class="text-lg leading-relaxed mb-4">
+      Efter att ha studerat socialt arbete i Nederländerna arbetade jag i ungefär tio år som
+      biståndshandläggare (på nederländska: Wmo-consulent) åt nederländska kommuner, där jag hjälpte
+      invånare att få stöd enligt den nederländska lagen om socialt stöd.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Jag besökte människor i deras hem för att förstå deras situation och bedöma om de hade rätt till
+      praktiskt eller psykosocialt stöd. Det var ett givande arbete, och jag tyckte verkligen om att
+      hjälpa människor att hitta det stöd de behövde.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Samtidigt drogs jag mer och mer till IT-världen. Medan jag fortfarande bodde i Nederländerna
+      gick jag en kurs i systemförvaltning hos Centric, som ett första steg mot en karriär inom IT.
+    </p>
+    <p class="text-lg leading-relaxed mb-4">
+      Sedan tog livet en annan vändning och vi flyttade till Sverige! Min karriär tog en oväntad
+      omväg, men mitt intresse för teknik och digital kreativitet försvann aldrig. Just nu avslutar
+      jag en praktik som webbdesigner och webbutvecklare, och jag söker en rolig ny utmaning där jag
+      kan använda det intresset.
+    </p>
+    <p class="text-lg leading-relaxed">
+      Du kan läsa mer om mina digitala intressen och projekt under
+      <a href="{{route 'digital.html'}}" class="font-semibold text-general-strong underline underline-offset-4">Digitala äventyr</a>.
+    </p>
+    {{/sv}}
   </section>
 
   <!-- Closing -->
   <section class="bg-general-soft py-16">
     <div class="max-w-3xl mx-auto px-6 text-center">
-      <p class="pixel-label text-general-strong mb-3">Always curious</p>
+      <p class="pixel-label text-general-strong mb-3">{{t en="Always curious" nl="Altijd nieuwsgierig" sv="Alltid nyfiken"}}</p>
       <p class="text-lg leading-relaxed mb-4">
+        {{#en}}
         Whether it's a new recipe, a new corner of Sweden or a new idea for a website, I love learning
         and exploring. That's really what this website is about: a place to share the things I enjoy,
         the things I make and the adventures along the way.
+        {{/en}}
+        {{#nl}}
+        Of het nu gaat om een nieuw recept, een nieuw stukje Zweden of een nieuw idee voor een website:
+        ik leer en ontdek graag. Daar draait deze website eigenlijk om: een plek om te delen wat ik leuk
+        vind, wat ik maak en de avonturen onderweg.
+        {{/nl}}
+        {{#sv}}
+        Oavsett om det är ett nytt recept, en ny del av Sverige eller en ny idé till en webbplats, så
+        älskar jag att lära mig och utforska. Det är egentligen vad den här webbplatsen handlar om: en
+        plats där jag delar det jag gillar, det jag skapar och äventyren på vägen.
+        {{/sv}}
       </p>
-      <p class="text-lg leading-relaxed mb-8">Welcome to my little corner of the internet!</p>
+      <p class="text-lg leading-relaxed mb-8">{{t en="Welcome to my little corner of the internet!" nl="Welkom in mijn kleine hoekje van het internet!" sv="Välkommen till mitt lilla hörn av internet!"}}</p>
       <a href="{{route 'contact.html'}}"
          class="inline-block bg-general text-ink font-semibold px-6 py-3 rounded-full hover:bg-general-strong hover:text-white transition">
-        Get in touch
+        {{t en="Get in touch" nl="Neem contact op" sv="Hör av dig"}}
       </a>
     </div>
   </section>
