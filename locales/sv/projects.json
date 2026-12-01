@@ -1,0 +1,80 @@
+{
+  "funeral-home": {
+    "sector": "Begravningsbyrå",
+    "region": "Småland",
+    "title": "Lugn och omtanke, för familjer i en svår tid",
+    "summary": "En webbplats för en auktoriserad, familjeägd begravningsbyrå. De som besöker sidan är ofta i sorg, så allt skulle kännas lugnt, varmt och lätt att följa.",
+    "look": "Mjukt blågrått och varma sandtoner, en elegant serif till rubrikerna och en ren sans-serif till brödtexten. Ett disigt, ljust foto högst upp, rundade knappar och enkla linjeikoner. Mycket luft, så att ingenting känns stressigt.",
+    "did": [
+      "Designade och byggde hela webbplatsen i WordPress med Elementor",
+      "Strukturerade mycket innehåll i tydliga delar: vad man gör när någon har dött, begravningen, gäster, produkter och juridisk hjälp",
+      "Kopplade ihop flera externa tjänster, som dödsannonser, minnessidor där besökare kan tända ett ljus och begravningsplanering på nätet",
+      "En kort guide i tre steg för frågan alla har först: var börjar jag?"
+    ],
+    "highlight": "Kopplingarna till externa tjänster, så att familjer hittar dödsannonser, minnessidor och planeringsverktyg på ett lugnt ställe.",
+    "tags": ["WordPress", "Elementor", "Integrationer", "UX"]
+  },
+  "industrial-flooring": {
+    "sector": "Företag inom industrigolv",
+    "region": "Västsverige",
+    "title": "Varje bild vald och skapad av mig",
+    "summary": "En webbplats för ett företag som lägger epoxigolv, ESD-golv och fogfria golv för industri, lager och verkstäder.",
+    "look": "Kraftfullt och robust: ett djupblått, blankt epoxigolv över hela bredden med en orange säkerhetslinje rakt igenom. Ett kraftigt, tekniskt typsnitt i rubrikerna, orange och marinblått som huvudfärger och ett bildspel med alla typer av golv.",
+    "did": [
+      "Designade och byggde webbplatsen i WordPress med Elementor",
+      "Skapade och valde allt bildmaterial själv, en blandning av AI-bilder och noga utvalda stockfoton, eftersom det bortsett från ett porträtt inte fanns några egna bilder",
+      "Tio tjänstesidor, en för varje typ av golv, plus en kort lista med fördelar och ikoner",
+      "Telefonnummer och kontaktknapp alltid nära till hands"
+    ],
+    "highlight": "Utan egna bilder skapade och valde jag varje bild, så att hela webbplatsen ändå känns som ett starkt varumärke.",
+    "tags": ["WordPress", "Elementor", "AI-bilder", "Visuell design"]
+  },
+  "precision-engineering": {
+    "sector": "Precisionsmekaniskt företag",
+    "region": "Stockholmsområdet",
+    "title": "Byggd med AI, på svenska och engelska",
+    "summary": "En webbplats för ett företag som sedan 1960-talet svarvar och fräser små, komplexa metalldetaljer i serie.",
+    "look": "Mörkt och precist: svarta bakgrunder, skarpa cyanblå accenter och stora, kraftfulla rubriker som blandar tunna och feta snitt. Närbilder på blanka metalldetaljer och nyckeltal (storlekar, ISO-certifikat) i en prydlig rad.",
+    "did": [
+      "Byggde hela webbplatsen med hjälp av Claude (AI)",
+      "Gjorde den på både svenska och engelska, med WPML",
+      "Förvandlade teamets porträttfoton till tekniska ritningar med AI, med en skanningslinje som visar det riktiga fotot (prova här med mitt eget porträtt)",
+      "En lista över branscher där varje bild tonas in, går från grått till färg och zoomar in lite"
+    ],
+    "highlight": "De tecknade porträtten som förvandlas till ett riktigt foto, som om de skannas: en detalj som passar ett tekniskt företag.",
+    "tags": ["WordPress", "AI", "WPML", "Effekter"]
+  },
+  "measurement-lab": {
+    "sector": "Företag inom mätteknik",
+    "region": "Småland",
+    "title": "En laserstil som passar mätning",
+    "summary": "En webbplats för ett företag som arbetar med 3D-mätning, laserskanning och mätkonsultation för tillverkningsindustrin.",
+    "look": "Mörk marinblå med ett starkt lasergrönt. Tunna hörnklamrar ramar in etiketter som sökaren i ett mätinstrument. Stora siffror (års erfarenhet, utförda uppdrag, temperaturen i mätrummet) och en tydlig process steg för steg, från detalj till mätrapport.",
+    "did": [
+      "Designade och byggde webbplatsen i WordPress med Elementor",
+      "En grön linje under sidhuvudet som växer åt höger medan man scrollar nedåt",
+      "En tidslinje på Om oss-sidan som fylls i medan man scrollar (min egen version finns under Vad jag gör)",
+      "Sidor för varje tjänst och all mätutrustning, med exakta specifikationer",
+      "Hjälpte till att översätta webbplatsen till engelska med WPML"
+    ],
+    "highlight": "Detaljerna i laserstil: scroll-linjen, hörnklamrarna och tidslinjen känns alla som mätning.",
+    "tags": ["WordPress", "Elementor", "Scrolleffekter", "WPML"],
+    "videoAlt": "En lodrät tidslinje med årtal; linjen växer och prickarna fylls i medan man scrollar"
+  },
+  "sheet-metal": {
+    "sector": "Plåttillverkare",
+    "region": "Småland",
+    "title": "En skuren kant, i guld och grafit",
+    "summary": "En helt förnyad webbplats för en plåttillverkare som började som smedja på 1940-talet och idag arbetar med laserskärning, bockning, robotsvetsning och pulverlackering.",
+    "look": "Mörk grafit med varma guldaccenter och en stark, modern sans-serif. Logotypen har en avskuren kant, och den formen tog jag tillbaka över hela webbplatsen: bilder med ett avskuret hörn och en tunn guldlinje, och en sned linje som delar kontaktblocket i text och en knapp på ena sidan och ett foto på den andra. Högst upp en video från verkstaden med viktiga årtal och certifikat på rad.",
+    "did": [
+      "Förnyade hela webbplatsen i WordPress med Elementor, från startsida till tjänstesidor",
+      "Tog den skurna kanten från logotypen och använde den som designdetalj över hela webbplatsen",
+      "En scrollbar i guld på svart",
+      "En Om oss-sida där företagets historia berättas med ett svartvitt arkivfoto i en guldram med skuren kant",
+      "Hjälpte till att översätta webbplatsen till engelska med WPML"
+    ],
+    "highlight": "Den skurna kanten från logotypen som återkommer överallt, i bilderna, guldlinjerna och det sneda kontaktblocket. Och historien på Om oss-sidan, som jag är stolt över.",
+    "tags": ["WordPress", "Elementor", "WPML", "Visuell design"]
+  }
+}

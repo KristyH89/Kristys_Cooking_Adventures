@@ -1,0 +1,26 @@
+{
+  "baking-desserts": {
+    "title": "Bakning & efterrätter",
+    "description": "Sötsaker, klassiska bakverk och festliga favoriter. Klicka på ett recept för att se hela instruktionen."
+  },
+  "easy": {
+    "title": "Enkla recept",
+    "description": "Enkla recept som inte kräver mycket arbete, även om de ibland får stå en stund i ugnen. Som mamma till små barn har jag inte alltid orken att laga avancerade middagar, men jag försöker ändå ge mina barn (någorlunda) nyttig och varierad mat. De här enkla recepten hjälper mig med det."
+  },
+  "main-dishes": {
+    "title": "Huvudrätter",
+    "description": "Mättande måltider, tröstande klassiker och smakrika rätter."
+  },
+  "quick-easy": {
+    "title": "Snabbt & enkelt",
+    "description": "Snabba, goda måltider utan krångel. Ibland har jag helt enkelt inte tid eller ork att lägga mycket energi på matlagningen, men jag vill ändå servera något gott utan att stå länge i köket. De här recepten går snabbt att laga, är lätta att följa och passar perfekt en stressig dag."
+  },
+  "slow-special": {
+    "title": "Långkok & festmat",
+    "description": "Långkokta rätter med djup och mycket smak."
+  },
+  "wild-game": {
+    "title": "Vilt",
+    "description": "Rustika, fylliga och smakrika rätter med vilt."
+  }
+}

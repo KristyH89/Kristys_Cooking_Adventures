@@ -1,0 +1,31 @@
+{
+  "_comment": "Swedish names for places.json. Only names that are spelled differently in Swedish are listed; the rest stay as in places.json.",
+  "roadTripTitle": "En månad på vägarna i västra USA",
+  "countries": {
+    "Austria": "Österrike",
+    "Belgium": "Belgien",
+    "Cape Verde": "Kap Verde",
+    "Denmark": "Danmark",
+    "Germany": "Tyskland",
+    "Greece": "Grekland",
+    "Hungary": "Ungern",
+    "Italy": "Italien",
+    "North Macedonia": "Nordmakedonien",
+    "Slovenia": "Slovenien",
+    "Spain": "Spanien",
+    "Sweden": "Sverige",
+    "Switzerland": "Schweiz",
+    "Turkey": "Turkiet",
+    "United States": "USA"
+  },
+  "names": {
+    "Zurich": "Zürich",
+    "Rome": "Rom",
+    "Vienna": "Wien",
+    "Cologne": "Köln",
+    "Copenhagen": "Köpenhamn",
+    "Gothenburg": "Göteborg",
+    "Antwerp": "Antwerpen",
+    "Izmir": "İzmir"
+  }
+}

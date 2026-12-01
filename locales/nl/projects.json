@@ -1,0 +1,80 @@
+{
+  "funeral-home": {
+    "sector": "Uitvaartonderneming",
+    "region": "Småland",
+    "title": "Rustig en zorgzaam, voor families in een moeilijke tijd",
+    "summary": "Een website voor een erkende uitvaartonderneming en familiebedrijf. Bezoekers zijn vaak in rouw, dus alles moest rustig, warm en makkelijk te volgen aanvoelen.",
+    "look": "Zacht blauwgrijs en warme zandtinten, een elegante schreefletter voor de koppen en een strakke schreefloze letter om te lezen. Een mistige, lichte foto bovenaan, afgeronde knoppen en eenvoudige lijniconen. Veel witruimte, zodat niets gehaast aanvoelt.",
+    "did": [
+      "De hele site ontworpen en gebouwd in WordPress met Elementor",
+      "Veel inhoud opgedeeld in duidelijke onderdelen: wat te doen na een overlijden, de uitvaart, gasten, producten en juridische hulp",
+      "Meerdere externe diensten gekoppeld, zoals overlijdensberichten, herdenkingspagina's waar bezoekers een kaarsje kunnen aansteken en online uitvaartplanning",
+      "Een korte gids in drie stappen voor de vraag die iedereen als eerste heeft: waar begin ik?"
+    ],
+    "highlight": "De koppelingen met externe diensten, zodat families overlijdensberichten, herdenkingspagina's en planningstools op één rustige plek vinden.",
+    "tags": ["WordPress", "Elementor", "Koppelingen", "UX"]
+  },
+  "industrial-flooring": {
+    "sector": "Bedrijf in industriële vloeren",
+    "region": "West-Zweden",
+    "title": "Elk beeld door mij gekozen en gemaakt",
+    "summary": "Een website voor een bedrijf dat epoxy-, ESD- en naadloze vloeren legt voor industrie, magazijnen en werkplaatsen.",
+    "look": "Stoer en robuust: een diepblauwe, glanzende epoxyvloer over de volle breedte met een oranje veiligheidslijn erdoorheen. Een stevige, technische displayletter, oranje en marineblauw als hoofdkleuren, en een slider met alle soorten vloeren.",
+    "did": [
+      "De site ontworpen en gebouwd in WordPress met Elementor",
+      "Alle beelden zelf gemaakt en gekozen, een mix van AI-beelden en zorgvuldig uitgezochte stockfoto's, omdat er behalve een portret geen eigen foto's waren",
+      "Tien dienstpagina's, één voor elk type vloer, plus een korte lijst met voordelen en iconen",
+      "Telefoonnummer en contactknop altijd binnen handbereik"
+    ],
+    "highlight": "Zonder eigen foto's heb ik elk beeld gemaakt en uitgekozen, zodat de hele site toch voelt als één sterk merk.",
+    "tags": ["WordPress", "Elementor", "AI-beelden", "Visueel ontwerp"]
+  },
+  "precision-engineering": {
+    "sector": "Precisiebedrijf in metaal",
+    "region": "Regio Stockholm",
+    "title": "Gebouwd met AI, in het Zweeds en Engels",
+    "summary": "Een website voor een bedrijf dat sinds de jaren zestig kleine, complexe metalen onderdelen in serie draait en freest.",
+    "look": "Donker en precies: zwarte achtergronden, scherpe cyaan accenten en grote, krachtige koppen die dunne en dikke letters mengen. Close-upfoto's van glanzende metalen onderdelen, en kerncijfers (maten, ISO-certificaten) in een strakke strook.",
+    "did": [
+      "De complete site gebouwd met hulp van Claude (AI)",
+      "Gemaakt in het Zweeds en het Engels, met WPML",
+      "De portretfoto's van het team met AI omgezet in technische tekeningen, met een scanlijn die de echte foto onthult (probeer het hier met mijn eigen portret)",
+      "Een lijst met branches waarbij elke afbeelding infadet, van grijs naar kleur gaat en een beetje inzoomt"
+    ],
+    "highlight": "De getekende portretten die veranderen in een echte foto, alsof ze gescand worden: een detail dat past bij een technisch bedrijf.",
+    "tags": ["WordPress", "AI", "WPML", "Effecten"]
+  },
+  "measurement-lab": {
+    "sector": "Bedrijf in meettechniek",
+    "region": "Småland",
+    "title": "Een laserstijl die past bij meten",
+    "summary": "Een website voor een bedrijf dat 3D-metingen, laserscanning en meetadvies doet voor de maakindustrie.",
+    "look": "Donker marineblauw met een fel lasergroen. Dunne hoekhaken omlijsten labels zoals de zoeker van een meetinstrument. Grote cijfers (jaren ervaring, uitgevoerde opdrachten, temperatuur van de meetruimte) en een duidelijk stappenplan van onderdeel tot meetrapport.",
+    "did": [
+      "De site ontworpen en gebouwd in WordPress met Elementor",
+      "Een groene lijn onder de header die naar rechts groeit terwijl je naar beneden scrolt",
+      "Een tijdlijn op de Over ons-pagina die zich vult terwijl je scrolt (mijn eigen versie staat bij Wat ik doe)",
+      "Pagina's voor elke dienst en alle meetapparatuur, met exacte specificaties",
+      "Geholpen de site naar het Engels te vertalen met WPML"
+    ],
+    "highlight": "De details in laserstijl: de scrollijn, de hoekhaken en de tijdlijn voelen allemaal als meten.",
+    "tags": ["WordPress", "Elementor", "Scrolleffecten", "WPML"],
+    "videoAlt": "Een verticale tijdlijn met jaartallen; de lijn groeit en de stippen vullen zich terwijl je scrolt"
+  },
+  "sheet-metal": {
+    "sector": "Plaatwerkbedrijf",
+    "region": "Småland",
+    "title": "Een snijrand, in goud en grafiet",
+    "summary": "Een complete vernieuwing van de website van een plaatwerkbedrijf dat in de jaren veertig begon als smederij en nu lasersnijdt, kant, robotlast en poedercoat.",
+    "look": "Donker grafiet met warme gouden accenten en een sterke, moderne schreefloze letter. Het logo heeft een schuin afgesneden hoek, en die vorm heb ik door de hele site laten terugkomen: foto's met een afgesneden hoek en een dunne gouden lijn, en een schuine lijn die het contactblok verdeelt in tekst en een knop aan de ene kant en een foto aan de andere. Bovenaan een video uit de werkplaats met belangrijke jaartallen en certificaten op een rij.",
+    "did": [
+      "De hele website vernieuwd in WordPress met Elementor, van startpagina tot dienstpagina's",
+      "De snijrand uit het logo gebruikt als ontwerpdetail door de hele site",
+      "Een gouden scrollbalk op zwart",
+      "Een Over ons-pagina waar de bedrijfsgeschiedenis wordt verteld met een zwart-witte archieffoto in een gouden lijst met snijrand",
+      "Geholpen de site naar het Engels te vertalen met WPML"
+    ],
+    "highlight": "De snijrand uit het logo die overal terugkomt, in de foto's, de gouden lijnen en het schuine contactblok. En de geschiedenis op de Over ons-pagina, waar ik trots op ben.",
+    "tags": ["WordPress", "Elementor", "WPML", "Visueel ontwerp"]
+  }
+}

@@ -1,0 +1,961 @@
+{
+  "_comment": "Dutch translations of recipes.json, per recipe slug. Only text fields; a field here replaces the English one. Lists must have the same number of items as in recipes.json (checked by scripts/check-translations.js).",
+  "rhubarb-cake": {
+    "title": "Griekse yoghurtcake met rabarber (of appelvariant)",
+    "imageAlt": "Rabarbercake",
+    "ingredients": [
+      "250 g Griekse yoghurt",
+      "75 g olijfolie",
+      "2 eieren",
+      "Rasp van 1 citroen",
+      "1 tl vanille-extract",
+      "250 g witte suiker",
+      "225 g bloem",
+      "2 tl bakpoeder",
+      "Snufje zout",
+      "300 g rabarber (of appels)",
+      "1 el rietsuiker"
+    ],
+    "optional": {
+      "label": "OPTIONEEL: APPELVARIANT",
+      "items": [
+        "1–2 appels, geschild en in plakjes"
+      ]
+    },
+    "steps": [
+      "Verwarm de oven voor op 175°C.",
+      "Bekleed of vet een cakevorm in.",
+      "Meng yoghurt + olijfolie + eieren + citroenrasp + vanille + suiker TOT het glad is.",
+      "Meng in een aparte kom: bloem + bakpoeder + zout.",
+      "Voeg de droge ingrediënten toe aan het natte mengsel. Roer TOT alles goed gemengd is.",
+      "Maak de rabarber/appels schoon.",
+      "Leg beslag en fruit in 3 lagen, eindig met fruit bovenop.",
+      "Strooi de rietsuiker erover.",
+      "Bak 55–60 minuten TOT er niets meer aan een prikker blijft plakken.",
+      "Laat kort afkoelen in de vorm. Laat daarna helemaal afkoelen op een rooster.",
+      "Bestuif met poedersuiker voor het serveren."
+    ],
+    "output": "Een smeuïge Griekse yoghurtcake met frisse rabarber of zoete appel, licht gekaramelliseerd aan de bovenkant en perfect bij koffie of thee.",
+    "tip": "Wissel het fruit af met de seizoenen: rabarber in de lente, bessen in de zomer, appel/peer met kaneel in de herfst."
+  },
+  "noodles": {
+    "title": "Makkelijke & snelle noedels",
+    "imageAlt": "Makkelijke snelle noedels",
+    "ingredients": [
+      "Diepvriesgehaktballetjes (of een andere eiwitbron: roerei, gebakken ei, gekookt ei)",
+      "500 g diepvriesgroentemix (voor 2 personen)",
+      "Kruiden naar smaak: paprikapoeder, knoflookpoeder, uienpoeder, gemberpoeder, kerriepoeder",
+      "Sweet chilisaus",
+      "Ketjap manis (of andere vloeibare kruiden/sauzen die je lekker vindt)",
+      "Noedels (hoeveelheid naar trek)",
+      "Bakolie"
+    ],
+    "optional": {
+      "label": "OPTIONEEL",
+      "items": [
+        "Bestrooi met sesamzaadjes voor extra smaak en bite."
+      ]
+    },
+    "steps": [
+      "Verhit een beetje olie in een pan.",
+      "Voeg de diepvriesgehaktballetjes en de diepvriesgroenten toe.",
+      "Bak tot alles warm is en licht gebruind.",
+      "Breng op smaak met je favoriete kruiden: paprika, knoflook, ui, gember, kerrie enzovoort.",
+      "Doe de gewenste hoeveelheid noedels in een grote kom.",
+      "Kook water en giet het over de noedels. Laat een paar minuten staan (afhankelijk van het soort noedels). Laat goed uitlekken.",
+      "Voeg sweet chilisaus en ketjap manis toe aan de groenten en gehaktballetjes. Meng goed.",
+      "Meng de noedels met het groentemengsel. Roer goed tot alles bedekt is."
+    ],
+    "output": "Een snel, flexibel noedelgerecht vol groenten en smaak, perfect voor drukke dagen en makkelijk aan te passen met wat je in huis hebt."
+  },
+  "Gevulde-speculaas": {
+    "title": "Gevulde speculaas",
+    "imageAlt": "Gevulde speculaas",
+    "ingredients": [
+      "250 g bloem",
+      "150 g lichtbruine basterdsuiker",
+      "125 g ongezouten roomboter",
+      "10 g speculaaskruiden",
+      "1 tl bakpoeder",
+      "Snufje zout",
+      "25 ml melk",
+      "125 g amandelen",
+      "125 g kristalsuiker",
+      "Rasp van ½ biologische citroen",
+      "1 eiwit",
+      "20–25 hele amandelen",
+      "1 eidooier",
+      "1 el melk of slagroom"
+    ],
+    "optional": {
+      "label": "OPTIONEEL: zelfgemaakte speculaaskruiden",
+      "items": [
+        "8 el kaneel",
+        "2 el nootmuskaat",
+        "2 el gemalen kruidnagel",
+        "1 el gember",
+        "2 tl foelie",
+        "2 tl kardemom"
+      ]
+    },
+    "steps": [
+      "Meng bloem + suiker + boter + speculaaskruiden + bakpoeder + zout + melk. Kneed TOT er een samenhangend deeg ontstaat. Laat ≥ 30 minuten opstijven in de koelkast.",
+      "Maal de amandelen fijn in de keukenmachine. Voeg suiker + citroenrasp + eiwit toe. Maal TOT er amandelspijs ontstaat.",
+      "Verwarm de oven voor op 180°C. Vet een bakvorm in.",
+      "Verdeel het deeg in 2 gelijke delen. Rol het eerste deel uit en leg het als bodem in de vorm.",
+      "Verdeel de amandelspijs gelijkmatig.",
+      "Rol het tweede deel uit. Leg het over de vulling. Druk de randen goed aan.",
+      "Klop eidooier + melk los. Bestrijk de bovenkant. Leg de hele amandelen erop. Bestrijk nog een keer.",
+      "Bak 40 minuten op 180°C. Laat helemaal afkoelen voor je hem aansnijdt."
+    ],
+    "output": "Goudbruine, gekruide speculaas met een zachte amandelvulling. Het lekkerst als hij helemaal is afgekoeld voor je hem snijdt."
+  },
+  "healthier-mac-and-cheese": {
+    "title": "Gezondere macaroni met kaas",
+    "imageAlt": "Gezondere macaroni met kaas",
+    "ingredients": [
+      "250 g volkorenpasta (of gewone pasta)",
+      "30 g ongezouten roomboter",
+      "30 g bloem",
+      "500 ml melk",
+      "150 g geraspte cheddar",
+      "100 g kruidenroomkaas",
+      "Zout en zwarte peper naar smaak",
+      "1 rode paprika, in blokjes",
+      "2 wortels, geraspt of fijngesneden",
+      "150 g champignons, in plakjes",
+      "100 g spinazie, gehakt, of diepvriesspinazie",
+      "1 courgette, in blokjes"
+    ],
+    "optional": {
+      "label": "OPTIONEEL",
+      "items": [
+        "Extra geraspte kaas om over te strooien",
+        "Verse peterselie als garnering"
+      ]
+    },
+    "steps": [
+      "Breng een grote pan water met zout aan de kook. Kook de pasta volgens de verpakking. Giet af en zet apart.",
+      "Verhit een grote pan op middelhoog vuur. Voeg paprika + wortel + champignons + courgette toe. Bak TOT de groenten zacht en licht gebruind zijn.",
+      "Voeg de spinazie toe. Bak TOT die geslonken is. Zet de groenten apart.",
+      "Smelt de boter in een steelpan. Voeg de bloem toe. Blijf 1–2 minuten roeren met een garde.",
+      "Voeg al roerend beetje bij beetje de melk toe. Laat koken TOT de saus dikker wordt.",
+      "Voeg cheddar + kruidenroomkaas toe. Roer TOT de saus glad en romig is.",
+      "Breng op smaak met zout en zwarte peper.",
+      "Meng pasta + groenten + kaassaus. Roer TOT alles goed bedekt is.",
+      "OPTIONEEL: Doe het mengsel in een ovenschaal. Strooi er extra geraspte kaas over. Bak 15–20 minuten op 200°C TOT de bovenkant goudbruin is.",
+      "Garneer met verse peterselie voor het serveren."
+    ],
+    "output": "Romige macaroni met kaas vol groenten. Een gezondere versie van comfortfood, met extra smaak, vezels en voedingsstoffen."
+  },
+  "homemade-kebab-and-pita": {
+    "title": "Zelfgemaakte elandkebab (knapperige kebabreepjes uit de oven)",
+    "imageAlt": "Zelfgemaakte elandkebab",
+    "ingredients": [
+      "500 g elandgehakt (of rundergehakt als alternatief)",
+      "1 el paprikapoeder",
+      "1 el uienpoeder",
+      "1 el knoflookpoeder",
+      "1 tl zwarte peper",
+      "1 tl zout",
+      "1 tl komijn",
+      "1 tl oregano",
+      "1/2 tl chilipoeder (optioneel)"
+    ],
+    "optional": {
+      "label": "OPTIONELE EXTRA'S",
+      "items": [
+        "Voeg 1 el yoghurt toe voor een zachtere structuur.",
+        "Voeg 1 el olie toe voor een vollere smaak.",
+        "Gebruik lamsgehakt voor kebab in döner-stijl."
+      ]
+    },
+    "steps": [
+      "Verwarm de oven voor op 175°C.",
+      "Doe het elandgehakt (of rundergehakt) in een kom. Voeg alle kruiden toe. Meng TOT alles goed gemengd en glad is.",
+      "Vorm het mengsel TOT een stevig, compact brood. Leg het op een bakplaat.",
+      "Bak 25 minuten op 175°C. Haal uit de oven. Laat 10 minuten rusten.",
+      "Snijd het gehaktbrood in heel dunne reepjes. Zet de oven hoger, op 225°C.",
+      "Verdeel de reepjes over een bakplaat. Bak 5–10 minuten TOT ze knapperig en bruin zijn."
+    ],
+    "output": "Knapperige, smaakvolle zelfgemaakte kebabreepjes, perfect voor wraps, pita, bowls of pizza.",
+    "tip": "Serveer in pita of platbrood met sla, tomaat, komkommer, ui, knoflooksaus, kebabsaus of chilisaus."
+  },
+  "homemade-quarkpizza": {
+    "title": "Pizzadeeg met kwark (eiwitrijk deeg met 2 hoofdingrediënten)",
+    "imageAlt": "Pizzadeeg met kwark",
+    "ingredients": [
+      "250 g kwark",
+      "250 g bloem",
+      "1 tl bakpoeder",
+      "1/2 tl zout"
+    ],
+    "optional": {
+      "label": "OPTIONELE EXTRA'S",
+      "items": [
+        "Voeg knoflookpoeder of Italiaanse kruiden toe aan het deeg.",
+        "Gebruik volkorenmeel voor extra vezels.",
+        "Maak minipizza's of calzones."
+      ]
+    },
+    "steps": [
+      "Meng kwark + bloem + bakpoeder + zout. Meng TOT er een deeg ontstaat. Kneed kort TOT het glad is.",
+      "Rol het deeg uit tot een pizzabodem. Beleg met saus + toppings naar keuze.",
+      "Bak op 200°C in 15–20 minuten TOT de bodem goudbruin is en de toppings gaar zijn."
+    ],
+    "output": "Een zacht, eiwitrijk pizzadeeg dat in een paar minuten klaar is: geen gist, geen rijstijd, perfect voor een snelle maaltijd."
+  },
+  "kanelbullar": {
+    "title": "Kanelbullar (Zweedse kaneelbroodjes)",
+    "imageAlt": "Kanelbullar",
+    "sections": [
+      {
+        "title": "Deeg",
+        "ingredients": [
+          "500 g bloem",
+          "75 g suiker",
+          "1/2 tl zout",
+          "1 tl kardemom",
+          "25 g verse gist (of 7 g gedroogde gist)",
+          "250 ml melk",
+          "75 g roomboter, zacht"
+        ],
+        "steps": [
+          "Verwarm de melk voorzichtig (niet heet). Los de gist op in de lauwe melk.",
+          "Voeg bloem + suiker + zout + kardemom toe. Meng TOT er een deeg ontstaat.",
+          "Voeg de zachte boter toe. Kneed 8–10 minuten TOT het deeg glad en elastisch is.",
+          "Dek de kom af. Laat 45–60 minuten rijzen TOT het deeg verdubbeld is."
+        ]
+      },
+      {
+        "title": "Vulling",
+        "ingredients": [
+          "75 g roomboter, zacht",
+          "50 g suiker",
+          "2 el kaneel"
+        ],
+        "steps": [
+          "Meng boter + suiker + kaneel TOT een gladde pasta."
+        ]
+      },
+      {
+        "title": "Vormen",
+        "steps": [
+          "Rol het deeg uit TOT een rechthoek. Verdeel de kaneelvulling gelijkmatig.",
+          "Vouw het deeg in drieën (als een brief). Rol het licht uit.",
+          "Snijd het IN repen. Draai elke reep TOT een knoopje.",
+          "Leg ze op een bakplaat. Dek af en laat 30 minuten rijzen."
+        ]
+      },
+      {
+        "title": "Bakken",
+        "ingredients": [
+          "1 ei (om te bestrijken)",
+          "Parelsuiker (optioneel)"
+        ],
+        "steps": [
+          "Verwarm de oven voor op 225°C.",
+          "Bestrijk de broodjes met losgeklopt ei. Bestrooi met parelsuiker.",
+          "Bak 8–10 minuten TOT ze goudbruin zijn."
+        ]
+      }
+    ],
+    "output": "Zachte, luchtige Zweedse kaneelbroodjes met een boterige kaneelvulling en een goudbruine, glanzende bovenkant. Perfect bij de koffie."
+  },
+  "mediterranean-sweet-potato-salad": {
+    "title": "Salade met geroosterde zoete aardappel en kikkererwten",
+    "imageAlt": "Salade met geroosterde zoete aardappel en kikkererwten",
+    "sections": [
+      {
+        "title": "Geroosterde groenten",
+        "ingredients": [
+          "2 zoete aardappels, in blokjes",
+          "1 blik kikkererwten, uitgelekt en afgespoeld",
+          "1 ui, in ringen",
+          "2 el olijfolie",
+          "1 tl paprikapoeder",
+          "1 tl gemalen komijn",
+          "Zout",
+          "Zwarte peper"
+        ],
+        "steps": [
+          "Verwarm de oven voor op 200°C.",
+          "Leg zoete aardappel, kikkererwten en ui op een bakplaat. Besprenkel met olijfolie. Breng op smaak met paprika, komijn, zout en zwarte peper.",
+          "Meng goed zodat alles bedekt is. Rooster 30–40 minuten, halverwege omscheppen, TOT de zoete aardappel zacht en licht gekaramelliseerd is."
+        ]
+      },
+      {
+        "title": "Salade",
+        "ingredients": [
+          "IJsbergsla",
+          "1 paprika, in blokjes",
+          "2 tomaten, in blokjes",
+          "150 g feta, verkruimeld"
+        ],
+        "steps": [
+          "Was en snijd de sla. Snijd paprika en tomaten in blokjes.",
+          "Doe alles in een grote schaal."
+        ]
+      },
+      {
+        "title": "Yoghurtdressing",
+        "ingredients": [
+          "200 g yoghurt naturel",
+          "1 teentje knoflook, fijngehakt, of knoflookpoeder",
+          "1 el citroensap",
+          "1 tl honing (optioneel)",
+          "Zout",
+          "Zwarte peper"
+        ],
+        "steps": [
+          "Meng alle ingrediënten TOT een gladde, romige dressing."
+        ]
+      },
+      {
+        "title": "Samenstellen",
+        "steps": [
+          "Voeg de warme geroosterde groenten toe aan de salade.",
+          "Strooi de verkruimelde feta erover.",
+          "Besprenkel met de yoghurtdressing of serveer die apart."
+        ]
+      }
+    ],
+    "output": "Een kleurrijke, gezonde salade met geroosterde zoete aardappel, knapperige kikkererwten, verse groenten, romige feta en een frisse yoghurtdressing. Perfect als lichte lunch of avondeten."
+  },
+  "nobake-midsommar-tarta": {
+    "title": "Midzomertaart zonder bakken",
+    "imageAlt": "Midzomertaart",
+    "ingredients": [
+      "300 g roomkaas (Philadelphia)",
+      "300 g koude slagroom",
+      "100 g poedersuiker",
+      "1½ tl vanille-extract",
+      "±300 g koekjes",
+      "Volle melk (om in te dopen)",
+      "Spikkels (ter decoratie)"
+    ],
+    "optional": {
+      "label": "OPTIONELE EXTRA",
+      "items": [
+        "Smeer een dun laagje (aardbeien)jam tussen de koekjeslagen.",
+        "Pas de grootte van de taart aan door het aantal koekjes per laag te veranderen."
+      ]
+    },
+    "steps": [
+      "Doe in een grote kom: roomkaas + poedersuiker + vanille-extract + slagroom. Klop TOT er stijve pieken ontstaan. Stop met mixen zodra de room zijn vorm houdt.",
+      "Pak een serveerschaal of taartplateau.",
+      "Voor elke koekjeslaag (4 lagen in totaal): doop elk koekje in melk (≈5 seconden), leg de koekjes neer als bodemlaag en verdeel er een gelijkmatige laag cheesecakeroom over.",
+      "Bestrijk de taart: dek de bovenkant en zijkanten helemaal af met de rest van de room.",
+      "Zet in de koelkast: minstens ≥ 4 uur (liefst een nacht). Voeg de spikkels NOG NIET toe.",
+      "Voor het serveren: haal de taart 30 minuten van tevoren uit de koelkast, versier met spikkels, snijd en serveer."
+    ],
+    "output": "Een zachte, gelaagde koekjestaart zonder bakken, met een romige structuur en koekjeslagen die zacht zijn geworden door de melk.",
+    "storage": [
+      "Afgedekt in de koelkast bewaren.",
+      "Houdbaarheid: 5–7 dagen."
+    ]
+  },
+  "pasta-carbonara": {
+    "title": "Spaghetti carbonara",
+    "imageAlt": "Spaghetti carbonara",
+    "ingredients": [
+      "350 g spaghetti",
+      "150 g pancetta of guanciale, in blokjes",
+      "3 grote eieren",
+      "80 g pecorino romano, geraspt",
+      "80 g Parmezaanse kaas, geraspt",
+      "Zout en zwarte peper"
+    ],
+    "steps": [
+      "Breng een grote pan water met zout aan de kook. Kook de spaghetti TOT hij al dente is.",
+      "Bak ondertussen de pancetta/guanciale in een pan TOT hij knapperig is. Giet het vet NIET af, daar zit de smaak in.",
+      "Klop in een kom: eieren + pecorino + Parmezaanse kaas. Breng royaal op smaak met zwarte peper.",
+      "Giet de pasta af en houd wat kookwater achter. Doe de pasta in de pan met pancetta. Haal de pan van het vuur.",
+      "Roer snel het ei-kaasmengsel erdoor. Voeg een scheutje kookwater toe TOT het romig is. Laat de eieren NIET stollen.",
+      "Breng op smaak met extra peper. Serveer meteen met extra kaas."
+    ],
+    "output": "Een rijke, romige carbonara zonder room: alleen eieren, kaas, kookwater en knapperige pancetta."
+  },
+  "patrch": {
+    "title": "Patrch (Arabisch gerecht met gegrilde aubergine en gekruid gehakt)",
+    "imageAlt": "Patrch (Arabisch gerecht met gegrilde aubergine en gekruid gehakt)",
+    "sections": [
+      {
+        "title": "Auberginebasis",
+        "ingredients": [
+          "2 grote aubergines",
+          "1–2 el citroensap",
+          "2 teentjes knoflook, fijngehakt",
+          "2–3 el dikke Griekse yoghurt",
+          "1–2 el tahin",
+          "Zout naar smaak"
+        ]
+      },
+      {
+        "title": "Gehaktlaag",
+        "ingredients": [
+          "400–500 g lams- of rundergehakt",
+          "1–2 el roomboter of ghee",
+          "2–3 el tomatenpuree",
+          "Zout en zwarte peper naar smaak",
+          "Kruiden (komijn, paprika, kaneel of een Arabische kruidenmix)"
+        ]
+      },
+      {
+        "title": "Topping",
+        "ingredients": [
+          "Handje amandelen, geroosterd of gebakken",
+          "Verse peterselie, gehakt"
+        ]
+      },
+      {
+        "title": "Om te serveren",
+        "ingredients": [
+          "Platbrood (tunnbröd of Arabisch platbrood)",
+          "Verse groenten (tomaat, paprika, komkommer)"
+        ]
+      },
+      {
+        "title": "Bereiding",
+        "steps": [
+          "Gril de aubergines tot de schil zwart is en het vruchtvlees zacht. Verwijder de schil en laat helemaal afkoelen.",
+          "Bak het gehakt in boter of ghee. Voeg tomatenpuree, zout, peper en kruiden toe. Laat garen tot het dik en vol van smaak is.",
+          "Prak of hak de aubergine. Meng met citroensap, knoflook, tahin, yoghurt en zout.",
+          "Verdeel het auberginemengsel over een serveerschaal. Schep het hete gekruide gehakt erop. Maak af met amandelen en peterselie.",
+          "Serveer met platbrood en verse groenten."
+        ]
+      }
+    ],
+    "output": "Een rokerig, romig gerecht in Arabische stijl met gegrilde aubergine, gekruid gehakt, tahin-yoghurtcrème en knapperige amandelen."
+  },
+  "potatogratin": {
+    "title": "Makkelijke aardappelgratin uit de oven",
+    "imageAlt": "Aardappelgratin uit de oven",
+    "ingredients": [
+      "~800 g kant-en-klare aardappelgratin (voor 2 personen)",
+      "150 g spekjes (of een vervanger naar keuze)",
+      "Diepvriesgroentemix (of verse groenten naar keuze; diepvriesgroenten hoef je niet te snijden)",
+      "Geraspte kaas",
+      "Ovenschaal"
+    ],
+    "steps": [
+      "Verwarm de oven voor op 220°C.",
+      "Doe de diepvriesgroenten in de ovenschaal.",
+      "Verdeel de spekjes gelijkmatig erover.",
+      "Schep de aardappelgratin over de spekjes en groenten.",
+      "Maak af met een royale laag geraspte kaas.",
+      "Bak ongeveer 40 minuten, of tot de bovenkant goudbruin is en de gratin borrelt."
+    ],
+    "output": "Een simpel, troostend ovengerecht dat bijna geen moeite kost: leg alles in een schaal en laat de oven het werk doen."
+  },
+  "pulled-vildsvin": {
+    "title": "Pulled wild zwijn (of pulled pork)",
+    "imageAlt": "Pulled wild zwijn",
+    "sections": [
+      {
+        "title": "Vlees",
+        "ingredients": [
+          "1,5 kg schouder of nek van wild zwijn (of varkensschouder)"
+        ]
+      },
+      {
+        "title": "Droge rub",
+        "ingredients": [
+          "1 el bruine suiker",
+          "1 el gerookt paprikapoeder",
+          "1 el uienpoeder",
+          "1 tl knoflookpoeder",
+          "1 tl zout",
+          "1/2 tl zwarte peper"
+        ]
+      },
+      {
+        "title": "Vocht",
+        "ingredients": [
+          "150 ml runderbouillon",
+          "50 ml natuurazijn",
+          "1/2 el sojasaus",
+          "1/2 el ketjap manis"
+        ]
+      },
+      {
+        "title": "Bereiding",
+        "steps": [
+          "Verwarm de oven voor op 150°C.",
+          "Snijd het vlees in 3–4 grote stukken. Meng de ingrediënten van de rub en wrijf het vlees er goed mee in.",
+          "Verhit olie of boter in een braadpan. Schroei het vlees aan alle kanten bruin.",
+          "Meng bouillon + azijn + sojasaus + ketjap. Giet het bij het vlees in de pan.",
+          "Dek goed af met een deksel of folie. Laat 3,5–4 uur garen.",
+          "Controleer na 3,5 uur of het vlees mals is. Valt het makkelijk uit elkaar, haal het dan uit de oven. Zo niet, laat het nog 30 minuten garen.",
+          "Trek het vlees uit elkaar met twee vorken. Meng het met wat van het braadvocht."
+        ]
+      }
+    ],
+    "output": "Mals, langzaam gegaard pulled wild zwijn met een rokerig-zoete smaak en volle umami van sojasaus en ketjap manis.",
+    "tip": "Serveer in zelfgemaakt pitabrood met verse groenten."
+  },
+  "quark-pancakes": {
+    "title": "Vanillekwarkpannenkoekjes",
+    "imageAlt": "Vanillekwarkpannenkoekjes",
+    "ingredients": [
+      "200 g (vanille)kwark",
+      "50 g bloem",
+      "4 eieren",
+      "Boter of olie om te bakken"
+    ],
+    "optional": {
+      "label": "OPTIONELE TOPPING",
+      "items": [
+        "1–2 appels, in plakjes",
+        "1 tl kaneel",
+        "Boter om te bakken"
+      ]
+    },
+    "steps": [
+      "Doe kwark, bloem en eieren in een kom. Klop TOT het beslag glad en zonder klontjes is.",
+      "Verhit boter of olie in een pan. Schep kleine porties beslag in de pan voor minipannenkoekjes. Bak 2–3 minuten per kant TOT ze goudbruin zijn.",
+      "Voor de topping: smelt boter in een pan. Voeg appels + kaneel toe. Bak TOT ze zacht en licht gekaramelliseerd zijn.",
+      "Serveer de pannenkoekjes warm met de kaneelappels."
+    ],
+    "output": "Lichte, luchtige vanillekwarkpannenkoekjes met warme kaneelappels."
+  },
+  "tiramisu": {
+    "title": "Tiramisu",
+    "imageAlt": "Tiramisu",
+    "ingredients": [
+      "1 bakje mascarpone",
+      "1 pak slagroom",
+      "±120 g suiker",
+      "1–2 tl amandelextract",
+      "1 pak lange vingers",
+      "1–2 kopjes gezette koffie",
+      "Cacaopoeder (om te bestuiven)"
+    ],
+    "optional": {
+      "label": "OPTIONELE EXTRA'S",
+      "items": [
+        "Vervang het amandelextract DOOR amaretto.",
+        "Gebruik minder suiker naar smaak.",
+        "Voeg een laagje aardbeienjam toe.",
+        "Leg er verse aardbeien op."
+      ]
+    },
+    "steps": [
+      "Zet koffie.",
+      "Giet de koffie in een kom om in te dopen.",
+      "Voeg het amandelextract toe.",
+      "Klop mascarpone + slagroom + suiker TOT het stevig en romig is.",
+      "Pak een diepe serveerschaal.",
+      "Verdeel een laag mascarponemengsel (bodemlaag).",
+      "Voor elke laag lange vingers: doop ze in de koffie (2–3 seconden), leg ze op de mascarponelaag en verdeel er een nieuwe laag mascarpone over.",
+      "Eindig met een laag mascarpone bovenop.",
+      "Dek de schaal af.",
+      "Zet ≥ 4 uur in de koelkast.",
+      "Bestuif voor het serveren met cacaopoeder."
+    ],
+    "output": "Gekoelde, gelaagde tiramisu, klaar om te serveren."
+  },
+  "vildsvin-stamppot-wortels": {
+    "title": "Wildzwijnsteak met wortelstamppot, geglaceerde worteltjes en geroosterde pompoen",
+    "imageAlt": "Wildzwijnsteak met wortelstamppot",
+    "sections": [
+      {
+        "title": "Wortelstamppot",
+        "ingredients": [
+          "1,5 kg aardappels, geschild",
+          "500 g wortels, geschild en in plakjes",
+          "Roomboter naar smaak",
+          "Warme melk",
+          "Zout en zwarte peper"
+        ],
+        "steps": [
+          "Schil de aardappels en snijd ze in stukken. Snijd de wortels in plakjes.",
+          "Kook ze samen in water met zout TOT ze gaar zijn. Giet goed af.",
+          "Voeg boter + warme melk toe. Stamp TOT het glad en romig is.",
+          "Breng op smaak met zout + peper."
+        ]
+      },
+      {
+        "title": "Wildzwijnsteak",
+        "ingredients": [
+          "4 wildzwijnsteaks",
+          "Roomboter of olie",
+          "Zout en zwarte peper",
+          "Tijm of rozemarijn (optioneel)"
+        ],
+        "steps": [
+          "Dep de steaks droog. Breng ze royaal op smaak.",
+          "Verhit boter/olie in een pan. Bak de steaks TOT ze aan beide kanten bruin zijn.",
+          "Voeg in de laatste minuten de kruiden toe.",
+          "Laat kort rusten voor het serveren."
+        ]
+      },
+      {
+        "title": "Geglaceerde worteltjes",
+        "ingredients": [
+          "3–4 wortels",
+          "1 el roomboter",
+          "1 el honing",
+          "Snufje zout"
+        ],
+        "steps": [
+          "Schil de wortels en snijd ze in staafjes.",
+          "Kook ze kort TOT ze net gaar zijn. Giet af.",
+          "Smelt boter in een pan. Voeg wortels + honing + zout toe.",
+          "Bak TOT ze glanzend en gekaramelliseerd zijn."
+        ]
+      },
+      {
+        "title": "Geroosterde pompoen",
+        "ingredients": [
+          "500 g pompoen, in blokjes",
+          "1 el olijfolie",
+          "Zout en zwarte peper",
+          "50 g geraspte kaas",
+          "2 el paneermeel",
+          "Paprikapoeder of tijm (optioneel)"
+        ],
+        "steps": [
+          "Verwarm de oven voor op 200°C.",
+          "Leg de pompoen op een bakplaat. Besprenkel met olie. Breng op smaak met zout + peper + kruiden.",
+          "Bestrooi met kaas + paneermeel.",
+          "Rooster 25–30 minuten TOT de pompoen zacht en goudbruin is."
+        ]
+      },
+      {
+        "title": "Serveertip",
+        "steps": [
+          "Schep de wortelstamppot op warme borden.",
+          "Leg de wildzwijnsteak erbij.",
+          "Serveer met de geglaceerde worteltjes + geroosterde pompoen.",
+          "Maak af met extra boter of jus."
+        ]
+      }
+    ],
+    "output": "Een troostende herfstmaaltijd met malse wildzwijnsteak, romige wortelstamppot, zoete geglaceerde worteltjes en knapperige geroosterde pompoen."
+  },
+  "vildsvinrib-red-cabbage": {
+    "title": "Spareribs van wild zwijn uit de oven met gestoofde rode kool en aardappelpuree",
+    "imageAlt": "Spareribs van wild zwijn met rode kool en aardappelpuree",
+    "sections": [
+      {
+        "title": "Spareribs van wild zwijn",
+        "ingredients": [
+          "1 rack spareribs van wild zwijn (of varkensspareribs)"
+        ]
+      },
+      {
+        "title": "Droge rub",
+        "ingredients": [
+          "5 el bruine suiker",
+          "1 el grof zeezout",
+          "2 tl milde paprikapoeder",
+          "2 tl knoflookpoeder",
+          "2 tl uienpoeder"
+        ]
+      },
+      {
+        "title": "Glazuur",
+        "ingredients": [
+          "3 teentjes knoflook, fijngehakt",
+          "1 ui, fijngehakt",
+          "75 ml sojasaus",
+          "100 ml ketjap manis",
+          "5 el honing",
+          "1 el olijfolie"
+        ]
+      },
+      {
+        "title": "Bereiding (spareribs)",
+        "steps": [
+          "Meng de ingrediënten van de rub. Verwijder het vlies van de spareribs. Wrijf de ribs royaal in.",
+          "Laat ≥ 1 uur marineren (liefst een nacht).",
+          "Verwarm de oven voor op 110–115°C. Bak de ribs 3 uur.",
+          "Pak de ribs goed in folie in met een scheutje appelsap/cola/water. Bak nog 2 uur.",
+          "Maak het glazuur: fruit knoflook + ui in olijfolie. Voeg sojasaus + ketjap + honing toe.",
+          "Haal de ribs uit de folie. Bestrijk ze met glazuur. Bak nog 1 uur en bestrijk ze een paar keer, TOT ze kleverig en gekaramelliseerd zijn."
+        ]
+      },
+      {
+        "title": "Gestoofde rode kool",
+        "ingredients": [
+          "1 kleine rode kool (~800 g), in reepjes",
+          "50 g roomboter",
+          "1 ui, in ringen",
+          "2 el appelazijn",
+          "30 g suiker",
+          "2 kaneelstokjes",
+          "3 kruidnagels",
+          "1 laurierblad",
+          "100 ml appelsap",
+          "2 appels, in blokjes",
+          "Zout + peper"
+        ],
+        "steps": [
+          "Smelt de boter. Fruit de ui TOT die zacht is.",
+          "Voeg kool + azijn + suiker + kruiden toe.",
+          "Voeg het appelsap toe. Laat 45–60 minuten zachtjes stoven.",
+          "Voeg de appels de laatste 10–15 minuten toe.",
+          "Haal de kruiden eruit voor het serveren."
+        ]
+      },
+      {
+        "title": "Aardappelpuree",
+        "ingredients": [
+          "1,5–2 kg aardappels",
+          "Roomboter",
+          "Warme melk (of kookvocht)",
+          "Zout"
+        ],
+        "steps": [
+          "Kook de aardappels TOT ze gaar zijn. Giet af.",
+          "Voeg boter + warme melk toe. Stamp TOT het glad is.",
+          "Breng op smaak met zout."
+        ]
+      },
+      {
+        "title": "Serveertip",
+        "steps": [
+          "Serveer de ribs met de gestoofde rode kool en aardappelpuree.",
+          "Bestrijk de ribs met extra glazuur."
+        ]
+      }
+    ],
+    "output": "Malse, geglaceerde spareribs van wild zwijn met zoete gestoofde rode kool en romige aardappelpuree."
+  },
+  "wrap-pizza": {
+    "title": "Makkelijke wrappizza",
+    "imageAlt": "Wrappizza",
+    "ingredients": [
+      "1 grote tortillawrap",
+      "1 el ketchup",
+      "1 el tomatenpuree",
+      "1/2 tl gedroogde oregano",
+      "1/2 tl gedroogde basilicum",
+      "1/2 paprika, in reepjes",
+      "1/4 ui, in dunne ringen (optioneel)",
+      "Plakjes salami (optioneel)",
+      "Geraspte kaas",
+      "Verse lente-ui",
+      "Verse basilicumblaadjes"
+    ],
+    "steps": [
+      "Verwarm de oven voor op 200°C.",
+      "Meng ketchup + tomatenpuree + oregano + basilicum.",
+      "Leg de wrap op een bakplaat. Smeer de saus er gelijkmatig over.",
+      "Beleg met paprika, ui, salami en kaas.",
+      "Bak ~7 minuten TOT de kaas gesmolten is en de randen knapperig zijn.",
+      "Haal uit de oven. Maak af met lente-ui + verse basilicum."
+    ],
+    "output": "Een snelle, knapperige zelfgemaakte wrappizza met een simpele tomatensaus en je favoriete toppings: perfect voor een snelle lunch of een makkelijk avondeten.",
+    "tip": "Helemaal naar je eigen smaak te beleggen: ham, kip, champignons, olijven, mais, spinazie, ananas, andere kaassoorten of extra groenten."
+  },
+  "orzo-smoked-salmon-vegetables": {
+    "title": "Orzo met gerookte zalm en groenten",
+    "imageAlt": "Orzo met gerookte zalm en groenten",
+    "ingredients": [
+      "500 g orzo",
+      "400 g gerookte zalm (of een andere eiwitbron naar keuze)",
+      "Groenten naar keuze (vers of diepvries)",
+      "1 ui, gesnipperd",
+      "2 teentjes knoflook, fijngehakt",
+      "1–2 wortels, in plakjes",
+      "1 courgette, in blokjes",
+      "1 paprika, in blokjes",
+      "Bakolie",
+      "1 bakje knoflook-kruidenroomkaas",
+      "Kookroom (optioneel)",
+      "Italiaanse kruiden",
+      "Paprikapoeder",
+      "Zwarte peper"
+    ],
+    "steps": [
+      "Snijd ui, knoflook, wortels, courgette en paprika fijn. Snijd de gerookte zalm IN hapklare stukjes.",
+      "Verhit een beetje olie in een pan. Fruit ui + knoflook TOT ze gaan geuren.",
+      "Voeg de wortels toe. Bak een paar minuten TOT ze zachter worden.",
+      "Voeg paprika + courgette toe. Bak TOT de groenten gaar zijn.",
+      "Kook ondertussen de orzo in een aparte pan volgens de verpakking.",
+      "Breng de groenten op smaak met Italiaanse kruiden, paprikapoeder en zwarte peper.",
+      "Voeg de knoflook-kruidenroomkaas toe. Roer TOT die gesmolten en romig is. OPTIONEEL: voeg kookroom toe voor een vollere saus.",
+      "Laat het mengsel een paar minuten zachtjes koken TOT de smaken goed samengaan.",
+      "Voeg de gerookte zalm toe. Verwarm kort TOT hij warm is (NIET te lang).",
+      "Giet de orzo af. Voeg zo nodig een scheutje kookwater toe aan de groentepan.",
+      "Meng de orzo met het groente-zalmmengsel. Roer TOT alles goed bedekt is.",
+      "OPTIONEEL: Bestrooi met geraspte kaas voor het serveren."
+    ],
+    "output": "Een romig, smaakvol orzogerecht met gerookte zalm en kleurige groenten: makkelijk, troostend en perfect voor drukke avonden.",
+    "tip": "Gebruik diepvriesgroenten om tijd te besparen, dan hoef je niets te snijden. Je kunt de zalm ook vervangen door kip of gehakt; bak die dan eerder in het proces."
+  },
+  "gnocchi-bacon-vegetables": {
+    "title": "Gnocchi met spekjes en groenten",
+    "imageAlt": "Gnocchi met spekjes en groenten",
+    "ingredients": [
+      "500 g gnocchi",
+      "150 g spekjes",
+      "Groenten naar keuze (vers of diepvries)",
+      "1 ui, gesnipperd",
+      "2 teentjes knoflook, fijngehakt",
+      "1–2 wortels, in plakjes",
+      "1 paprika, in blokjes",
+      "100 g doperwten",
+      "Kookroom (optioneel) of een andere saus naar keuze"
+    ],
+    "steps": [
+      "Verhit een koekenpan.",
+      "Bak de spekjes TOT ze licht knapperig zijn.",
+      "Voeg de gnocchi toe en bak een paar minuten TOT ze goudbruin zijn.",
+      "Maak de groenten klaar: snijd ui, knoflook, wortels en paprika. Doe ze in de pan.",
+      "Voeg de doperwten toe (of gebruik een diepvriesgroentemix, dan hoef je niets te snijden).",
+      "Breng op smaak met paprikapoeder, Italiaanse kruiden en zwarte peper.",
+      "OPTIONEEL: Voeg kookroom of een andere saus toe voor een voller gerecht.",
+      "Laat alles een paar minuten garen TOT de groenten zacht zijn en de smaken samengaan.",
+      "Proef en breng verder op smaak. Serveer warm."
+    ],
+    "output": "Een simpel, troostend gnocchigerecht met knapperige spekjes en kleurige groenten. Makkelijk aan te passen en perfect voor drukke dagen.",
+    "tip": "Gebruik diepvriesgroenten om tijd te besparen. Geen snijwerk en net zo lekker."
+  },
+  "easy-healthy-ice-cream": {
+    "title": "Makkelijk gezond ijs",
+    "imageAlt": "Makkelijk gezond ijs",
+    "ingredients": [
+      "4 bananen, in plakjes en bevroren (een dag van tevoren klaarmaken)",
+      "150–200 g diepvriesaardbeien",
+      "25 ml slagroom (of kokosmelk)",
+      "Scheutje vanille-extract"
+    ],
+    "steps": [
+      "Snijd 4 bananen in plakjes en vries ze minstens een dag van tevoren in.",
+      "Doe de bevroren bananenplakjes, diepvriesaardbeien, slagroom (of kokosmelk) en een scheutje vanille-extract IN een blender.",
+      "Mix TOT het glad en romig is, net als ijs.",
+      "Serveer meteen voor een zachte softijsstructuur."
+    ],
+    "output": "Snel, romig en van nature zoet ijs van bevroren fruit: gezond, verfrissend en in een paar minuten klaar.",
+    "tip": "Gebruik diepvriesfruit om voorbereidingstijd te besparen. Je kunt de aardbeien ook vervangen door mango, blauwe bessen of gemengde bessen."
+  },
+  "kruidennoten": {
+    "title": "Kruidnoten",
+    "imageAlt": "Kruidnoten",
+    "ingredients": [
+      "250 g bloem",
+      "2 tl bakpoeder",
+      "125 g bruine basterdsuiker",
+      "1½ el speculaaskruiden",
+      "125 g roomboter, op kamertemperatuur",
+      "1/4 tl zout",
+      "2–3 el melk"
+    ],
+    "optional": {
+      "label": "ZELFGEMAAKTE SPECULAASKRUIDEN",
+      "items": [
+        "8 tl gemalen kaneel",
+        "2 tl gemalen kruidnagel",
+        "2 tl gemalen nootmuskaat",
+        "1 tl gemalen korianderzaad",
+        "1 tl gemalen anijszaad",
+        "1 tl gemberpoeder",
+        "3/4 tl gemalen kardemom"
+      ]
+    },
+    "steps": [
+      "Doe bloem, bakpoeder, bruine suiker, speculaaskruiden, boter en zout IN een kom.",
+      "Kneed TOT er een deeg ontstaat. Voeg zo nodig melk toe (meestal 2 el) TOT het deeg samenkomt.",
+      "Kneed NIET te lang. Vorm het deeg TOT een bal, verpak in plasticfolie en laat ≥ 30 minuten opstijven in de koelkast.",
+      "Verwarm de oven voor op 180°C. Bekleed een bakplaat met bakpapier.",
+      "Rol kleine balletjes deeg (zo groot als een knikker) en leg ze op de bakplaat. Druk ze licht plat.",
+      "Bak 15–20 minuten TOT ze goudbruin en knapperig zijn.",
+      "Laat helemaal afkoelen op een rooster."
+    ],
+    "output": "Kleine, knapperige kruidnoten met de warme smaak van speculaas, perfect voor de sinterklaastijd of gezellig tussendoor.",
+    "tip": "Gebruik zelfgemaakte speculaaskruiden voor een diepere smaak. Voor een makkelijkere versie gebruik je kant-en-klare kruiden en maak je het deeg van tevoren."
+  },
+  "kruidnoten-cheesecake": {
+    "title": "Kruidnotencheesecake",
+    "imageAlt": "Kruidnotencheesecake",
+    "ingredients": [
+      "240 g kruidnoten (of speculaasjes)",
+      "100 g ongezouten roomboter",
+      "600 g roomkaas (Philadelphia)",
+      "180 g kristalsuiker",
+      "4 middelgrote eieren",
+      "125 g zure room",
+      "1 tl vanille-extract",
+      "20 g bloem",
+      "4 tl speculaaskruiden",
+      "175 g kruidnoten (om door het beslag te scheppen)",
+      "Extra kruidnoten (voor de topping)",
+      "Geroosterde amandelschaafsel (optioneel)"
+    ],
+    "optional": {
+      "label": "ZELFGEMAAKTE SPECULAASKRUIDEN",
+      "items": [
+        "8 tl gemalen kaneel",
+        "2 tl gemalen kruidnagel",
+        "2 tl gemalen nootmuskaat",
+        "1 tl gemalen korianderzaad",
+        "1 tl gemalen anijszaad",
+        "1 tl gemberpoeder",
+        "3/4 tl gemalen kardemom"
+      ]
+    },
+    "steps": [
+      "Zorg dat alle ingrediënten op kamertemperatuur zijn voor je begint, dat geeft een betere structuur.",
+      "Maak de bodem: maal de kruidnoten fijn en smelt de boter. Meng TOT er een kruimelig, plakkerig mengsel ontstaat.",
+      "Druk het mengsel stevig aan IN een springvorm van 24 cm, bekleed met bakpapier.",
+      "Maak het cheesecakebeslag: klop roomkaas + suiker TOT het glad en romig is.",
+      "Voeg de eieren een voor een toe en meng TOT ze zijn opgenomen.",
+      "Voeg zure room + vanille-extract toe. Meng TOT het glad is.",
+      "Schep bloem + speculaaskruiden DOOR het beslag.",
+      "Schep 175 g kruidnoten DOOR het beslag.",
+      "Giet het beslag op de bodem en strijk de bovenkant glad.",
+      "Bak 60 minuten op 150°C (boven- en onderwarmte).",
+      "Zet de oven uit, zet de deur op een kier en laat de cheesecake langzaam afkoelen.",
+      "Als hij nog maar een beetje warm is, dek je hem af met folie en laat je hem een nacht opstijven in de koelkast.",
+      "Leg vlak voor het serveren kruidnoten en eventueel geroosterd amandelschaafsel erop. Doe de topping er pas bij het serveren op, anders worden de kruidnoten zacht."
+    ],
+    "output": "Een romige, gekruide cheesecake met een knapperige bodem van kruidnoten en de warme smaak van speculaas, perfect voor feestelijke gelegenheden.",
+    "tip": "Voor de beste structuur breng je alle ingrediënten op kamertemperatuur voor het mengen. Leg de kruidnoten er pas bij het serveren op, dan blijven ze knapperig. Let op: voor de topping op de foto heb ik chocoladekruidnoten gebruikt, die ik in Nederland heb gekocht. Je kunt ze ook zelf proberen te maken met het recept 'Kruidnoten'.",
+    "storage": [
+      "3–4 dagen houdbaar in de koelkast.",
+      "De topping kan na verloop van tijd zacht worden; doe hem er pas vlak voor het serveren op.",
+      "Kan zonder topping tot 3 maanden in de vriezer."
+    ]
+  },
+  "strawberry-cheesecake": {
+    "title": "Aardbeiencheesecake",
+    "imageAlt": "Aardbeiencheesecake",
+    "ingredients": [
+      "300 g Bastogne-koeken (of vergelijkbare kruidkoeken)",
+      "100 g ongezouten roomboter",
+      "600 g roomkaas (Philadelphia)",
+      "180 g kristalsuiker",
+      "4 middelgrote eieren",
+      "125 g zure room",
+      "1 tl vanille-extract",
+      "20 g bloem",
+      "2–3 el aardbeienjam (optioneel, om door het beslag te marmeren)",
+      "Verse aardbeien (voor de topping)"
+    ],
+    "steps": [
+      "Zorg dat alle ingrediënten op kamertemperatuur zijn voor je begint, dat geeft een betere structuur.",
+      "Maak de bodem: maal de Bastogne-koeken fijn en smelt de boter. Meng TOT er een kruimelig, plakkerig mengsel ontstaat.",
+      "Druk het mengsel stevig aan IN een springvorm van 24 cm, bekleed met bakpapier.",
+      "Maak het cheesecakebeslag: klop roomkaas + suiker TOT het glad en romig is.",
+      "Voeg de eieren een voor een toe en meng TOT ze zijn opgenomen.",
+      "Voeg zure room + vanille-extract toe. Meng TOT het glad is.",
+      "Schep de bloem DOOR het beslag.",
+      "OPTIONEEL: Marmer 2–3 el aardbeienjam DOOR het beslag voor extra smaak.",
+      "Giet het beslag op de bodem en strijk de bovenkant glad.",
+      "Bak 60 minuten op 150°C (boven- en onderwarmte).",
+      "Zet de oven uit, zet de deur op een kier en laat de cheesecake langzaam afkoelen.",
+      "Als hij nog maar een beetje warm is, dek je hem af met folie en laat je hem een nacht opstijven in de koelkast.",
+      "Leg voor het serveren royaal verse aardbeien erop."
+    ],
+    "output": "Een romige, zachte cheesecake met een bodem van Bastogne-koeken en verse aardbeien erop: perfect voor zomerse bijeenkomsten of als feestelijk dessert.",
+    "tip": "Voor een sterkere aardbeiensmaak marmer je aardbeienjam door het beslag voor het bakken. Leg de verse aardbeien er pas bij het serveren op, dan blijven ze stevig.",
+    "storage": [
+      "3–4 dagen houdbaar in de koelkast.",
+      "Leg de verse aardbeien er pas vlak voor het serveren op voor de beste structuur.",
+      "Kan zonder topping tot 3 maanden in de vriezer."
+    ]
+  }
+}

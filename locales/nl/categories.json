@@ -1,0 +1,26 @@
+{
+  "baking-desserts": {
+    "title": "Bakken & desserts",
+    "description": "Zoete lekkernijen, klassiek bakwerk en feestelijke favorieten. Klik op een recept voor de volledige bereiding."
+  },
+  "easy": {
+    "title": "Makkelijke recepten",
+    "description": "Makkelijke recepten die weinig moeite kosten, ook al staan ze soms wat langer in de oven. Als moeder van jonge kinderen heb ik niet altijd de energie om uitgebreid te koken, maar ik probeer mijn kinderen toch (redelijk) gezonde en gevarieerde maaltijden te geven. Met deze makkelijke recepten lukt me dat."
+  },
+  "main-dishes": {
+    "title": "Hoofdgerechten",
+    "description": "Stevige maaltijden, troostende klassiekers en gerechten vol smaak."
+  },
+  "quick-easy": {
+    "title": "Snel & makkelijk",
+    "description": "Snelle, lekkere maaltijden zonder gedoe. Soms heb ik gewoon niet de tijd of energie om veel moeite in het koken te steken, maar wil ik toch iets lekkers op tafel zetten zonder lang in de keuken te staan. Deze recepten zijn snel klaar, makkelijk te volgen en perfect voor drukke dagen."
+  },
+  "slow-special": {
+    "title": "Langzaam & bijzonder",
+    "description": "Langzaam gegaarde gerechten vol diepte en smaak."
+  },
+  "wild-game": {
+    "title": "Wild",
+    "description": "Rustieke, krachtige en smaakvolle gerechten met wild."
+  }
+}

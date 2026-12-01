@@ -1,0 +1,59 @@
+{
+  "cu2": {
+    "title": "Mijn eerste pagina op CU2",
+    "text": "Rond mijn tiende had ik een pagina op CU2, een vroeg soort sociaal netwerk waar je de code zelf moest toevoegen. Ik zette er een vragenlijst op, en als ik afbeeldingen wilde, moest ik die met CSS plaatsen."
+  },
+  "own-website": {
+    "title": "Mijn eigen website",
+    "text": "Een paar jaar later viel het kwartje: als ik dit kan, kan ik ook zelf iets helemaal bouwen. Rond mijn vijftiende maakte ik mijn eigen website met HTML en CSS."
+  },
+  "social-work": {
+    "title": "Maatschappelijk Werk",
+    "text": "Begonnen aan de hbo-opleiding Maatschappelijk Werk en Dienstverlening."
+  },
+  "graduated": {
+    "title": "Afgestudeerd",
+    "text": "Bachelordiploma Maatschappelijk Werk en Dienstverlening."
+  },
+  "langhenkel": {
+    "title": "Langhenkel",
+    "text": "Interne opleiding tot Wmo-consulent: uitzoeken welke hulp mensen nodig hebben om zelfstandig thuis te kunnen blijven wonen."
+  },
+  "zwartewaterland": {
+    "title": "Gemeente Zwartewaterland",
+    "text": "Wmo-consulent van juli 2017 tot oktober 2024: huishoudelijke hulp, hulpmiddelen zoals rolstoelen en scootmobielen, woningaanpassingen, en begeleiding of dagbesteding voor mensen met psychische problemen."
+  },
+  "key-user": {
+    "title": "Key user Centric",
+    "text": "Onze processen in kaart brengen, nieuwe functionaliteit testen, werkinstructies schrijven en collega's laten zien hoe alles werkt."
+  },
+  "centric-training": {
+    "title": "Centric-training",
+    "text": "Uitgebreide training in het Centric-systeem, met beheerrechten in de testomgeving en een certificaat."
+  },
+  "sweden": {
+    "when": "aug 2024",
+    "title": "Verhuizing naar Zweden",
+    "text": "Op 2 augustus 2024 verhuisden we naar Småland."
+  },
+  "swedish": {
+    "when": "nov 2024",
+    "title": "Zweeds leren",
+    "text": "Begonnen met SFI (Zweeds voor immigranten) en niveau D afgerond in november 2025."
+  },
+  "full-stack": {
+    "when": "jan 2026",
+    "title": "Full Stack Developer",
+    "text": "Begonnen aan de opleiding Full Stack Developer bij Lexicon."
+  },
+  "internship": {
+    "when": "sep 2026",
+    "title": "Stage",
+    "text": "Stage als webdeveloper bij POZ Ai, van 14 september tot 4 december 2026. Een geweldige leerervaring: door websites te bouwen voor een uitvaartonderneming, een bedrijf in industriële vloeren en technische bedrijven leerde ik vakgebieden kennen waar ik anders nooit mee in aanraking was gekomen."
+  },
+  "now": {
+    "when": "Nu",
+    "title": "Webdevelopment",
+    "text": "Websites bouwen, elke dag bijleren en deze website maken."
+  }
+}
