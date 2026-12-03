@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+  Template for the link-preview images (Open Graph / LinkedIn / WhatsApp).
+  render.mjs opens this page once per variant (?v=home, ?v=food, ?v=digital)
+  at 1200x627 and saves a screenshot to public/images/site/og-<variant>.png.
+  Change the texts in VARIANTS below, then run: node scripts/og-images/render.mjs
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --food: #36976f;  --food-soft: #e9f7f1;  --food-strong: #2a7757;
+    --digital: #e57a9c; --digital-soft: #f9e9ed; --digital-strong: #a84e6a;
+    --general: #e88742; --general-soft: #fff0e3; --general-strong: #b5571a;
+    --cream: #fffbf5; --ink: #2b2a28;
+    --bg: var(--cream);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 627px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    font-family: "Pixelify Sans", sans-serif;
+    color: var(--ink);
+    position: relative;
+  }
+
+  /* Pixel clusters in the corners, drawn by script below. */
+  .pixels { position: absolute; inset: 0; }
+  .pixels i { position: absolute; width: 22px; height: 22px; }
+
+  /* Stepped pixel "horizon" along the bottom, one band per theme colour. */
+  .horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; display: flex; align-items: flex-end; }
+  .horizon i { flex: 1; }
+
+  .card {
+    /* Centred in the space above the horizon. Kept within the middle
+       ~1000px so LinkedIn's smaller, cropped thumbnails still show it all. */
+    position: absolute; left: 50%; top: calc((627px - 66px) / 2); transform: translate(-50%, -50%);
+    width: 960px; padding: 46px 40px 42px;
+    background: var(--cream);
+    /* Pixel-stepped corners, like the Digital overview cards. */
+    clip-path: polygon(
+      0 16px, 8px 16px, 8px 8px, 16px 8px, 16px 0,
+      calc(100% - 16px) 0, calc(100% - 16px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 16px, 100% 16px,
+      100% calc(100% - 16px), calc(100% - 8px) calc(100% - 16px), calc(100% - 8px) calc(100% - 8px), calc(100% - 16px) calc(100% - 8px), calc(100% - 16px) 100%,
+      16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px));
+    text-align: center;
+  }
+  .card img { width: 860px; display: block; margin: 0 auto; }
+
+  .chips { display: flex; justify-content: center; gap: 22px; margin-top: 44px; }
+  .chip {
+    font-size: 34px; font-weight: 500; color: #fff; padding: 12px 28px 14px;
+    clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+      100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+  }
+  .chip.food { background: var(--food); }
+  .chip.digital { background: var(--digital-strong); }
+  .chip.general { background: var(--general); }
+  .chip.big { font-size: 46px; padding: 14px 36px 16px; }
+
+  .sub { margin-top: 26px; font-size: 30px; color: var(--sub); font-family: "Pixelify Sans", sans-serif; }
+</style>
+</head>
+<body>
+  <div class="pixels" id="pixels"></div>
+  <div class="horizon" id="horizon"></div>
+
+  <div class="card">
+    <img src="../../public/images/site/logo-creative-adventures.png" alt="" />
+    <div class="chips" id="chips"></div>
+    <p class="sub" id="sub"></p>
+  </div>
+
+<script>
+  const VARIANTS = {
+    // General: all three colours, orange as the main accent.
+    home: {
+      bg: 'var(--general-soft)', sub: 'var(--general-strong)',
+      chips: [['food', 'Cooking Adventures'], ['digital', 'Digital Adventures']],
+      text: 'Recipes, web design & more · EN · NL · SV',
+      colours: ['--food', '--digital', '--general'],
+    },
+    food: {
+      bg: 'var(--food-soft)', sub: 'var(--food-strong)',
+      chips: [['food big', 'Cooking Adventures']],
+      text: 'Homemade recipes: Swedish, Dutch & wild game',
+      colours: ['--food', '--food-strong', '--general'],
+    },
+    digital: {
+      bg: 'var(--digital-soft)', sub: 'var(--digital-strong)',
+      chips: [['digital big', 'Digital Adventures']],
+      text: 'Websites, web design, WordPress, SEO & GEO',
+      colours: ['--digital', '--digital-strong', '--general'],
+    },
+  };
+
+  const v = VARIANTS[new URLSearchParams(location.search).get('v') || 'home'];
+  const root = document.documentElement.style;
+  root.setProperty('--bg', v.bg);
+  root.setProperty('--sub', v.sub);
+
+  document.getElementById('chips').innerHTML =
+    v.chips.map(([cls, label]) => `<span class="chip ${cls}">${label}</span>`).join('');
+  document.getElementById('sub').textContent = v.text;
+
+  // Bottom horizon: columns of stepped heights, colours cycle per section.
+  const heights = [3, 2, 2, 1, 2, 3, 3, 2, 1, 1, 2, 3, 2, 2, 1, 2, 3, 3, 2, 1];
+  document.getElementById('horizon').innerHTML = heights
+    .map((h, i) => `<i style="height:${h * 22}px;background:var(${v.colours[Math.floor(i / heights.length * 3)]})"></i>`)
+    .join('');
+
+  // Corner pixel clusters (fixed positions, so every render looks the same).
+  const px = [
+    [0, 0, 0], [1, 0, 1], [0, 1, 2], [2, 0, 0, .35], [0, 2, 1, .35], [1, 1, 2, .35],
+  ];
+  const out = [];
+  px.forEach(([x, y, c, o = 1]) => {
+    out.push(`<i style="left:${x * 22}px;top:${y * 22}px;background:var(${v.colours[c]});opacity:${o}"></i>`);
+    out.push(`<i style="right:${x * 22}px;top:${y * 22}px;background:var(${v.colours[2 - c]});opacity:${o}"></i>`);
+  });
+  document.getElementById('pixels').innerHTML = out.join('');
+</script>
+</body>
+</html>

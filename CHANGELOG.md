@@ -2,6 +2,12 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Link preview images
+
+- New preview images for sharing links on LinkedIn, WhatsApp, Facebook and X: the logo with the tagline on a cream card, with pixel blocks in green, pink and orange. Three versions: general (orange, Home, About, Contact), Food (green, Food and category pages) and Digital (pink, the Digital pages). Before, LinkedIn cropped the wide logo, so only part of "Creative" was visible.
+- All pages except recipes and the 404 page now get the same set of preview tags from one partial (`partials/head-share.hbs`), including image size and alt text. About and the Digital pages had no preview tags before. Recipes keep their own photo.
+- The images are made from `scripts/og-images/template.html` with `scripts/og-images/render.mjs`, see the README.
+
 ## Photo of Kristy on the About page
 
 - The About intro now has a photo of Kristy in her kitchen, in a tilted white frame with an orange shadow: next to the text on desktop, above it on phones. Alt text and a short caption (the recipe book was a farewell gift from former colleagues) in English, Dutch and Swedish.

@@ -1,0 +1,30 @@
+{{!--
+  Link-preview tags for <head> (Open Graph for LinkedIn, Facebook, WhatsApp;
+  Twitter/X card). They decide the title, text and image people see when
+  they share a link to the page.
+
+  Usage:
+    {{> head-share title=(t en="…" nl="…" sv="…") description=(t en="…" nl="…" sv="…") image="food"}}
+
+  - title: the page name; " – Kristy's Creative Adventures" is added
+    automatically. Leave it out on the home page to show only the site name.
+  - description: one or two sentences, usually the same as the meta description.
+  - image: "home" (orange, general pages), "food" (green) or "digital" (pink).
+    The images are public/images/site/og-<image>.png, 1200x627. They are made
+    from scripts/og-images/template.html, see the README.
+  - og:url comes from {{> head-languages}}, so include that partial as well.
+  Recipe pages use their own photo instead (templates/recipe.hbs).
+--}}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kristy's Creative Adventures" />
+<meta property="og:title" content="{{#if title}}{{title}} – {{/if}}Kristy's Creative Adventures" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:image" content="{{siteUrl}}/images/site/og-{{image}}.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image:alt" content="Kristy's Creative Adventures – Mixing flavours, ideas &amp; technology" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{#if title}}{{title}} – {{/if}}Kristy's Creative Adventures" />
+<meta name="twitter:description" content="{{description}}" />
+<meta name="twitter:image" content="{{siteUrl}}/images/site/og-{{image}}.png" />
