@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Readable link preview for the general pages
+
+- Home, About and Contact now use a compact preview image (`og-card.png`): fork and knife with "Kristy's Creative Adventures" in big letters, green and pink pixel blocks at the sides. LinkedIn shows a link in a comment as a small thumbnail, where the full logo was too small to read. The new file name also makes LinkedIn fetch it fresh.
+
 ## Link preview images
 
 - New preview images for sharing links on LinkedIn, WhatsApp, Facebook and X: the logo with the tagline on a cream card, with pixel blocks in green, pink and orange. Three versions: general (orange, Home, About, Contact), Food (green, Food and category pages) and Digital (pink, the Digital pages). Before, LinkedIn cropped the wide logo, so only part of "Creative" was visible.

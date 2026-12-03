@@ -228,8 +228,8 @@ When someone shares a link to the site, the preview shows a title, a short text 
 {{> head-share title=(t en="About Me" nl="Over mij" sv="Om mig") description=(t en="…" nl="…" sv="…") image="home"}}
 ```
 
-- `image` picks the preview image: `home` (orange, general pages), `food` (green, Food and category pages) or `digital` (pink, Digital pages). Recipe pages use their own photo (`templates/recipe.hbs`).
-- The images are `public/images/site/og-home.png`, `og-food.png` and `og-digital.png` (1200×627, the size LinkedIn recommends). They are made from `scripts/og-images/template.html`. To change a text or colour, edit `VARIANTS` in that file and run `node scripts/og-images/render.mjs` (needs Playwright: `npx playwright install chromium`).
+- `image` picks the preview image: `card` (general pages: big name, readable even as LinkedIn's small thumbnail in a comment), `home` (wider orange version with the full logo, not used now), `food` (green, Food and category pages) or `digital` (pink, Digital pages). Recipe pages use their own photo (`templates/recipe.hbs`).
+- The images are `public/images/site/og-card.png`, `og-home.png`, `og-food.png` and `og-digital.png` (1200×627, the size LinkedIn recommends). They are made from `scripts/og-images/compact.html` (og-card) and `scripts/og-images/template.html` (the others). Give a changed image a new file name, so LinkedIn does not keep showing the old one. To change a text or colour, edit `VARIANTS` in that file and run `node scripts/og-images/render.mjs` (needs Playwright: `npx playwright install chromium`).
 - LinkedIn remembers a preview for about a week. After changing an image or text, paste the page address into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
 
 ## 📱 Responsive Design 

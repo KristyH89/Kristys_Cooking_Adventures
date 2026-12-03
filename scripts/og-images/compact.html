@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Compact link-preview image (public/images/site/og-card.png), used for the
+  general pages (Home, About, Contact).
+
+  LinkedIn shows a link in a comment as a small, cropped thumbnail (about
+  130px wide), where the full logo becomes unreadable. This version has only
+  a few big elements in high contrast, and everything important sits in the
+  middle square, so it survives a square crop too. The coloured blocks on the
+  left and right are decoration that may be cropped off.
+
+  Rendered by render.mjs, see the README.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --food: #36976f; --food-strong: #2a7757;
+    --digital: #e57a9c; --digital-strong: #a84e6a;
+    --general: #e88742; --general-strong: #b5571a;
+    --cream: #fffbf5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 627px; overflow: hidden; }
+  body {
+    background: var(--cream);
+    font-family: "Pixelify Sans", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  /* Side stripes: green (cooking) left, pink (digital) right. */
+  .side { position: absolute; top: 0; bottom: 0; width: 230px; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 46px; }
+  .side.left { left: 0; }
+  .side.right { right: 0; }
+  .side i { display: block; }
+
+  .center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cutlery { width: 120px; height: 120px; color: var(--food-strong); margin-bottom: 18px; }
+  .name { line-height: 0.95; color: var(--food-strong); }
+  .name .k { display: block; font-size: 128px; }
+  .name .c { display: block; font-size: 92px; color: var(--general-strong); margin-top: 10px; }
+  .name .a { display: block; font-size: 92px; color: var(--digital-strong); }
+</style>
+</head>
+<body>
+  <div class="side left" id="left"></div>
+  <div class="side right" id="right"></div>
+
+  <div class="center">
+    <!-- The fork and knife from the logo (same icon as the favicon). -->
+    <svg class="cutlery" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z"/>
+    </svg>
+    <p class="name">
+      <span class="k">Kristy's</span>
+      <span class="c">Creative</span>
+      <span class="a">Adventures</span>
+    </p>
+  </div>
+
+<script>
+  // Pixel blocks that fade out towards the middle (fixed pattern, so every
+  // render looks the same). Each row: opacity per column, outer edge first.
+  const rows = [
+    [1, 1, .6, .25, 0], [1, .6, .6, 0, 0], [1, 1, .25, .25, 0], [1, .6, 0, 0, 0],
+    [1, 1, .6, 0, 0], [1, .6, .25, .25, 0], [1, 1, .6, 0, 0], [1, .25, 0, 0, 0],
+    [1, 1, .6, .25, 0], [1, .6, .25, 0, 0], [1, 1, .6, 0, 0], [1, .6, 0, .25, 0],
+    [1, 1, .25, 0, 0], [1, .6, .6, .25, 0],
+  ];
+  const draw = (id, colour, flip) => {
+    document.getElementById(id).innerHTML = rows.map((r) => (flip ? [...r].reverse() : r)
+      .map((o) => `<i style="background:var(${colour});opacity:${o}"></i>`).join('')).join('');
+  };
+  draw('left', '--food', false);
+  draw('right', '--digital', true);
+</script>
+</body>
+</html>
