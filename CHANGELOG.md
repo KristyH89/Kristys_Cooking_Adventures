@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Photo of Kristy on the About page
+
+- The About intro now has a photo of Kristy in her kitchen, in a tilted white frame with an orange shadow: next to the text on desktop, above it on phones. Alt text in English, Dutch and Swedish.
+- The photo (`public/images/site/about-kristy.jpg`, 780×740, 71 kB) is cropped from a larger picture so that no personal items of other people (a recipe book with photos, the fridge door) are in it. Keep it that way if the photo is replaced.
+
 ## Contact page as a postcard (redesign/contact-postcard)
 
 - The contact page is now a postcard with an airmail edge in the green, pink and orange of the site: a handwritten note on the left, the midsummer cake as a stamp and the form on address lines on the right. After sending, a postmark with the date is stamped over it.

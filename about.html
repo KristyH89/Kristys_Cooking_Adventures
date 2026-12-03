@@ -19,8 +19,15 @@
 <main class="flex-grow">
 
   <!-- Intro -->
+  <!-- The intro has a photo of Kristy next to the text (above it on phones).
+       Styling: .about-intro and .about-portrait in src/style.css. -->
   <section class="home-intro">
-    <div class="max-w-3xl mx-auto px-6">
+    <div class="about-intro max-w-5xl mx-auto px-6">
+      <figure class="about-portrait">
+        <img src="/images/site/about-kristy.jpg" width="780" height="740"
+             alt="{{t en="Kristy smiling in her kitchen, wearing a green apron" nl="Kristy lachend in haar keuken, met een groen schort voor" sv="Kristy ler i sitt kök, med ett grönt förkläde"}}" />
+      </figure>
+      <div class="about-intro__text">
       <p class="pixel-label text-general-strong mb-3">{{t en="About me" nl="Over mij" sv="Om mig"}}</p>
       <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">{{t en="Hi! I'm Kristy." nl="Hoi! Ik ben Kristy." sv="Hej! Jag heter Kristy."}}</h1>
       {{#en}}
@@ -70,6 +77,7 @@
         grannarna och hur snabbt vi fick nya vänner. Jag har inte ångrat flytten en enda sekund.
       </p>
       {{/sv}}
+      </div>
     </div>
   </section>
 
