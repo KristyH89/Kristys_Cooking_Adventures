@@ -5,7 +5,7 @@ All notable changes to this website are listed here, newest first.
 ## Photo of Kristy on the About page
 
 - The About intro now has a photo of Kristy in her kitchen, in a tilted white frame with an orange shadow: next to the text on desktop, above it on phones. Alt text in English, Dutch and Swedish.
-- The photo (`public/images/site/about-kristy.jpg`, 800×1372) shows Kristy with her "Restaurant Kristy's" apron and an oven dish. The recipe book she holds (with photos of other people's children) is fully painted over with a solid card in the site colours, and the fridge with photos is cropped off, so none of those pixels are in the file. Keep it that way if the photo is replaced.
+- The photo (`public/images/site/about-kristy.jpg`, 800×1372) shows Kristy with her "Restaurant Kristy's" apron and an oven dish. The recipe book she holds (with photos of other people's children) is fully replaced by a photo of the book's own front cover ("Menu Kaart Kristy's"), fitted in perspective, and the fridge with photos is cropped off, so none of those pixels are in the file. Keep it that way if the photo is replaced.
 
 ## Contact page as a postcard (redesign/contact-postcard)
 
