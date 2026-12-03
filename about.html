@@ -19,8 +19,18 @@
 <main class="flex-grow">
 
   <!-- Intro -->
+  <!-- The intro has a photo of Kristy next to the text (above it on phones).
+       Styling: .about-intro and .about-portrait in src/style.css. -->
   <section class="home-intro">
-    <div class="max-w-3xl mx-auto px-6">
+    <div class="about-intro max-w-5xl mx-auto px-6">
+      <figure class="about-portrait">
+        <img src="/images/site/about-kristy.jpg" width="800" height="1372"
+             alt="{{t en="Kristy smiling in her kitchen in a green Restaurant Kristy's apron, holding her recipe book next to a cheese-topped oven dish" nl="Kristy lachend in haar keuken, met een groen Restaurant Kristy's-schort voor, haar receptenboek in de hand en een ovenschotel met kaas" sv="Kristy ler i sitt kök i ett grönt Restaurant Kristy's-förkläde, med sin receptbok i handen bredvid en ugnsform med ost"}}" />
+        <figcaption>
+          {{t en="A farewell gift from my former colleagues: a recipe book full of their favourites. Every recipe I made got a photo." nl="Een afscheidscadeau van mijn oud-collega's: een receptenboek vol favorieten. Bij elk recept dat ik maakte, hoorde een foto." sv="En avskedspresent från mina före detta kollegor: en receptbok full av deras favoriter. Varje recept jag lagade fick ett foto."}}
+        </figcaption>
+      </figure>
+      <div class="about-intro__text">
       <p class="pixel-label text-general-strong mb-3">{{t en="About me" nl="Over mij" sv="Om mig"}}</p>
       <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">{{t en="Hi! I'm Kristy." nl="Hoi! Ik ben Kristy." sv="Hej! Jag heter Kristy."}}</h1>
       {{#en}}
@@ -70,6 +80,7 @@
         grannarna och hur snabbt vi fick nya vänner. Jag har inte ångrat flytten en enda sekund.
       </p>
       {{/sv}}
+      </div>
     </div>
   </section>
 

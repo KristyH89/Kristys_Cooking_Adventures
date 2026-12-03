@@ -521,6 +521,71 @@ html:has(body[data-theme="digital"]) {
   }
 }
 
+/* ==========================================================================
+   About page intro (about.html): photo of Kristy beside the text
+   The photo sits in a white frame, tilted a little, with a solid orange
+   "pixel" shadow, so it fits the playful retro style without a card grid.
+   Phones: photo on top, smaller. Desktop: text left, photo right.
+   Photo: public/images/site/about-kristy.jpg (800x1372). In the original
+   she holds a recipe book with photos of other people's children; that
+   page is replaced by a photo of the book's own front cover and the
+   fridge (photos, drawing) is cropped off. Keep it that way when
+   replacing the photo.
+   ========================================================================== */
+.about-intro {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-portrait {
+  justify-self: center;
+  width: min(100%, 15rem);
+  margin: 0;
+  padding: 0.5rem;
+  background: #ffffff;
+  box-shadow: 10px 10px 0 var(--color-general);
+  transform: rotate(-2deg);
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Caption on the white frame, like a note under a photo print. */
+.about-portrait figcaption {
+  padding: 0.6rem 0.25rem 0.2rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .about-intro {
+    grid-template-columns: 1fr minmax(16rem, 20rem);
+    gap: 4rem;
+  }
+
+  /* Text first in reading order on desktop, photo on the right. */
+  .about-portrait {
+    order: 2;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-portrait {
+    transition: transform 0.3s ease;
+  }
+
+  .about-portrait:hover {
+    transform: rotate(0deg);
+  }
+}
+
 /* Breathing room between the welcome photo and the Cooking/Digital band. */
 .home-doors {
   margin-top: 3rem;
