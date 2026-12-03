@@ -219,6 +219,14 @@ Never change the `slug` of an existing recipe: that changes its address and brea
 
 ---
   
+## 🟩 Site icon (favicon)
+
+The little icon in browser tabs, bookmarks, on phone home screens and next to the site in Google is a white pixel "K" on green.
+
+- The files are in `public/` (`favicon.ico`, `favicon.svg`, `favicon-96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`) and every page links them with `{{> head-icons}}` (`partials/head-icons.hbs`).
+- They are made by `node scripts/favicons/generate-favicons.mjs`. The icon is drawn there as a 16×16 pixel grid; change the grid or `CHOSEN` (there is also a cream version with a green, pink and orange edge) and run the script again.
+- Google wants an icon of at least 48×48 px (a multiple of 48). It can take days to weeks before Google shows a new icon in search results.
+
 ## 🔗 Link previews (LinkedIn, WhatsApp, Facebook)
 
 When someone shares a link to the site, the preview shows a title, a short text and an image. These come from the `og:` and `twitter:` tags in the `<head>`, set by the partial `partials/head-share.hbs`:

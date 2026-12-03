@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Site icon (favicon)
+
+- New site icon: a white pixel "K" on green, in all sizes (16 to 512 px, `.ico`, SVG, Apple touch icon, web manifest). Google showed a grey globe next to the site because the old icon (`fork-knife.png`, 50×50) is not a multiple of 48 px.
+- All pages get the icon links from `partials/head-icons.hbs`; the files are made by `scripts/favicons/generate-favicons.mjs`.
+
 ## Readable link preview for the general pages
 
 - Home, About and Contact now use a compact preview image (`og-card.png`): fork and knife with "Kristy's Creative Adventures" in big letters, green and pink pixel blocks at the sides. LinkedIn shows a link in a comment as a small thumbnail, where the full logo was too small to read. The new file name also makes LinkedIn fetch it fresh.
