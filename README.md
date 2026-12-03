@@ -219,6 +219,19 @@ Never change the `slug` of an existing recipe: that changes its address and brea
 
 ---
   
+## 🔗 Link previews (LinkedIn, WhatsApp, Facebook)
+
+When someone shares a link to the site, the preview shows a title, a short text and an image. These come from the `og:` and `twitter:` tags in the `<head>`, set by the partial `partials/head-share.hbs`:
+
+```hbs
+{{> head-languages}}
+{{> head-share title=(t en="About Me" nl="Over mij" sv="Om mig") description=(t en="…" nl="…" sv="…") image="home"}}
+```
+
+- `image` picks the preview image: `home` (orange, general pages), `food` (green, Food and category pages) or `digital` (pink, Digital pages). Recipe pages use their own photo (`templates/recipe.hbs`).
+- The images are `public/images/site/og-home.png`, `og-food.png` and `og-digital.png` (1200×627, the size LinkedIn recommends). They are made from `scripts/og-images/template.html`. To change a text or colour, edit `VARIANTS` in that file and run `node scripts/og-images/render.mjs` (needs Playwright: `npx playwright install chromium`).
+- LinkedIn remembers a preview for about a week. After changing an image or text, paste the page address into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
+
 ## 📱 Responsive Design 
 The website was tested on different screen sizes and includes responsive CSS using media queries to improve usability on mobile devices and tablets. 
 

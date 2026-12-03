@@ -27,7 +27,7 @@ console.log('Templates loaded and compiled.');
 
 // 2. Register the same partials and helpers the rest of the site uses,
 //    so {{> navbar}}, {{route ...}} and {{t ...}} also work in this script.
-for (const name of ['navbar', 'footer', 'fonts', 'head-languages']) {
+for (const name of ['navbar', 'footer', 'fonts', 'head-languages', 'head-share']) {
   Handlebars.registerPartial(name, readFileSync(resolve(ROOT, `partials/${name}.hbs`), 'utf-8'));
 }
 Handlebars.registerHelper(helpers);
