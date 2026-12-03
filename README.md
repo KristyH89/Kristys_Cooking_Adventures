@@ -219,6 +219,14 @@ Never change the `slug` of an existing recipe: that changes its address and brea
 
 ---
   
+## 🟩 Site icon (favicon)
+
+The little icon in browser tabs, bookmarks, on phone home screens and next to the site in Google is a white pixel "K" on green.
+
+- The files are in `public/` (`favicon.ico`, `favicon.svg`, `favicon-96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`) and every page links them with `{{> head-icons}}` (`partials/head-icons.hbs`).
+- They are made by `node scripts/favicons/generate-favicons.mjs`. The icon is drawn there as a 16×16 pixel grid; change the grid or `CHOSEN` (there is also a cream version with a green, pink and orange edge) and run the script again.
+- Google wants an icon of at least 48×48 px (a multiple of 48). It can take days to weeks before Google shows a new icon in search results.
+
 ## 🔗 Link previews (LinkedIn, WhatsApp, Facebook)
 
 When someone shares a link to the site, the preview shows a title, a short text and an image. These come from the `og:` and `twitter:` tags in the `<head>`, set by the partial `partials/head-share.hbs`:
@@ -228,8 +236,8 @@ When someone shares a link to the site, the preview shows a title, a short text 
 {{> head-share title=(t en="About Me" nl="Over mij" sv="Om mig") description=(t en="…" nl="…" sv="…") image="home"}}
 ```
 
-- `image` picks the preview image: `home` (orange, general pages), `food` (green, Food and category pages) or `digital` (pink, Digital pages). Recipe pages use their own photo (`templates/recipe.hbs`).
-- The images are `public/images/site/og-home.png`, `og-food.png` and `og-digital.png` (1200×627, the size LinkedIn recommends). They are made from `scripts/og-images/template.html`. To change a text or colour, edit `VARIANTS` in that file and run `node scripts/og-images/render.mjs` (needs Playwright: `npx playwright install chromium`).
+- `image` picks the preview image: `card` (general pages: big name, readable even as LinkedIn's small thumbnail in a comment), `home` (wider orange version with the full logo, not used now), `food` (green, Food and category pages) or `digital` (pink, Digital pages). Recipe pages use their own photo (`templates/recipe.hbs`).
+- The images are `public/images/site/og-card.png`, `og-home.png`, `og-food.png` and `og-digital.png` (1200×627, the size LinkedIn recommends). They are made from `scripts/og-images/compact.html` (og-card) and `scripts/og-images/template.html` (the others). Give a changed image a new file name, so LinkedIn does not keep showing the old one. To change a text or colour, edit `VARIANTS` in that file and run `node scripts/og-images/render.mjs` (needs Playwright: `npx playwright install chromium`).
 - LinkedIn remembers a preview for about a week. After changing an image or text, paste the page address into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
 
 ## 📱 Responsive Design 
