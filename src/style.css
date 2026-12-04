@@ -1392,6 +1392,14 @@ html:has(body[data-theme="digital"]) {
   padding: 4rem 0 3.5rem;
 }
 
+/* Safety net for headings: a very long word (Dutch and Swedish have many) may wrap
+   instead of pushing the page wider than a phone screen. */
+.page-intro h1,
+.dcard__title,
+.topic__title {
+  overflow-wrap: break-word;
+}
+
 /* Digital overview: Kristy's own workspace (two screens and a laptop) in
    pink duotone behind the intro, under a soft pink wash so the text stays
    readable. Image: public/images/site/digital-workspace-pink.jpg */

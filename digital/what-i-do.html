@@ -25,7 +25,9 @@
   <section class="page-intro">
     <div class="max-w-3xl mx-auto px-6 text-center">
       <p class="pixel-label text-digital-strong mb-4">{{t en="What I do" nl="Wat ik doe" sv="Vad jag gör"}}</p>
-      <h1 class="text-4xl font-bold mb-6">{{t en="Systems, SEO, GEO and usability" nl="Systemen, SEO, GEO en gebruiksvriendelijkheid" sv="System, SEO, GEO och användbarhet"}}</h1>
+      {{!-- &shy; marks where the long Dutch word may break on small screens,
+           so the heading stays inside the page. Triple braces let it through. --}}
+      <h1 class="text-4xl font-bold mb-6">{{{t en="Systems, SEO, GEO and usability" nl="Systemen, SEO, GEO en gebruiks&shy;vriendelijkheid" sv="System, SEO, GEO och användbarhet"}}}</h1>
       <p class="text-lg leading-relaxed">
         {{t en="I build and improve websites for real businesses, from a calm funeral website to company sites in Swedish and English. I care about how a site looks, how easy it is to use and how well it can be found, both in search engines and in AI answers." nl="Ik bouw en verbeter websites voor echte bedrijven, van een rustige website voor een uitvaartonderneming tot bedrijfssites in het Zweeds en Engels. Ik let op hoe een site eruitziet, hoe makkelijk hij te gebruiken is en hoe goed hij te vinden is, in zoekmachines én in antwoorden van AI." sv="Jag bygger och förbättrar webbplatser för riktiga företag, från en lugn webbplats för en begravningsbyrå till företagssidor på svenska och engelska. Jag bryr mig om hur en webbplats ser ut, hur lätt den är att använda och hur väl den hittas, både i sökmotorer och i AI-svar."}}
       </p>

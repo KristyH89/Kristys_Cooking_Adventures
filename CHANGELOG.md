@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Dutch "What I do" heading fits on phones
+
+- The Dutch heading "Systemen, SEO, GEO en gebruiksvriendelijkheid" on Digital → What I do stuck out past the right edge on phones, because "gebruiksvriendelijkheid" is longer than the screen is wide. It now breaks as "gebruiks-/vriendelijkheid" (a soft hyphen, `&shy;`), only where needed. The same fix is on the matching Digital overview card, which stuck out on small phones (360 px).
+- Safety net in `src/style.css`: page intro headings and Digital card/topic titles may wrap a long word instead of making the page wider.
+
 ## Site icon (favicon)
 
 - New site icon: a white pixel "K" on green, in all sizes (16 to 512 px, `.ico`, SVG, Apple touch icon, web manifest). Google showed a grey globe next to the site because the old icon (`fork-knife.png`, 50×50) is not a multiple of 48 px.
