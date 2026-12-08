@@ -1097,8 +1097,58 @@
     "Freezer-safe (without topping) for up to 3 months."
   ],
   "tip": "For a stronger strawberry flavor, swirl strawberry jam through the batter before baking. Add fresh strawberries only at serving time to keep them firm."
-}
-
-
-
+},
+  {
+    "slug": "green-vegetable-stamppot",
+    "title": "Green Vegetable Stamppot with Sausage",
+    "image": "green-vegetable-stamppot.jpg",
+    "servings": 6,
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
+    "imageAlt": "Green vegetable stamppot shaped like a heart, with a sausage on a white plate",
+    "category": [
+      "easy",
+      "main-dishes"
+    ],
+    "ingredients": [
+      "1.5 kg floury potatoes",
+      "1 courgette (zucchini)",
+      "A few cubes of frozen spinach",
+      "1 white onion",
+      "A handful of peas (frozen is fine)",
+      "Leftover frozen kale (optional)",
+      "250 g smoked bacon pieces",
+      "Fresh garlic, to taste",
+      "1 tub (about 200 ml) herb cream cheese",
+      "Sausages of your choice",
+      "Olive oil",
+      "Butter or margarine, for frying",
+      "Salt and black pepper"
+    ],
+    "optional": {
+      "label": "OPTIONAL",
+      "items": [
+        "Milk and butter, instead of the potato cooking water",
+        "Gravy, if you like"
+      ]
+    },
+    "steps": [
+      "Peel the potatoes and cut them into pieces.",
+      "Cook the potatoes in plenty of salted water for about 15 minutes UNTIL tender.",
+      "Meanwhile, chop the onion and garlic and dice the courgette.",
+      "Heat a splash of olive oil in a wok. Fry the onion UNTIL translucent, then add the garlic.",
+      "Add the bacon pieces and fry briefly.",
+      "Add courgette + spinach + peas + kale. Fry everything together UNTIL it is all cooked. No need to drain anything.",
+      "Season with black pepper and only a little salt: the bacon is already salty.",
+      "Cook the sausages in a frying pan with a little butter or margarine, as the package says.",
+      "Drain the potatoes, but SAVE some of the cooking water. Mash the potatoes right away.",
+      "Add saved cooking water little by little UNTIL the mash is smooth and creamy. Then stir in the herb cream cheese.",
+      "OPTIONAL: Not counting calories? Use milk and butter instead of the cooking water.",
+      "Stir the vegetable mixture through the mash and serve right away with the sausage.",
+      "OPTIONAL: Serve with gravy if you like. I didn't find it necessary myself."
+    ],
+    "output": "A creamy, green stamppot that's perfect for using up leftover vegetables. My kids loved it, and I found it a tasty stamppot with a nice change of flavours.",
+    "tip": "Mashing with the potato cooking water instead of milk and butter saves calories. Any sausage you like goes with it: in Sweden a cheese and bacon sausage (ost & bacon korv) is really good with this, in the Netherlands a smoked sausage (rookworst) is perfect. Have other leftover vegetables? Add them too. I just happened to have a lot of green ones."
+  }
 ]
