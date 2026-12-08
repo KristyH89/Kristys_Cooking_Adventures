@@ -5,6 +5,7 @@ All notable changes to this website are listed here, newest first.
 ## New recipe: green vegetable stamppot
 
 - New recipe "Green Vegetable Stamppot with Sausage" (`green-vegetable-stamppot`), in English, Dutch and Swedish, in the categories Easy Recipes and Main Dishes. Kristy's own version: a stamppot for using up leftover green vegetables, mashed with herb cream cheese and the potato cooking water (or milk and butter), with any sausage you like.
+- About 6 servings, 15 minutes preparation and 25 minutes cooking.
 - Photo `public/images/recipe-photos/green-vegetable-stamppot.jpg` (Kristy's own photo, resized to 2048 px wide, camera data removed).
 
 ## Site icon (favicon)

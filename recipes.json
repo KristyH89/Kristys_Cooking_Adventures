@@ -1102,6 +1102,10 @@
     "slug": "green-vegetable-stamppot",
     "title": "Green Vegetable Stamppot with Sausage",
     "image": "green-vegetable-stamppot.jpg",
+    "servings": 6,
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
     "imageAlt": "Green vegetable stamppot shaped like a heart, with a sausage on a white plate",
     "category": [
       "easy",
