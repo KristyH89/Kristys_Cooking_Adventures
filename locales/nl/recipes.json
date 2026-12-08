@@ -979,7 +979,8 @@
     "optional": {
       "label": "OPTIONEEL",
       "items": [
-        "Melk en boter, in plaats van het kookvocht van de aardappels"
+        "Melk en boter, in plaats van het kookvocht van de aardappels",
+        "Jus, als je dat lekker vindt"
       ]
     },
     "steps": [
@@ -988,16 +989,16 @@
       "Snijd intussen de ui en knoflook fijn en de courgette in blokjes.",
       "Verhit een scheutje olijfolie in een wok. Bak de ui TOT hij glazig is en voeg dan de knoflook toe.",
       "Voeg de spekreepjes toe en bak ze even mee.",
-      "Voeg courgette + spinazie + doperwten + boerenkool toe. Bak TOT de spinazie en boerenkool ontdooid zijn en de courgette zacht is.",
+      "Voeg courgette + spinazie + doperwten + boerenkool toe. Bak alles samen TOT alles gaar is. Afgieten is niet nodig.",
       "Breng op smaak met zwarte peper en maar een beetje zout: de spekreepjes zijn al zout.",
       "Bak de worst in een koekenpan met wat boter of margarine, volgens de verpakking.",
-      "Giet de aardappels af, maar BEWAAR een deel van het kookvocht. Laat de aardappels droog stomen.",
-      "Giet het overtollige vocht van de groenten af.",
-      "Stamp de aardappels fijn met de kruidenroomkaas. Voeg beetje bij beetje kookvocht toe TOT de stamppot glad en smeuïg is.",
+      "Giet de aardappels af, maar BEWAAR een deel van het kookvocht. Stamp de aardappels meteen fijn.",
+      "Voeg beetje bij beetje kookvocht toe TOT de stamppot glad en smeuïg is. Roer daarna de kruidenroomkaas erdoor.",
       "OPTIONEEL: Let je minder op de calorieën? Gebruik dan melk en boter in plaats van het kookvocht.",
-      "Roer de groenten door de stamppot en serveer direct met de worst."
+      "Roer de groenten door de stamppot en serveer direct met de worst.",
+      "OPTIONEEL: Eet er jus bij als je dat lekker vindt. Ik vond het zelf eigenlijk niet nodig."
     ],
     "output": "Een romige, groene stamppot, ideaal om kliekjes groente op te maken. Mijn kinderen hebben ervan gesmuld en ik vond het een lekkere en afwisselende stamppot.",
-    "tip": "Gebruik de groene groenten die je nog hebt: een courgette, diepvriesspinazie, doperwten of een restje boerenkool, het kan allemaal. Stampen met het kookvocht van de aardappels in plaats van melk en boter scheelt calorieën. Elke worst die je lekker vindt past erbij: in Zweden is een kaas-bacon worst (ost & bacon korv) er heerlijk bij, in Nederland is een rookworst prima."
+    "tip": "Stampen met het kookvocht van de aardappels in plaats van melk en boter scheelt calorieën. Elke worst die je lekker vindt past erbij: in Zweden is een kaas-bacon worst (ost & bacon korv) er heerlijk bij, in Nederland is een rookworst prima. Heb je nog andere restjes groente? Doe die er ook in. Ik had toevallig veel groene groente."
   }
 }

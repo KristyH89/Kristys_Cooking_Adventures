@@ -1129,7 +1129,8 @@
     "optional": {
       "label": "OPTIONAL",
       "items": [
-        "Milk and butter, instead of the potato cooking water"
+        "Milk and butter, instead of the potato cooking water",
+        "Gravy, if you like"
       ]
     },
     "steps": [
@@ -1138,16 +1139,16 @@
       "Meanwhile, chop the onion and garlic and dice the courgette.",
       "Heat a splash of olive oil in a wok. Fry the onion UNTIL translucent, then add the garlic.",
       "Add the bacon pieces and fry briefly.",
-      "Add courgette + spinach + peas + kale. Cook UNTIL the spinach and kale have thawed and the courgette is soft.",
+      "Add courgette + spinach + peas + kale. Fry everything together UNTIL it is all cooked. No need to drain anything.",
       "Season with black pepper and only a little salt: the bacon is already salty.",
       "Cook the sausages in a frying pan with a little butter or margarine, as the package says.",
-      "Drain the potatoes, but SAVE some of the cooking water. Let the potatoes steam dry.",
-      "Pour any extra liquid off the vegetables.",
-      "Mash the potatoes with the herb cream cheese. Add saved cooking water little by little UNTIL the mash is smooth and creamy.",
+      "Drain the potatoes, but SAVE some of the cooking water. Mash the potatoes right away.",
+      "Add saved cooking water little by little UNTIL the mash is smooth and creamy. Then stir in the herb cream cheese.",
       "OPTIONAL: Not counting calories? Use milk and butter instead of the cooking water.",
-      "Stir the vegetable mixture through the mash and serve right away with the sausage."
+      "Stir the vegetable mixture through the mash and serve right away with the sausage.",
+      "OPTIONAL: Serve with gravy if you like. I didn't find it necessary myself."
     ],
     "output": "A creamy, green stamppot that's perfect for using up leftover vegetables. My kids loved it, and I found it a tasty stamppot with a nice change of flavours.",
-    "tip": "Use whatever green vegetables you have left: a courgette, frozen spinach, peas or a bit of leftover kale all work. Mashing with the potato cooking water instead of milk and butter saves calories. Any sausage you like goes with it: in Sweden a cheese and bacon sausage (ost & bacon korv) is really good with this, in the Netherlands a smoked sausage (rookworst) is perfect."
+    "tip": "Mashing with the potato cooking water instead of milk and butter saves calories. Any sausage you like goes with it: in Sweden a cheese and bacon sausage (ost & bacon korv) is really good with this, in the Netherlands a smoked sausage (rookworst) is perfect. Have other leftover vegetables? Add them too. I just happened to have a lot of green ones."
   }
 ]
