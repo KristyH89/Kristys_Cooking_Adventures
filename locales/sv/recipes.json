@@ -957,5 +957,47 @@
       "Lägg på de färska jordgubbarna precis innan servering för bästa konsistens.",
       "Kan frysas (utan topping) i upp till 3 månader."
     ]
+  },
+  "green-vegetable-stamppot": {
+    "title": "Grönt potatismos med grönsaker och korv",
+    "imageAlt": "Grönt potatismos med grönsaker format som ett hjärta, med en korv på en vit tallrik",
+    "ingredients": [
+      "1,5 kg mjölig potatis",
+      "1 zucchini",
+      "Några bitar fryst spenat",
+      "1 gul lök",
+      "En näve gröna ärtor (frysta går bra)",
+      "Rester av fryst grönkål (valfritt)",
+      "250 g rökt bacon i bitar",
+      "Färsk vitlök, efter smak",
+      "1 förpackning (cirka 200 ml) färskost med örter",
+      "Valfri korv",
+      "Olivolja",
+      "Smör eller margarin, till stekning",
+      "Salt och svartpeppar"
+    ],
+    "optional": {
+      "label": "VALFRITT",
+      "items": [
+        "Mjölk och smör, i stället för potatisens kokvatten"
+      ]
+    },
+    "steps": [
+      "Skala potatisen och skär den i bitar.",
+      "Koka potatisen i rikligt med saltat vatten i cirka 15 minuter TILLS den är mjuk.",
+      "Hacka under tiden löken och vitlöken och tärna zucchinin.",
+      "Hetta upp en skvätt olivolja i en wok. Stek löken TILLS den är glasig och tillsätt sedan vitlöken.",
+      "Lägg i baconbitarna och stek en kort stund.",
+      "Tillsätt zucchini + spenat + ärtor + grönkål. Stek TILLS spenaten och grönkålen har tinat och zucchinin är mjuk.",
+      "Smaka av med svartpeppar och bara lite salt: baconet är redan salt.",
+      "Stek korven i en stekpanna med lite smör eller margarin, enligt förpackningen.",
+      "Häll av potatisen, men SPARA en del av kokvattnet. Låt potatisen ånga av.",
+      "Häll av överflödig vätska från grönsakerna.",
+      "Mosa potatisen med färskosten. Tillsätt kokvatten lite i taget TILLS moset är slätt och krämigt.",
+      "VALFRITT: Räknar du inte kalorier? Använd mjölk och smör i stället för kokvattnet.",
+      "Rör ner grönsakerna i moset och servera direkt med korven."
+    ],
+    "output": "Ett krämigt, grönt potatismos med grönsaker, perfekt för att ta vara på grönsaksrester. Mina barn älskade det, och jag tyckte det var gott och omväxlande.",
+    "tip": "Använd de gröna grönsaker du har kvar: en zucchini, fryst spenat, ärtor eller en rest grönkål fungerar allt. Att mosa med potatisens kokvatten i stället för mjölk och smör sparar kalorier. Valfri korv passar: i Sverige är ost & bacon korv jättegod till, i Nederländerna passar en rökt korv (rookworst) perfekt."
   }
 }
