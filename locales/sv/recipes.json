@@ -1097,5 +1097,27 @@
     ],
     "output": "Min egen slow cooker-version av butter chicken: en krämig, mild curry med massor av gömda grönsaker, och mjukt hembakat naanbröd till.",
     "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver. Lägg gärna i fler grönsaker efter smak: såsen mixas ändå, så det är ett enkelt sätt att få i sig extra grönsaker. Vill du ha en extra slät sås? Pressa den genom en sil efter mixningen."
+  },
+  "homemade-herb-naan": {
+    "title": "Hembakat naanbröd med örter (snabbt yoghurtbröd)",
+    "imageAlt": "En vit tallrik med en hög hembakade naanbröd med örter på ett träbord",
+    "ingredients": [
+      "270 g självjäsande mjöl, plus extra att strö",
+      "175 ml rörd yoghurt naturell",
+      "1 msk olja",
+      "En nypa salt",
+      "Torkad persilja och vitlökskrydda (färska örter går också bra)"
+    ],
+    "steps": [
+      "Sikta mjölet i en skål. Tillsätt salt + kryddor + olja.",
+      "Tillsätt yoghurten lite i taget. Blanda tills du har en fin deg.",
+      "Knåda degen i cirka 3 minuter, för hand eller i en matberedare. Tillsätt lite extra mjöl om degen kladdar.",
+      "Forma degen till en boll. Strö lite mjöl på bänken och på händerna.",
+      "Dela degen i lika stora bitar. Kavla ut dem eller platta bara till dem med handen.",
+      "Hetta upp en grillpanna eller stekpanna på medelvärme, utan olja.",
+      "Grädda varje naanbröd i cirka 2 minuter per sida tills det är genomgräddat. Degen kan jäsa upp lite under gräddningen."
+    ],
+    "output": "Mjukt, snabbt naanbröd med örter, bakat med yoghurt och utan jäst, så ingen jästid behövs. Gott till en curry, som min butter chicken i slow cooker.",
+    "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver."
   }
 }
