@@ -143,7 +143,7 @@
       "Tillsätt cheddar + örtfärskost. Rör tills såsen är slät och krämig.",
       "Smaka av med salt och svartpeppar.",
       "Blanda pasta + grönsaker + ostsås. Rör tills allt är jämnt täckt.",
-      "Valfritt: Häll blandningen i en ugnsform. Strö över extra riven ost. Gratinera 15–20 minuter i 200°C tills ytan är gyllene.",
+      "VALFRITT: Häll blandningen i en ugnsform. Strö över extra riven ost. Gratinera 15–20 minuter i 200°C tills ytan är gyllene.",
       "Garnera med färsk persilja innan servering."
     ],
     "output": "Krämig mac and cheese full av grönsaker. En nyttigare variant av husmanskost med extra smak, fibrer och näring."
@@ -776,12 +776,12 @@
       "Tillsätt paprika + zucchini. Fräs tills grönsakerna är mjuka.",
       "Koka under tiden orzon i en separat kastrull enligt förpackningen.",
       "Krydda grönsakerna med italienska örter, paprikapulver och svartpeppar.",
-      "Tillsätt vitlöks- och örtfärskosten. Rör tills den har smält och blivit krämig. Valfritt: tillsätt matlagningsgrädde för en fylligare sås.",
+      "Tillsätt vitlöks- och örtfärskosten. Rör tills den har smält och blivit krämig. VALFRITT: tillsätt matlagningsgrädde för en fylligare sås.",
       "Låt blandningen sjuda några minuter tills smakerna har gått ihop.",
       "Tillsätt laxen. Värm kort tills den är genomvarm (låt den INTE bli överkokt).",
       "Häll av orzon. Tillsätt vid behov en skvätt pastavatten i grönsakspannan.",
       "Blanda orzon med grönsaks- och laxblandningen. Rör tills allt är jämnt täckt.",
-      "Valfritt: Strö över riven ost innan servering."
+      "VALFRITT: Strö över riven ost innan servering."
     ],
     "output": "En krämig, smakrik orzorätt med varmrökt lax och färgglada grönsaker: enkel, tröstande och perfekt en stressig kväll.",
     "tip": "Använd frysta grönsaker för att spara tid, då behöver du inte hacka något. Du kan också byta laxen mot kyckling eller färs; stek dem i så fall tidigare."
@@ -807,7 +807,7 @@
       "Förbered grönsakerna: hacka lök, vitlök, morötter och paprika. Lägg dem i pannan.",
       "Tillsätt ärtorna (eller använd en fryst grönsaksblandning för att slippa hacka).",
       "Krydda med paprikapulver, italienska örter och svartpeppar.",
-      "Valfritt: Tillsätt matlagningsgrädde eller annan sås för en fylligare rätt.",
+      "VALFRITT: Tillsätt matlagningsgrädde eller annan sås för en fylligare rätt.",
       "Låt allt puttra några minuter tills grönsakerna är mjuka och smakerna har gått ihop.",
       "Smaka av och justera kryddningen. Servera varm."
     ],
@@ -943,7 +943,7 @@
       "Tillsätt äggen ett i taget och blanda tills de har arbetats in.",
       "Tillsätt gräddfil + vaniljextrakt. Blanda tills smeten är slät.",
       "Vänd ner mjölet i smeten.",
-      "Valfritt: Marmorera 2–3 msk jordgubbssylt i smeten för extra smak.",
+      "VALFRITT: Marmorera 2–3 msk jordgubbssylt i smeten för extra smak.",
       "Häll smeten över botten och jämna till ytan.",
       "Grädda i 150°C i 60 minuter (över- och undervärme).",
       "Stäng av ugnen, låt luckan stå på glänt och låt cheesecaken svalna långsamt.",
@@ -994,9 +994,9 @@
       "Stek korven i en stekpanna med lite smör eller margarin, enligt förpackningen.",
       "Häll av potatisen, men spara en del av kokvattnet. Mosa potatisen direkt.",
       "Tillsätt kokvatten lite i taget tills moset är slätt och krämigt. Rör sedan ner färskosten.",
-      "Valfritt: Räknar du inte kalorier? Använd mjölk och smör i stället för kokvattnet.",
+      "VALFRITT: Räknar du inte kalorier? Använd mjölk och smör i stället för kokvattnet.",
       "Rör ner grönsakerna i moset och servera direkt med korven.",
-      "Valfritt: Servera med sky om du vill. Själv tyckte jag inte att det behövdes."
+      "VALFRITT: Servera med sky om du vill. Själv tyckte jag inte att det behövdes."
     ],
     "output": "Ett krämigt, grönt potatismos med grönsaker, perfekt för att ta vara på grönsaksrester. Mina barn älskade det, och jag tyckte det var gott och omväxlande.",
     "tip": "Att mosa med potatisens kokvatten i stället för mjölk och smör sparar kalorier. Valfri korv passar: i Sverige är ost & bacon korv jättegod till, i Nederländerna passar en rökt korv (rookworst) perfekt. Har du andra grönsaksrester? Lägg i dem också. Jag hade bara råkat ha mycket gröna grönsaker."
@@ -1042,7 +1042,7 @@
           "Tillsätt vitlöken och fräs en kort stund.",
           "Tillsätt garam masala + paprikapulver + kanel + lite salt. Fräs i 1–2 minuter tills det doftar gott.",
           "Lägg i de extra grönsakerna och fräs dem en kort stund.",
-          "Valfritt: Skölj de röda linserna noga i en sil tills vattnet är klart.",
+          "VALFRITT: Skölj de röda linserna noga i en sil tills vattnet är klart.",
           "Häll allt i slow cookern. Tillsätt de krossade tomaterna + spenaten + de röda linserna.",
           "Låt koka i cirka 2 timmar på lägsta läget tills grönsakerna är mjuka."
         ]
@@ -1062,7 +1062,7 @@
           "Lägg den marinerade kycklingen (med marinaden) + paprikan i såsen.",
           "Låt koka i cirka 1 timme på lägsta läget tills kycklingen är genomstekt.",
           "Rör ner smöret. Smaka av med salt och peppar.",
-          "Valfritt: För extra smak kan du först bryna kycklingen runt om i en het grillpanna. Den blir sedan klar i såsen."
+          "VALFRITT: För extra smak kan du först bryna kycklingen runt om i en het grillpanna. Den blir sedan klar i såsen."
         ]
       },
       {
