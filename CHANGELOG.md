@@ -2,6 +2,14 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Choose the number of people on a recipe
+
+- Recipes with `servings` in `recipes.json` now have a **People** stepper (− 4 +) instead of the ½×/1×/2×/3× buttons, so you can choose any number from 1 to 24, for example naan for 6 instead of 4. The quantities at the start of the ingredients are recalculated (4 → 6 is ×1.5), in English, Dutch and Swedish.
+- A "recipe is for 4" link (also NL/SV) appears when you chose another number, and takes you back.
+- The chosen number is remembered per recipe in the browser (localStorage), so a recipe you always make for 6 opens for 6 next time. Without storage (private mode) it simply starts at the recipe's own number.
+- Recipes without `servings` keep the times buttons; adding `servings` to them switches them to the stepper.
+- For now this is the case for the green vegetable stamppot (6), the slow cooker butter chicken (4) and the herb naan (4).
+
 ## New recipe: homemade herb naan
 
 - New recipe "Homemade Herb Naan (Quick Yoghurt Flatbread)" (`homemade-herb-naan`), in English, Dutch and Swedish, in Quick & Easy. The same naan as in the slow cooker butter chicken, as its own recipe for 4, with the baking powder tip.

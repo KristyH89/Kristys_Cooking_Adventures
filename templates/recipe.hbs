@@ -65,21 +65,34 @@
 
       {{!-- Portion buttons and cooking mode (src/recipe-tools.js).
             Hidden until the script runs, so nothing broken shows without it. --}}
-      <div class="recipe-tools" data-recipe-tools {{#if servings}}data-servings="{{servings}}"{{/if}} hidden
-           data-text-servings="{{t en="{n} servings" nl="{n} porties" sv="{n} portioner"}}"
+      <div class="recipe-tools" data-recipe-tools {{#if servings}}data-servings="{{servings}}"{{/if}} data-recipe-slug="{{slug}}" hidden
+           data-text-original="{{t en="recipe is for {n}" nl="recept is voor {n}" sv="receptet är för {n}"}}"
            data-text-amount-note="{{t en="Baking times and pan sizes stay the same, so keep an eye on them." nl="Baktijden en de grootte van de vorm blijven hetzelfde, dus houd ze goed in de gaten." sv="Ugnstider och formstorlek ändras inte, så håll ett öga på dem."}}"
            data-text-cook-start="{{t en="Cooking mode" nl="Kookmodus" sv="Matlagningsläge"}}"
            data-text-cook-stop="{{t en="Stop cooking mode" nl="Stop kookmodus" sv="Avsluta matlagningsläge"}}"
            data-text-cook-on="{{t en="Tap what you have done. Your screen stays on." nl="Tik aan wat je gedaan hebt. Je scherm blijft aan." sv="Tryck på det du har gjort. Skärmen håller sig tänd."}}"
            data-text-cook-no-lock="{{t en="Tap what you have done. (This browser cannot keep the screen on.)" nl="Tik aan wat je gedaan hebt. (Deze browser kan het scherm niet aan houden.)" sv="Tryck på det du har gjort. (Den här webbläsaren kan inte hålla skärmen tänd.)"}}">
+        {{#if servings}}
+        {{!-- The recipe says for how many people it is: choose a number of people. --}}
+        <div class="recipe-tools__amount" role="group" aria-label="{{t en="Number of people" nl="Aantal personen" sv="Antal personer"}}">
+          <span class="pixel-label recipe-tools__label">{{t en="People" nl="Personen" sv="Personer"}}</span>
+          <div class="recipe-tools__stepper">
+            <button type="button" class="recipe-tools__chip" data-servings-change="-1" aria-label="{{t en="One person less" nl="Eén persoon minder" sv="En person färre"}}">−</button>
+            <output class="recipe-tools__count" data-servings-count aria-live="polite">{{servings}}</output>
+            <button type="button" class="recipe-tools__chip" data-servings-change="1" aria-label="{{t en="One person more" nl="Eén persoon meer" sv="En person fler"}}">+</button>
+          </div>
+          <button type="button" class="recipe-tools__reset" data-servings-reset hidden></button>
+        </div>
+        {{else}}
+        {{!-- No number of people in recipes.json (yet): times buttons. --}}
         <div class="recipe-tools__amount" role="group" aria-label="{{t en="Amount" nl="Hoeveelheid" sv="Mängd"}}">
           <span class="pixel-label recipe-tools__label">{{t en="Amount" nl="Hoeveelheid" sv="Mängd"}}</span>
           <button type="button" class="recipe-tools__chip" data-scale="0.5">½×</button>
           <button type="button" class="recipe-tools__chip" data-scale="1" aria-pressed="true">1×</button>
           <button type="button" class="recipe-tools__chip" data-scale="2">2×</button>
           <button type="button" class="recipe-tools__chip" data-scale="3">3×</button>
-          <span class="recipe-tools__servings" data-servings-label aria-live="polite"></span>
         </div>
+        {{/if}}
         <button type="button" class="recipe-tools__cook" data-cook-toggle aria-pressed="false">
           <span class="recipe-tools__cook-icon" aria-hidden="true"></span>
           <span data-cook-text>{{t en="Cooking mode" nl="Kookmodus" sv="Matlagningsläge"}}</span>
