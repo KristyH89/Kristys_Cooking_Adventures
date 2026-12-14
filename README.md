@@ -204,6 +204,8 @@ The coastlines come from [Natural Earth](https://www.naturalearthdata.com/) (pub
 
 A recipe can either have `ingredients` + `steps`, or a `sections` list (for example dough, filling, topping), each with its own `ingredients` and `steps`. Optional fields: `optional`, `storage`, `tip`, `output`. Look at an existing recipe in `recipes.json` for an example of each.
 
+Write the steps as normal sentences: no capitals for words like "until", "into" or "optional" (older recipes used `UNTIL`, `TOT`, `TILLS`; that was changed in December 2026). Capitals are only used for a real warning, like "Do NOT overmix".
+
 Add new recipes at the end of `recipes.json`: the home page shows the newest entries in the "Fresh from the kitchen" strip.
 
 Extra optional fields, all used only when filled in (nothing is guessed):
