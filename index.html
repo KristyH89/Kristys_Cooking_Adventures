@@ -119,7 +119,11 @@
       {{#each latestRecipes}}
       <li class="filmstrip__item">
         <a href="{{route (concat 'recipe/' slug '.html')}}" class="filmstrip__card">
+          {{#if image}}
           <img src="/images/recipe-photos/{{image}}" alt="{{imageAlt}}" class="filmstrip__image" loading="lazy" />
+          {{else}}
+          <span class="filmstrip__image recipe-nophoto" aria-hidden="true"></span>
+          {{/if}}
           <span class="filmstrip__caption">
             {{#if categoryTitle}}<span class="filmstrip__category">{{categoryTitle}}</span>{{/if}}
             <span class="filmstrip__title">{{title}}</span>

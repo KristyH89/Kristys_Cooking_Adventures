@@ -10,7 +10,8 @@
 //
 // vite.config.js reads the same JSON files to know which pages to build,
 // so a new recipe only needs an entry in recipes.json and a photo in
-// public/images/recipe-photos/.
+// public/images/recipe-photos/. The photo can also come later: leave
+// "image" out and the pages show a green pixel pattern instead.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve } from 'path';
@@ -67,7 +68,7 @@ function buildRecipeJsonLd(recipe, lang, categories) {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
     name: recipe.title,
-    image: [`${SITE_URL}/images/recipe-photos/${recipe.image}`],
+    image: recipe.image ? [`${SITE_URL}/images/recipe-photos/${recipe.image}`] : undefined,
     description: recipe.output || recipe.intro,
     author: { '@type': 'Person', name: 'Kristy', url: `${SITE_URL}/${prefixOf(lang)}about.html` },
     url: `${SITE_URL}/${prefixOf(lang)}recipe/${recipe.slug}.html`,

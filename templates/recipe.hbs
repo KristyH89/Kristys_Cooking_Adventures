@@ -14,7 +14,8 @@
   {{#if output}}
   <meta property="og:description" content="{{output}}" />
   {{/if}}
-  <meta property="og:image" content="{{siteUrl}}/images/recipe-photos/{{image}}" />
+  {{!-- No photo yet? Then the green link-preview image of the Food pages is used. --}}
+  <meta property="og:image" content="{{#if image}}{{siteUrl}}/images/recipe-photos/{{image}}{{else}}{{siteUrl}}/images/site/og-food.png{{/if}}" />
   {{> head-languages}}
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,7 +23,7 @@
   {{#if output}}
   <meta name="twitter:description" content="{{output}}" />
   {{/if}}
-  <meta name="twitter:image" content="{{siteUrl}}/images/recipe-photos/{{image}}" />
+  <meta name="twitter:image" content="{{#if image}}{{siteUrl}}/images/recipe-photos/{{image}}{{else}}{{siteUrl}}/images/site/og-food.png{{/if}}" />
 
   <script type="module" src="/src/main.js"></script>
   {{> head-icons}}
@@ -168,6 +169,9 @@
 
     </div>
 
+    {{!-- A recipe without a photo yet ("image" left out of recipes.json)
+         simply shows no photo here. --}}
+    {{#if image}}
     <div class="flex justify-center mt-12">
       <img
         src="/images/recipe-photos/{{image}}"
@@ -175,6 +179,7 @@
         class="rounded-xl shadow-lg max-w-xl w-full"
       />
     </div>
+    {{/if}}
 
   </main>
 
