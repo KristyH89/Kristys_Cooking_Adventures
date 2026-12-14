@@ -1,10 +1,13 @@
 // Recipe tools on every recipe page (templates/recipe.hbs):
 //
-// 1. Amount buttons (½×, 1×, 2×, 3×) that recalculate the quantities at the
-//    start of each ingredient, such as "250 g flour" or "1–2 apples".
-//    Ingredients without a number ("Pinch of salt") stay as they are.
-//    When a recipe has "servings" in recipes.json, the number of servings
-//    is shown next to the buttons as well.
+// 1. Amount: recalculates the quantities at the start of each ingredient,
+//    such as "250 g flour" or "1–2 apples". Ingredients without a number
+//    ("Pinch of salt") stay as they are.
+//    - When a recipe has "servings" in recipes.json, you choose the number
+//      of people with − and + (1 to MAX_PEOPLE). The page remembers your
+//      choice per recipe in this browser (localStorage), so a naan you
+//      always make for 6 opens for 6 next time.
+//    - Without "servings", there are times buttons (½×, 1×, 2×, 3×).
 // 2. Cooking mode: ingredients and steps can be ticked off, the text gets
 //    a bit bigger, and the screen stays on (Screen Wake Lock API) so it
 //    does not go dark with flour on your hands.
@@ -54,26 +57,71 @@ export function scaleIngredient(text, factor) {
   return scaled + text.slice(whole.length);
 }
 
+// Shared by both ways of choosing an amount: scale every ingredient and
+// show the "baking times stay the same" note when the amount changed.
+function applyFactor(tools, items, factor) {
+  items.forEach((item) => { item.textContent = scaleIngredient(item.dataset.original, factor); });
+  const note = tools.querySelector('[data-tools-note]');
+  if (factor !== 1) note.dataset.amount = text(tools, 'textAmountNote');
+  else delete note.dataset.amount;
+  renderNote(note);
+}
+
+const MAX_PEOPLE = 24;
+
+// Remembering the number of people may fail (private mode, storage off);
+// the stepper then simply starts at the recipe's own number.
+const storage = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* ignore */ } },
+  remove(key) { try { localStorage.removeItem(key); } catch { /* ignore */ } },
+};
+
+function setupPeople(tools, items, base) {
+  const count = tools.querySelector('[data-servings-count]');
+  const [less, more] = tools.querySelectorAll('[data-servings-change]');
+  const reset = tools.querySelector('[data-servings-reset]');
+  const key = `kca:servings:${tools.dataset.recipeSlug}`;
+  reset.textContent = `↺ ${text(tools, 'textOriginal').replace('{n}', base)}`;
+
+  const set = (people, remember = true) => {
+    const n = Math.min(MAX_PEOPLE, Math.max(1, people));
+    count.textContent = String(n);
+    less.disabled = n <= 1;
+    more.disabled = n >= MAX_PEOPLE;
+    reset.hidden = n === base;
+    if (remember) {
+      if (n === base) storage.remove(key);
+      else storage.set(key, String(n));
+    }
+    applyFactor(tools, items, n / base);
+  };
+
+  less.addEventListener('click', () => set(Number(count.textContent) - 1));
+  more.addEventListener('click', () => set(Number(count.textContent) + 1));
+  reset.addEventListener('click', () => set(base));
+
+  const saved = Number(storage.get(key));
+  set(saved >= 1 ? saved : base, false);
+}
+
+function setupTimes(tools, items) {
+  const chips = [...tools.querySelectorAll('[data-scale]')];
+  const choose = (factor) => {
+    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(Number(chip.dataset.scale) === factor)));
+    applyFactor(tools, items, factor);
+  };
+  chips.forEach((chip) => chip.addEventListener('click', () => choose(Number(chip.dataset.scale))));
+  choose(1);
+}
+
 function setupAmount(tools, recipe) {
   const items = [...recipe.querySelectorAll('[data-ingredient]')];
   items.forEach((item) => { item.dataset.original = item.textContent.trim(); });
 
-  const chips = [...tools.querySelectorAll('[data-scale]')];
-  const servingsLabel = tools.querySelector('[data-servings-label]');
-  const servings = Number(tools.dataset.servings) || 0;
-  const note = tools.querySelector('[data-tools-note]');
-
-  const apply = (factor) => {
-    items.forEach((item) => { item.textContent = scaleIngredient(item.dataset.original, factor); });
-    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(Number(chip.dataset.scale) === factor)));
-    if (servings) servingsLabel.textContent = text(tools, 'textServings').replace('{n}', formatQty(servings * factor));
-    if (factor !== 1) note.dataset.amount = text(tools, 'textAmountNote');
-    else delete note.dataset.amount;
-    renderNote(note);
-  };
-
-  chips.forEach((chip) => chip.addEventListener('click', () => apply(Number(chip.dataset.scale))));
-  apply(1);
+  const base = Number(tools.dataset.servings) || 0;
+  if (base) setupPeople(tools, items, base);
+  else setupTimes(tools, items);
 }
 
 // The note line under the tools can hold two messages at once.

@@ -2014,11 +2014,46 @@ kbd {
   color: #ffffff;
 }
 
-.recipe-tools__servings {
-  margin-left: 0.35rem;
+/* Number of people: − 4 + */
+.recipe-tools__stepper {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.recipe-tools__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.6rem;
+  border-block: 2px solid var(--color-food);
+  background: #ffffff;
+  color: var(--color-food-strong);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* the pixel font makes a 6 look like an E */
+}
+
+.recipe-tools__stepper .recipe-tools__chip { font-size: 1.1rem; line-height: 1; }
+
+.recipe-tools__chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #ffffff;
+}
+
+.recipe-tools__reset {
+  margin-left: 0.4rem;
+  padding: 0.2rem 0.1rem;
+  border: 0;
+  background: none;
   font-size: 0.9rem;
   color: rgb(43 42 40 / 0.7);
+  text-decoration: underline dashed rgb(54 151 111 / 0.6);
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
+
+.recipe-tools__reset:hover { color: var(--color-food-strong); }
+.recipe-tools__reset[hidden] { display: none; }
 
 .recipe-tools__cook {
   display: inline-flex;
