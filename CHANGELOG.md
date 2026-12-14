@@ -2,6 +2,10 @@
 
 All notable changes to this website are listed here, newest first.
 
+## Recipe steps without capitalised words
+
+- In all recipes and all three languages, words like UNTIL/INTO (English), TOT/IN/DOOR (Dutch) and TILLS/TILL/I (Swedish) are now written in normal lower case. Kristy found the capitals looked odd. "OPTIONAL:" (OPTIONEEL, VALFRITT) at the start of a step and real warnings (NOT, NIET, INTE) keep their capitals. The optional-ingredients headings are unchanged.
+
 ## New recipe: slow cooker butter chicken with naan
 
 - New recipe "Slow Cooker Butter Chicken with Homemade Naan" (`slow-cooker-butter-chicken-with-naan`), in English, Dutch and Swedish, in the categories Main Dishes and Slow & Special. Kristy's own slow cooker version, based on two recipes she combined: the chicken marinates overnight, the sauce (started in the afternoon, after lunch) with extra vegetables (carrot, courgette, bell pepper, spinach, as much as you like, and optionally up to 75 g rinsed red lentils) cooks low for about 2 hours and is puréed, then the chicken and extra bell pepper go in for about 1 hour. With her homemade yoghurt naan.
