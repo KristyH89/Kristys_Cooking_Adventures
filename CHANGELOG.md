@@ -2,6 +2,13 @@
 
 All notable changes to this website are listed here, newest first.
 
+## New recipe: slow cooker butter chicken with naan
+
+- New recipe "Slow Cooker Butter Chicken with Homemade Naan" (`slow-cooker-butter-chicken-with-naan`), in English, Dutch and Swedish, in the categories Main Dishes and Slow & Special. Kristy's own slow cooker version, based on two recipes she combined: the chicken marinates overnight, the sauce with extra vegetables (carrot, courgette, bell pepper, spinach) cooks low for about 2 hours and is puréed, then the chicken and extra bell pepper go in for about 1 hour. With her homemade yoghurt naan.
+- 4 servings. The recipe is written in sections (marinade, sauce, finishing, naan, serving).
+- Tip for making the naan without self-raising flour: plain flour with about 1 tsp (4–5 g) baking powder per 100 g, the ratio Dr. Oetker gives (1½ tsp per 150 g).
+- A recipe can now go online before its photo is ready: leave `image` out of `recipes.json` and the category cards and home strip show a soft green pixel pattern (`.recipe-nophoto` in `src/style.css`). This recipe has no photo yet.
+
 ## New recipe: green vegetable stamppot
 
 - New recipe "Green Vegetable Stamppot with Sausage" (`green-vegetable-stamppot`), in English, Dutch and Swedish, in the categories Easy Recipes and Main Dishes. Kristy's own version: a stamppot for using up leftover green vegetables, mashed with herb cream cheese and the potato cooking water (or milk and butter), with any sausage you like.
