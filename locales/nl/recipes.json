@@ -1032,7 +1032,8 @@
           "1 tl paprikapoeder",
           "Een snufje kaneel",
           "1 blik (400 g) tomatenblokjes",
-          "Extra groente, bijvoorbeeld wortel, courgette, paprika en een paar blokjes diepvriesspinazie",
+          "Extra groente naar wens, zoveel als je wilt, bijvoorbeeld wortel, courgette, paprika en een paar blokjes diepvriesspinazie",
+          "Maximaal 75 g rode linzen (optioneel)",
           "Peper en zout"
         ],
         "steps": [
@@ -1041,7 +1042,8 @@
           "Voeg de knoflook toe en bak even mee.",
           "Voeg garam masala + paprikapoeder + kaneel + wat zout toe. Bak 1–2 minuten mee TOT het lekker ruikt.",
           "Voeg de extra groente toe en bak even mee.",
-          "Doe alles IN de slowcooker. Voeg de tomatenblokjes + spinazieblokjes toe.",
+          "OPTIONEEL: Spoel de rode linzen goed af in een zeef TOT het water helder is.",
+          "Doe alles IN de slowcooker. Voeg de tomatenblokjes + spinazieblokjes + rode linzen toe.",
           "Laat ongeveer 2 uur op de laagste stand garen TOT de groente zacht is."
         ]
       },
@@ -1095,6 +1097,6 @@
       }
     ],
     "output": "Mijn eigen slowcookerversie van butter chicken: een romige, milde curry met veel verstopte groente, met zacht zelfgemaakt naanbrood erbij.",
-    "tip": "Geen zelfrijzend bakmeel? Gebruik gewone bloem met bakpoeder: ongeveer 1 tl (4–5 g) bakpoeder per 100 g bloem. Voor dit naanbrood is dat 270 g bloem met ongeveer 2½ tl (11–12 g) bakpoeder. Wil je de saus extra glad? Haal hem na het pureren door een zeef."
+    "tip": "Geen zelfrijzend bakmeel? Gebruik gewone bloem met bakpoeder: ongeveer 1 tl (4–5 g) bakpoeder per 100 g bloem. Voor dit naanbrood is dat 270 g bloem met ongeveer 2½ tl (11–12 g) bakpoeder. Voeg gerust meer groente toe naar wens: de saus wordt toch gepureerd, dus zo krijg je makkelijk extra groente binnen. Wil je de saus extra glad? Haal hem na het pureren door een zeef."
   }
 }

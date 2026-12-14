@@ -1032,7 +1032,8 @@
           "1 tsk paprikapulver",
           "En nypa kanel",
           "1 burk (400 g) krossade tomater",
-          "Extra grönsaker, till exempel morot, zucchini, paprika och några bitar fryst spenat",
+          "Extra grönsaker, så mycket du vill, till exempel morot, zucchini, paprika och några bitar fryst spenat",
+          "Högst 75 g röda linser (valfritt)",
           "Salt och peppar"
         ],
         "steps": [
@@ -1041,7 +1042,8 @@
           "Tillsätt vitlöken och fräs en kort stund.",
           "Tillsätt garam masala + paprikapulver + kanel + lite salt. Fräs i 1–2 minuter TILLS det doftar gott.",
           "Lägg i de extra grönsakerna och fräs dem en kort stund.",
-          "Häll allt I slow cookern. Tillsätt de krossade tomaterna + spenaten.",
+          "VALFRITT: Skölj de röda linserna noga i en sil TILLS vattnet är klart.",
+          "Häll allt I slow cookern. Tillsätt de krossade tomaterna + spenaten + de röda linserna.",
           "Låt koka i cirka 2 timmar på lägsta läget TILLS grönsakerna är mjuka."
         ]
       },
@@ -1095,6 +1097,6 @@
       }
     ],
     "output": "Min egen slow cooker-version av butter chicken: en krämig, mild curry med massor av gömda grönsaker, och mjukt hembakat naanbröd till.",
-    "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver. Vill du ha en extra slät sås? Pressa den genom en sil efter mixningen."
+    "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver. Lägg gärna i fler grönsaker efter smak: såsen mixas ändå, så det är ett enkelt sätt att få i sig extra grönsaker. Vill du ha en extra slät sås? Pressa den genom en sil efter mixningen."
   }
 }
