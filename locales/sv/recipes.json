@@ -1057,7 +1057,7 @@
         ],
         "steps": [
           "Mixa såsen med en stavmixer tills den är slät. Har din slow cooker en löstagbar inre gryta? Ta då ut den först.",
-          "Rör ner det mesta av grädden. Spara lite till serveringen.",
+          "Rör ner grädden.",
           "Skär paprikan i strimlor eller bitar.",
           "Lägg den marinerade kycklingen (med marinaden) + paprikan i såsen.",
           "Låt koka i cirka 1 timme på lägsta läget tills kycklingen är genomstekt.",
@@ -1087,10 +1087,11 @@
       {
         "title": "Servering",
         "ingredients": [
-          "Ris"
+          "Ris",
+          "Lite extra grekisk yoghurt"
         ],
         "steps": [
-          "Ringla den sparade grädden över curryn. Servera med ris och det varma naanbrödet."
+          "Servera curryn med ris, det varma naanbrödet och en klick extra yoghurt."
         ]
       }
     ],
