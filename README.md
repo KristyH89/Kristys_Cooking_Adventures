@@ -197,7 +197,7 @@ The coastlines come from [Natural Earth](https://www.naturalearthdata.com/) (pub
 
 ## 🍳 Adding a recipe
 
-1. Put the photo in `public/images/recipe-photos/`.
+1. Put the photo in `public/images/recipe-photos/`. No photo yet? Leave `image` and `imageAlt` out: the recipe page then shows no photo, the category cards and the home strip show a soft green pixel pattern, and link previews use the green Food image. Add the photo later and it replaces the pattern everywhere.
 2. Add an entry to `recipes.json`. The `slug` becomes the address: `"slug": "pancakes"` gives `/recipe/pancakes.html`. Use one or more category slugs from `categories.json` in `"category"`.
 3. Add the Dutch and Swedish text under the same slug in `locales/nl/recipes.json` and `locales/sv/recipes.json` (see "Languages"). Write the quantity first in every language (`"250 g bloem"`, `"1 tsk salt"`), so the amount buttons still work.
 4. Run `npm run dev` to check it, then commit and push. Vercel builds and publishes it automatically.

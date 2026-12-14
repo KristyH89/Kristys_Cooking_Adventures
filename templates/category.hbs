@@ -33,7 +33,12 @@
       {{#each recipes}}
       <a href="{{route (concat 'recipe/' this.slug '.html')}}" class="block group">
         <div class="rounded-xl overflow-hidden shadow-lg bg-white">
+          {{#if this.image}}
           <img src="/images/recipe-photos/{{this.image}}" alt="{{this.imageAlt}}" class="w-full h-56 object-cover group-hover:scale-105" />
+          {{else}}
+          {{!-- No photo yet: a soft green pixel pattern (.recipe-nophoto in src/style.css) --}}
+          <span class="recipe-nophoto block w-full h-56" aria-hidden="true"></span>
+          {{/if}}
           <div class="p-4 text-center"><h2 class="text-lg font-semibold">{{this.title}}</h2></div>
         </div>
       </a>

@@ -1000,5 +1000,103 @@
     ],
     "output": "Ett krämigt, grönt potatismos med grönsaker, perfekt för att ta vara på grönsaksrester. Mina barn älskade det, och jag tyckte det var gott och omväxlande.",
     "tip": "Att mosa med potatisens kokvatten i stället för mjölk och smör sparar kalorier. Valfri korv passar: i Sverige är ost & bacon korv jättegod till, i Nederländerna passar en rökt korv (rookworst) perfekt. Har du andra grönsaksrester? Lägg i dem också. Jag hade bara råkat ha mycket gröna grönsaker."
+  },
+  "slow-cooker-butter-chicken-with-naan": {
+    "title": "Butter chicken i slow cooker med hembakat naanbröd",
+    "imageAlt": "Butter chicken med ris i en vit skål, med ett örtnaanbröd och en sked, på ett träbord",
+    "sections": [
+      {
+        "title": "Marinad (kvällen innan)",
+        "ingredients": [
+          "400 g kycklingbröstfilé eller kycklinglårfilé",
+          "2 msk grekisk yoghurt",
+          "2 vitlöksklyftor",
+          "2 tsk citronsaft",
+          "1 msk garam masala",
+          "Salt"
+        ],
+        "steps": [
+          "Skär kycklingen I bitar på cirka 3–4 cm. Lägg dem i en stor skål.",
+          "Hacka eller riv vitlöken fint.",
+          "Tillsätt grekisk yoghurt + vitlök + citronsaft + garam masala + lite salt. Blanda TILLS all kyckling är täckt.",
+          "Täck över skålen och låt stå i kylen över natten, så att smakerna verkligen drar in. Ont om tid? Minst 1 timme går också."
+        ]
+      },
+      {
+        "title": "Sås (på morgonen, slow cooker)",
+        "ingredients": [
+          "2 gula lökar",
+          "2 vitlöksklyftor",
+          "2 msk solrosolja",
+          "1 msk garam masala",
+          "1 tsk paprikapulver",
+          "En nypa kanel",
+          "1 burk (400 g) krossade tomater",
+          "Extra grönsaker, så mycket du vill, till exempel morot, zucchini, paprika och några bitar fryst spenat",
+          "Högst 75 g röda linser (valfritt)",
+          "Salt och peppar"
+        ],
+        "steps": [
+          "Hacka löken och vitlöken. Skär de extra grönsakerna I bitar.",
+          "Hetta upp solrosoljan i en stekpanna. Fräs löken försiktigt TILLS den är glasig.",
+          "Tillsätt vitlöken och fräs en kort stund.",
+          "Tillsätt garam masala + paprikapulver + kanel + lite salt. Fräs i 1–2 minuter TILLS det doftar gott.",
+          "Lägg i de extra grönsakerna och fräs dem en kort stund.",
+          "VALFRITT: Skölj de röda linserna noga i en sil TILLS vattnet är klart.",
+          "Häll allt I slow cookern. Tillsätt de krossade tomaterna + spenaten + de röda linserna.",
+          "Låt koka i cirka 2 timmar på lägsta läget TILLS grönsakerna är mjuka."
+        ]
+      },
+      {
+        "title": "Gör klart curryn",
+        "ingredients": [
+          "100 ml vispgrädde eller matlagningsgrädde",
+          "1 paprika, för extra tuggmotstånd",
+          "2 msk osaltat smör",
+          "Salt och peppar"
+        ],
+        "steps": [
+          "Mixa såsen med en stavmixer TILLS den är slät. Har din slow cooker en löstagbar inre gryta? Ta då ut den först.",
+          "Rör ner det mesta av grädden. Spara lite till serveringen.",
+          "Skär paprikan I strimlor eller bitar.",
+          "Lägg den marinerade kycklingen (med marinaden) + paprikan i såsen.",
+          "Låt koka i cirka 1 timme på lägsta läget TILLS kycklingen är genomstekt.",
+          "Rör ner smöret. Smaka av med salt och peppar.",
+          "VALFRITT: För extra smak kan du först bryna kycklingen runt om i en het grillpanna. Den blir sedan klar i såsen."
+        ]
+      },
+      {
+        "title": "Hembakat naanbröd",
+        "ingredients": [
+          "270 g självjäsande mjöl, plus extra att strö",
+          "175 ml rörd yoghurt naturell",
+          "1 msk olja",
+          "En nypa salt",
+          "Torkad persilja och vitlökskrydda (färska örter går också bra)"
+        ],
+        "steps": [
+          "Sikta mjölet I en skål. Tillsätt salt + kryddor + olja.",
+          "Tillsätt yoghurten lite i taget. Blanda TILLS du har en fin deg.",
+          "Knåda degen i cirka 3 minuter, för hand eller i en matberedare. Tillsätt lite extra mjöl om degen kladdar.",
+          "Forma degen TILL en boll. Strö lite mjöl på bänken och på händerna.",
+          "Dela degen I lika stora bitar. Kavla ut dem eller platta bara till dem med handen.",
+          "Hetta upp en grillpanna eller stekpanna på medelvärme, utan olja.",
+          "Grädda varje naanbröd i cirka 2 minuter per sida TILLS det är genomgräddat. Degen kan jäsa upp lite under gräddningen."
+        ]
+      },
+      {
+        "title": "Servering",
+        "ingredients": [
+          "Ris",
+          "Färsk koriander",
+          "Mangochutney (valfritt)"
+        ],
+        "steps": [
+          "Ringla den sparade grädden över curryn. Strö över koriander och servera med ris och det varma naanbrödet."
+        ]
+      }
+    ],
+    "output": "Min egen slow cooker-version av butter chicken: en krämig, mild curry med massor av gömda grönsaker, och mjukt hembakat naanbröd till.",
+    "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver. Lägg gärna i fler grönsaker efter smak: såsen mixas ändå, så det är ett enkelt sätt att få i sig extra grönsaker. Vill du ha en extra slät sås? Pressa den genom en sil efter mixningen."
   }
 }
