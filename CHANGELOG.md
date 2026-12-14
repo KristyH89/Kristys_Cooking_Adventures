@@ -5,7 +5,7 @@ All notable changes to this website are listed here, newest first.
 ## New recipe: slow cooker butter chicken with naan
 
 - New recipe "Slow Cooker Butter Chicken with Homemade Naan" (`slow-cooker-butter-chicken-with-naan`), in English, Dutch and Swedish, in the categories Main Dishes and Slow & Special. Kristy's own slow cooker version, based on two recipes she combined: the chicken marinates overnight, the sauce with extra vegetables (carrot, courgette, bell pepper, spinach) cooks low for about 2 hours and is puréed, then the chicken and extra bell pepper go in for about 1 hour. With her homemade yoghurt naan.
-- 4 servings. The recipe is written in sections (marinade, sauce, finishing, naan, serving).
+- Chicken breast or chicken thigh both work (Kristy used breast). 4 servings. The recipe is written in sections (marinade, sauce, finishing, naan, serving).
 - Photo `public/images/recipe-photos/slow-cooker-butter-chicken-with-naan.jpg` (Kristy's own photo, empty table on the sides cropped off, resized to 2048 px wide, camera data removed).
 - Tip for making the naan without self-raising flour: plain flour with about 1 tsp (4–5 g) baking powder per 100 g, the ratio Dr. Oetker gives (1½ tsp per 150 g).
 - A recipe can now go online before its photo is ready: leave `image` out of `recipes.json` and the category cards and home strip show a soft green pixel pattern (`.recipe-nophoto` in `src/style.css`).
