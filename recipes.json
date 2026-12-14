@@ -1150,5 +1150,106 @@
     ],
     "output": "A creamy, green stamppot that's perfect for using up leftover vegetables. My kids loved it, and I found it a tasty stamppot with a nice change of flavours.",
     "tip": "Mashing with the potato cooking water instead of milk and butter saves calories. Any sausage you like goes with it: in Sweden a cheese and bacon sausage (ost & bacon korv) is really good with this, in the Netherlands a smoked sausage (rookworst) is perfect. Have other leftover vegetables? Add them too. I just happened to have a lot of green ones."
+  },
+  {
+    "slug": "slow-cooker-butter-chicken-with-naan",
+    "title": "Slow Cooker Butter Chicken with Homemade Naan",
+    "servings": 4,
+    "category": [
+      "main-dishes",
+      "slow-special"
+    ],
+    "sections": [
+      {
+        "title": "Marinade (the evening before)",
+        "ingredients": [
+          "400 g chicken thigh fillets",
+          "2 tbsp Greek yoghurt",
+          "2 cloves garlic",
+          "2 tsp lemon juice",
+          "1 tbsp garam masala",
+          "Salt"
+        ],
+        "steps": [
+          "Cut the chicken INTO pieces of about 3–4 cm. Put them in a large bowl.",
+          "Chop or grate the garlic finely.",
+          "Add Greek yoghurt + garlic + lemon juice + garam masala + a little salt. Mix UNTIL all the chicken is coated.",
+          "Cover the bowl and leave it in the fridge overnight, so the flavours can really soak in. Short on time? At least 1 hour also works."
+        ]
+      },
+      {
+        "title": "Sauce (in the morning, slow cooker)",
+        "ingredients": [
+          "2 onions",
+          "2 cloves garlic",
+          "2 tbsp sunflower oil",
+          "1 tbsp garam masala",
+          "1 tsp paprika powder",
+          "A pinch of cinnamon",
+          "1 tin (400 g) chopped tomatoes",
+          "Extra vegetables, for example carrot, courgette, bell pepper and a few cubes of frozen spinach",
+          "Salt and pepper"
+        ],
+        "steps": [
+          "Chop the onions and garlic. Cut the extra vegetables INTO pieces.",
+          "Heat the sunflower oil in a frying pan. Fry the onions gently UNTIL translucent.",
+          "Add the garlic and fry briefly.",
+          "Add garam masala + paprika powder + cinnamon + a little salt. Fry for 1–2 minutes UNTIL fragrant.",
+          "Add the extra vegetables and fry them briefly.",
+          "Put everything INTO the slow cooker. Add the chopped tomatoes + spinach cubes.",
+          "Cook for about 2 hours on the lowest setting UNTIL the vegetables are soft."
+        ]
+      },
+      {
+        "title": "Finishing the curry",
+        "ingredients": [
+          "100 ml whipping cream or cooking cream",
+          "1 bell pepper, for extra bite",
+          "2 tbsp unsalted butter",
+          "Salt and pepper"
+        ],
+        "steps": [
+          "Purée the sauce with a hand blender UNTIL smooth. Does your slow cooker have a removable pot? Take it out first.",
+          "Stir in most of the cream. Keep a little aside for serving.",
+          "Cut the bell pepper INTO strips or pieces.",
+          "Add the marinated chicken (with the marinade) + bell pepper to the sauce.",
+          "Cook for about 1 hour on the lowest setting UNTIL the chicken is cooked through.",
+          "Stir in the butter. Season with salt and pepper.",
+          "OPTIONAL: For extra flavour, brown the chicken in a hot grill pan before adding it. It finishes cooking in the sauce."
+        ]
+      },
+      {
+        "title": "Homemade naan",
+        "ingredients": [
+          "270 g self-raising flour, plus extra for dusting",
+          "175 ml plain stirred yoghurt",
+          "1 tbsp oil",
+          "A pinch of salt",
+          "Dried parsley and garlic herbs (fresh is fine too)"
+        ],
+        "steps": [
+          "Sift the self-raising flour INTO a bowl. Add salt + herbs + oil.",
+          "Add the yoghurt little by little. Mix UNTIL you have a good dough.",
+          "Knead for about 3 minutes, by hand or in a food processor. Add a little extra flour if the dough sticks.",
+          "Shape the dough INTO a ball. Dust your worktop and hands with flour.",
+          "Divide the dough INTO equal portions. Roll them out with a rolling pin or just flatten them by hand.",
+          "Heat a grill pan or frying pan over medium heat, without oil.",
+          "Cook each naan for about 2 minutes per side UNTIL cooked through. The dough may rise a little while cooking."
+        ]
+      },
+      {
+        "title": "To serve",
+        "ingredients": [
+          "Rice",
+          "Fresh coriander",
+          "Mango chutney (optional)"
+        ],
+        "steps": [
+          "Drizzle the curry with the cream you kept aside. Sprinkle with coriander and serve with rice and the warm naan."
+        ]
+      }
+    ],
+    "output": "My own slow cooker version of butter chicken: a creamy, mild curry with lots of hidden vegetables, and soft homemade naan on the side.",
+    "tip": "No self-raising flour? Use plain flour with baking powder: about 1 tsp (4–5 g) baking powder per 100 g flour. For this naan that is 270 g flour with about 2½ tsp (11–12 g) baking powder. Want an extra smooth sauce? Press it through a sieve after blending."
   }
 ]
