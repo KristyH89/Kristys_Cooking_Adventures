@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## New recipe: homemade herb naan
+
+- New recipe "Homemade Herb Naan (Quick Yoghurt Flatbread)" (`homemade-herb-naan`), in English, Dutch and Swedish, in Quick & Easy. The same naan as in the slow cooker butter chicken, as its own recipe for 4, with the baking powder tip.
+- Photo `public/images/recipe-photos/homemade-herb-naan.jpg` (Kristy's own photo, cropped to 3:2, resized to 2048 px wide, camera data removed).
+
 ## Recipe steps without capitalised words
 
 - In all recipes and all three languages, words like UNTIL/INTO (English), TOT/IN/DOOR (Dutch) and TILLS/TILL/I (Swedish) are now written in normal lower case. Kristy found the capitals looked odd. "OPTIONAL:" (OPTIONEEL, VALFRITT) at the start of a step and real warnings (NOT, NIET, INTE) keep their capitals. The optional-ingredients headings are unchanged.

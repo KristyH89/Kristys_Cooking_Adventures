@@ -1097,5 +1097,27 @@
     ],
     "output": "Mijn eigen slowcookerversie van butter chicken: een romige, milde curry met veel verstopte groente, met zacht zelfgemaakt naanbrood erbij.",
     "tip": "Geen zelfrijzend bakmeel? Gebruik gewone bloem met bakpoeder: ongeveer 1 tl (4–5 g) bakpoeder per 100 g bloem. Voor dit naanbrood is dat 270 g bloem met ongeveer 2½ tl (11–12 g) bakpoeder. Voeg gerust meer groente toe naar wens: de saus wordt toch gepureerd, dus zo krijg je makkelijk extra groente binnen. Wil je de saus extra glad? Haal hem na het pureren door een zeef."
+  },
+  "homemade-herb-naan": {
+    "title": "Zelfgemaakt kruidennaanbrood (snel yoghurtbrood)",
+    "imageAlt": "Een wit bord met een stapel zelfgemaakt kruidennaanbrood op een houten tafel",
+    "ingredients": [
+      "270 g zelfrijzend bakmeel, plus extra om te bestuiven",
+      "175 ml roeryoghurt",
+      "1 el olie",
+      "Een snufje zout",
+      "Gedroogde peterselie en knoflookkruiden (vers kan natuurlijk ook)"
+    ],
+    "steps": [
+      "Zeef het zelfrijzend bakmeel in een kom. Voeg zout + kruiden + olie toe.",
+      "Voeg beetje bij beetje de yoghurt toe. Meng tot je een goed deeg hebt.",
+      "Kneed het deeg ongeveer 3 minuten goed door, met de hand of met een keukenmachine. Voeg eventueel wat extra meel toe tegen het plakken.",
+      "Maak een bal van het deeg. Bestrooi je werkblad en je handen met wat bakmeel.",
+      "Verdeel het deeg in gelijke porties. Rol ze uit met een deegroller of druk ze gewoon plat met de hand.",
+      "Verhit een grillpan of koekenpan op middelhoog vuur, zonder olie.",
+      "Bak elk naanbrood ongeveer 2 minuten per kant tot het gaar is. Het deeg kan tijdens het bakken een beetje rijzen."
+    ],
+    "output": "Zacht, snel naanbrood met kruiden, gemaakt met yoghurt en zonder gist, dus zonder rijstijd. Heerlijk bij een curry, zoals mijn butter chicken uit de slowcooker.",
+    "tip": "Geen zelfrijzend bakmeel? Gebruik gewone bloem met bakpoeder: ongeveer 1 tl (4–5 g) bakpoeder per 100 g bloem. Voor dit naanbrood is dat 270 g bloem met ongeveer 2½ tl (11–12 g) bakpoeder."
   }
 }
