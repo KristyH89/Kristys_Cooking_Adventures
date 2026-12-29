@@ -4,7 +4,7 @@ All notable changes to this website are listed here, newest first.
 
 ## New recipe: French onion soup
 
-- New recipe "French Onion Soup with Cheese Toast" (`french-onion-soup`), in English, Dutch and Swedish, in Main Dishes and Slow & Special. 4 servings, without wine. Written the way Kristy made it: beef stock cubes, a little extra sugar, ordinary bread and semi-matured Gouda. Apple cider vinegar, Gruyère, baguette and ready-made stock are listed as optional or alternatives. A line at the top says it is also enough as lunch for 3.
+- New recipe "French Onion Soup with Cheese Toast" (`french-onion-soup`), in English, Dutch and Swedish, in Main Dishes and Slow & Special. 4 servings, without wine. Written the way Kristy made it: beef stock cubes, 1½ tbsp sugar, 6 slices of ordinary bread and semi-matured Gouda. Apple cider vinegar, Gruyère, baguette and ready-made stock are listed as optional or alternatives. A line at the top says it is also enough as lunch for 3.
 - Photo `public/images/recipe-photos/french-onion-soup.jpg` (Kristy's own photo, cropped to 3:2, camera data removed).
 
 ## New recipe: homemade herb naan
