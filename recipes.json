@@ -1282,5 +1282,56 @@
     ],
     "output": "Soft, quick naan with herbs, made with yoghurt and no yeast, so no rising time. Lovely with a curry like my slow cooker butter chicken.",
     "tip": "No self-raising flour? Use plain flour with baking powder: about 1 tsp (4–5 g) baking powder per 100 g flour. For this naan that is 270 g flour with about 2½ tsp (11–12 g) baking powder."
+  },
+  {
+    "slug": "french-onion-soup",
+    "title": "French Onion Soup with Cheese Toast",
+    "image": "french-onion-soup.jpg",
+    "imageAlt": "French onion soup in a white plate, topped with a slice of toast with melted cheese, on a wooden table",
+    "servings": 4,
+    "category": [
+      "main-dishes",
+      "slow-special"
+    ],
+    "ingredients": [
+      "1 kg yellow onions",
+      "40 g butter",
+      "1 tbsp olive oil",
+      "1/2 tsp salt",
+      "1 tsp sugar, or a little more to taste (I used a bit more)",
+      "2 cloves garlic",
+      "1½ tbsp plain flour",
+      "2 beef stock cubes",
+      "1.2 litres hot water",
+      "1 tsp dried thyme",
+      "2 bay leaves",
+      "1/4 tsp black pepper",
+      "4 slices of ordinary bread",
+      "150 g semi-matured Gouda (Dutch jong belegen), sliced or grated"
+    ],
+    "optional": {
+      "label": "OPTIONAL / ALTERNATIVES",
+      "items": [
+        "1 tbsp apple cider vinegar, for a fresh, slightly sour touch",
+        "150 g Gruyère instead of the Gouda (Emmental or Västerbotten also works)",
+        "8 slices of baguette instead of ordinary bread",
+        "1.2 litres ready-made beef stock instead of the stock cubes and water"
+      ]
+    },
+    "steps": [
+      "Peel the onions and cut them into thin half rings. Chop the garlic finely.",
+      "Heat the butter + olive oil in a wide, deep pan or a large cooking pot. Add the onions + salt. Cook with the lid on over medium-high heat for about 15 minutes until soft. Stir now and then.",
+      "Take off the lid and stir in the sugar. Cook over medium-low heat for about 35 minutes until golden brown, stirring regularly. Do the onions stick? Add a splash of water and scrape the bottom of the pan.",
+      "Add the garlic and fry for 1 minute. Sprinkle the flour over the onions and stir for another 2 minutes.",
+      "Dissolve the stock cubes in the hot water. Pour the stock into the pan while stirring and scrape the bottom well.",
+      "Add the thyme + bay leaves. Simmer gently for about 25 minutes.",
+      "Remove the bay leaves. Add the pepper, taste, and only then add extra salt if needed.",
+      "OPTIONAL: Stir in the apple cider vinegar.",
+      "Heat the oven grill. Toast the bread on both sides until light golden brown. Stay close, it goes fast.",
+      "Put the cheese on the bread and grill for about 3 minutes until the cheese has melted.",
+      "Ladle the soup into bowls or deep plates and put the cheese toast on top."
+    ],
+    "output": "A warming onion soup full of sweet, slowly cooked onions, with melted cheese toast on top. Made without wine, with ordinary bread and cheese.",
+    "tip": "Take your time with the onions: the browner they get, the more flavour the soup has. Stock cubes and cheese are already salty, so taste before adding extra salt. You can make the soup a day ahead and toast the bread just before serving."
   }
 ]

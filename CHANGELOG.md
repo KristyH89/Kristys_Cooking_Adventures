@@ -2,6 +2,11 @@
 
 All notable changes to this website are listed here, newest first.
 
+## New recipe: French onion soup
+
+- New recipe "French Onion Soup with Cheese Toast" (`french-onion-soup`), in English, Dutch and Swedish, in Main Dishes and Slow & Special. 4 servings, without wine. Written the way Kristy made it: beef stock cubes, a little extra sugar, ordinary bread and semi-matured Gouda. Apple cider vinegar, Gruyère, baguette and ready-made stock are listed as optional or alternatives.
+- Photo `public/images/recipe-photos/french-onion-soup.jpg` (Kristy's own photo, cropped to 3:2, camera data removed).
+
 ## New recipe: homemade herb naan
 
 - New recipe "Homemade Herb Naan (Quick Yoghurt Flatbread)" (`homemade-herb-naan`), in English, Dutch and Swedish, in Quick & Easy. The same naan as in the slow cooker butter chicken, as its own recipe for 4, with the baking powder tip.
