@@ -1119,5 +1119,49 @@
     ],
     "output": "Mjukt, snabbt naanbröd med örter, bakat med yoghurt och utan jäst, så ingen jästid behövs. Gott till en curry, som min butter chicken i slow cooker.",
     "tip": "Inget självjäsande mjöl? I Sverige är det inte så vanligt, men vanligt vetemjöl med bakpulver fungerar lika bra: cirka 1 tsk (4–5 g) bakpulver per 100 g mjöl. Till det här naanbrödet blir det 270 g vetemjöl med cirka 2½ tsk (11–12 g) bakpulver."
+  },
+  "french-onion-soup": {
+    "title": "Fransk löksoppa med ostbröd",
+    "imageAlt": "Fransk löksoppa i en vit tallrik med en rostad brödskiva med smält ost ovanpå, på ett träbord",
+    "ingredients": [
+      "1 kg gul lök",
+      "40 g smör",
+      "1 msk olivolja",
+      "1/2 tsk salt",
+      "1 tsk socker, eller lite mer efter smak (jag tog lite mer)",
+      "2 vitlöksklyftor",
+      "1½ msk vetemjöl",
+      "2 köttbuljongtärningar",
+      "1,2 liter hett vatten",
+      "1 tsk torkad timjan",
+      "2 lagerblad",
+      "1/4 tsk svartpeppar",
+      "4 skivor vanligt bröd",
+      "150 g mellanlagrad gouda, skivad eller riven"
+    ],
+    "optional": {
+      "label": "VALFRITT / ALTERNATIV",
+      "items": [
+        "1 msk äppelcidervinäger, för lite frisk syra",
+        "150 g gruyère i stället för gouda (emmentaler eller Västerbottensost går också bra)",
+        "8 skivor baguette i stället för vanligt bröd",
+        "1,2 liter färdig köttbuljong i stället för tärningarna och vattnet"
+      ]
+    },
+    "steps": [
+      "Skala löken och skär den i tunna halvmånar. Finhacka vitlöken.",
+      "Hetta upp smöret + olivoljan i en rymlig, djup stekpanna eller en stor gryta. Lägg i löken + saltet. Stek under lock på medelhög värme i cirka 15 minuter tills löken är mjuk. Rör om då och då.",
+      "Ta av locket och rör ner sockret. Stek löken på medellåg värme i cirka 35 minuter tills den är gyllenbrun och rör om regelbundet. Fastnar löken? Tillsätt en skvätt vatten och skrapa loss det som fastnat i botten.",
+      "Tillsätt vitlöken och fräs i 1 minut. Strö över mjölet och rör om i ytterligare 2 minuter.",
+      "Lös upp buljongtärningarna i det heta vattnet. Häll buljongen i pannan under omrörning och skrapa botten noga.",
+      "Tillsätt timjan + lagerblad. Låt sjuda i cirka 25 minuter.",
+      "Ta upp lagerbladen. Tillsätt pepparn, smaka av och salta mer först då, om det behövs.",
+      "VALFRITT: Rör ner äppelcidervinägern.",
+      "Sätt på ugnens grill. Rosta brödet på båda sidor tills det är lätt gyllenbrunt. Håll ett öga på det, det går fort.",
+      "Lägg osten på brödet och gratinera i cirka 3 minuter tills osten har smält.",
+      "Häll upp soppan i skålar eller djupa tallrikar och lägg ostbrödet ovanpå."
+    ],
+    "output": "En värmande löksoppa full av söt, långsamt stekt lök, med ett bröd med smält ost ovanpå. Lagad utan vin, med vanligt bröd och vanlig ost.",
+    "tip": "Ta god tid på dig med löken: ju brunare den blir, desto mer smak får soppan. Buljongtärningar och ost är redan salta, så smaka av innan du tillsätter mer salt. Du kan laga soppan dagen innan och rosta brödet precis före servering."
   }
 }

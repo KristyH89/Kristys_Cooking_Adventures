@@ -1119,5 +1119,49 @@
     ],
     "output": "Zacht, snel naanbrood met kruiden, gemaakt met yoghurt en zonder gist, dus zonder rijstijd. Heerlijk bij een curry, zoals mijn butter chicken uit de slowcooker.",
     "tip": "Geen zelfrijzend bakmeel? Gebruik gewone bloem met bakpoeder: ongeveer 1 tl (4–5 g) bakpoeder per 100 g bloem. Voor dit naanbrood is dat 270 g bloem met ongeveer 2½ tl (11–12 g) bakpoeder."
+  },
+  "french-onion-soup": {
+    "title": "Franse uiensoep met kaastoast",
+    "imageAlt": "Franse uiensoep in een wit bord met een geroosterde boterham met gesmolten kaas erop, op een houten tafel",
+    "ingredients": [
+      "1 kg gele uien",
+      "40 g boter",
+      "1 el olijfolie",
+      "1/2 tl zout",
+      "1 tl suiker, of iets meer naar smaak (ik gebruikte iets meer)",
+      "2 teentjes knoflook",
+      "1½ el bloem",
+      "2 runderbouillonblokjes",
+      "1,2 liter heet water",
+      "1 tl gedroogde tijm",
+      "2 laurierblaadjes",
+      "1/4 tl zwarte peper",
+      "4 sneetjes gewoon brood",
+      "150 g jong belegen kaas, in plakken of geraspt"
+    ],
+    "optional": {
+      "label": "OPTIONEEL / ALTERNATIEVEN",
+      "items": [
+        "1 el appelazijn, voor een fris zuurtje",
+        "150 g gruyère in plaats van jong belegen kaas (emmentaler of Västerbotten kan ook)",
+        "8 sneetjes stokbrood in plaats van gewoon brood",
+        "1,2 liter kant-en-klare runderbouillon in plaats van de blokjes en het water"
+      ]
+    },
+    "steps": [
+      "Pel de uien en snijd ze in dunne halve ringen. Snijd de knoflook fijn.",
+      "Verhit de boter + olijfolie in een ruime hapjespan of grote kookpan. Voeg de uien + het zout toe. Bak ze met het deksel op de pan ongeveer 15 minuten op middelhoog vuur tot ze zacht zijn. Roer af en toe.",
+      "Haal het deksel eraf en roer de suiker erdoor. Bak de uien ongeveer 35 minuten op middellaag vuur tot ze goudbruin zijn en roer regelmatig. Plakken de uien vast? Voeg een scheutje water toe en schraap de bodem los.",
+      "Voeg de knoflook toe en bak 1 minuut mee. Strooi de bloem over de uien en roer nog 2 minuten.",
+      "Los de bouillonblokjes op in het hete water. Schenk de bouillon al roerend in de pan en schraap de bodem goed los.",
+      "Voeg de tijm + laurierblaadjes toe. Laat ongeveer 25 minuten zachtjes sudderen.",
+      "Haal de laurierblaadjes eruit. Voeg de peper toe, proef en voeg dan pas extra zout toe als het nodig is.",
+      "OPTIONEEL: Roer de appelazijn erdoor.",
+      "Verwarm de ovengrill voor. Rooster het brood aan beide kanten licht goudbruin. Blijf erbij, het gaat snel.",
+      "Leg de kaas op het brood en zet het ongeveer 3 minuten onder de grill tot de kaas gesmolten is.",
+      "Schep de soep in kommen of diepe borden en leg de kaastoast erop."
+    ],
+    "output": "Een verwarmende uiensoep vol zoete, langzaam gebakken uien, met een toast met gesmolten kaas erop. Zonder wijn, met gewoon brood en gewone kaas.",
+    "tip": "Neem de tijd voor de uien: hoe bruiner ze worden, hoe meer smaak de soep krijgt. Bouillonblokjes en kaas zijn al zout, dus proef eerst voordat je extra zout toevoegt. Je kunt de soep een dag van tevoren maken en het brood vlak voor het eten roosteren."
   }
 }
